@@ -1,117 +1,15 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Devoir Calcul Mental — Semaine 2</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); padding: 20px; line-height: 1.6; color: #2c3e50; }
-        .container { max-width: 800px; margin: 0 auto; background: white; border-radius: 16px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); overflow: hidden; }
-        .header { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; padding: 40px 30px; text-align: center; }
-        .header h1 { font-size: 2.4em; margin-bottom: 8px; font-weight: 700; }
-        .header p { font-size: 1.1em; opacity: 0.95; }
-        .section { padding: 30px; border-bottom: 3px solid #ecf0f1; }
-        .section:last-child { border-bottom: none; }
-        .section-title { font-size: 1.5em; color: #f5576c; margin-bottom: 20px; font-weight: 700; display: flex; align-items: center; gap: 12px; }
-        .emoji-icon { font-size: 1.3em; }
-        .lecon-box { background: #ffe8ec; border-left: 5px solid #f5576c; padding: 25px; border-radius: 8px; margin-bottom: 20px; }
-        .astuce { background: white; border: 2px solid #f5576c; border-radius: 8px; padding: 20px; margin: 15px 0; }
-        .astuce h3 { color: #f5576c; margin-bottom: 12px; font-size: 1.1em; }
-        .astuce-numero { display: inline-block; background: #f5576c; color: white; width: 32px; height: 32px; border-radius: 50%; text-align: center; line-height: 32px; font-weight: 700; margin-right: 10px; }
-        .exemple { background: #fffacd; border-left: 4px solid #ffc107; padding: 15px; margin: 12px 0; border-radius: 4px; font-size: 0.95em; }
-        .pourquoi { background: #e8f5e9; border-left: 4px solid #4caf50; padding: 15px; margin: 12px 0; border-radius: 4px; font-size: 0.95em; }
-        .entrainement { background: #fff9e6; border: 2px solid #ffc107; border-radius: 8px; padding: 25px; margin: 20px 0; }
-        .entrainement-titre { font-size: 1.2em; color: #ff6b6b; font-weight: 700; margin-bottom: 15px; }
-        .grille-calculs { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 15px; margin: 20px 0; }
-        .calcul-box { background: white; border: 2px solid #ddd; border-radius: 8px; padding: 15px; text-align: center; cursor: pointer; transition: all 0.3s ease; font-weight: 600; }
-        .calcul-box:hover { border-color: #f5576c; box-shadow: 0 4px 12px rgba(245, 87, 108, 0.2); transform: translateY(-2px); }
-        .calcul-box.actif { background: #e8f5e9; border-color: #4caf50; }
-        .espace-reponse { margin-top: 12px; font-size: 0.9em; color: #666; min-height: 30px; }
-        .aide-section { background: #fce4ec; border: 2px dashed #e91e63; border-radius: 8px; padding: 20px; margin-top: 20px; }
-        .aide-titre { color: #e91e63; font-weight: 700; margin-bottom: 10px; font-size: 1.05em; }
-        .astuce-aide { background: white; padding: 12px; margin: 8px 0; border-radius: 4px; border-left: 4px solid #e91e63; font-size: 0.95em; }
-        .signature { background: #f5f5f5; border-top: 2px solid #ddd; padding: 20px; margin-top: 20px; text-align: center; font-size: 0.9em; color: #666; }
-        .signature input { width: 300px; padding: 8px; border: 1px solid #ddd; border-radius: 4px; margin-top: 10px; font-size: 0.9em; }
-        .checkbox-parent { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 0.95em; }
-        .checkbox-parent input[type="checkbox"] { width: 20px; height: 20px; cursor: pointer; }
-        .btn-retour { display: inline-block; background: #f5576c; color: white; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-weight: 600; margin-bottom: 20px; cursor: pointer; border: none; }
-        .btn-retour:hover { background: #e64555; }
-        @media (max-width: 600px) { .header h1 { font-size: 1.8em; } .section { padding: 20px; } .grille-calculs { grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); } .signature input { width: 100%; } }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Semaine 2 — Ajouter & Soustraire 11</title>
+<link rel="stylesheet" href="../cm.css">
 </head>
 <body>
-    <div class="container">
-        <div style="padding: 20px 30px;"><button class="btn-retour" onclick="window.history.back()">← Retour aux devoirs</button></div>
-        <div class="header"><h1>📚 Devoir Calcul Mental</h1><p>Semaine 2 — Ajouter et Soustraire 11</p></div>
-        <div class="section">
-            <div class="section-title"><span class="emoji-icon">💡</span><span>Je comprends la technique</span></div>
-            <div class="lecon-box">
-                <p style="margin-bottom: 15px; font-size: 1.05em; font-weight: 600;"><strong>Objectif :</strong> Ajouter ou soustraire 11 rapidement, sans compter sur les doigts !</p>
-                <div class="astuce">
-                    <h3><span class="astuce-numero">1</span>Pour ajouter 11 : "J'ajoute 10, puis j'ajoute 1"</h3>
-                    <p style="margin: 10px 0;"><strong>La règle :</strong> 11 = 10 + 1, donc tu ajoutes d'abord 10 (c'est facile, il n'y a que la <strong>dizaine</strong> qui change), puis tu ajoutes 1 à l'unité.</p>
-                    <div class="exemple"><strong>Exemple 1 :</strong> 23 + 11 = ?<br>✓ Je fais 23 + 10 = 33<br>✓ Puis j'ajoute 1 : 33 + 1 = 34<br><strong>Réponse : 23 + 11 = 34</strong></div>
-                    <div class="exemple"><strong>Exemple 2 :</strong> 45 + 11 = ?<br>✓ Je fais 45 + 10 = 55<br>✓ Puis j'ajoute 1 : 55 + 1 = 56<br><strong>Réponse : 45 + 11 = 56</strong></div>
-                    <div class="pourquoi"><strong>Pourquoi ça marche ?</strong><br>11 = 10 + 1<br>Donc ajouter 11 = ajouter 10, puis ajouter 1<br>Quand on ajoute 10, il n'y a que la <strong>dizaine</strong> qui change : 20 → 30, 40 → 50, etc.</div>
-                </div>
-                <div class="astuce">
-                    <h3><span class="astuce-numero">2</span>Pour soustraire 11 : "Je soustrais 10, puis je soustrais 1"</h3>
-                    <p style="margin: 10px 0;"><strong>La règle :</strong> C'est pareil ! 11 = 10 + 1, donc tu soustrais d'abord 10, puis tu soustrais 1.</p>
-                    <div class="exemple"><strong>Exemple 1 :</strong> 34 - 11 = ?<br>✓ Je fais 34 - 10 = 24<br>✓ Puis j'enlève 1 : 24 - 1 = 23<br><strong>Réponse : 34 - 11 = 23</strong></div>
-                    <div class="exemple"><strong>Exemple 2 :</strong> 57 - 11 = ?<br>✓ Je fais 57 - 10 = 47<br>✓ Puis j'enlève 1 : 47 - 1 = 46<br><strong>Réponse : 57 - 11 = 46</strong></div>
-                    <div class="pourquoi"><strong>Pourquoi ça marche ?</strong><br>11 = 10 + 1<br>Donc soustraire 11 = soustraire 10, puis soustraire 1<br>Quand on enlève 10, il n'y a que la <strong>dizaine</strong> qui change : 30 → 20, 50 → 40, etc.</div>
-                </div>
-                <p style="margin-top: 20px; padding: 15px; background: #e3f2fd; border-radius: 6px; font-weight: 600; color: #1565c0;">💪 <strong>Le secret :</strong> Ajouter ou soustraire 11 c'est ajouter/soustraire 10, puis ajouter/soustraire 1. C'est deux étapes simples !</p>
-            </div>
-        </div>
-        <div class="section">
-            <div class="section-title"><span class="emoji-icon">🎯</span><span>Entraînement 1 (Mardi soir)</span></div>
-            <div class="entrainement">
-                <div class="entrainement-titre">📝 Calcule et écris ton astuce</div>
-                <p style="margin-bottom: 15px; color: #333;"><strong>Consigne :</strong> Pour chaque calcul, écris d'abord ton astuce (ajoute/soustrais 10, puis ajoute/soustrais 1), puis donne le résultat. Prends ton temps !</p>
-                <div class="grille-calculs">
-                    <div class="calcul-box" onclick="afficheSolution(this)">12 + 11<div class="espace-reponse" style="display:none;">Astuce: 12+10=22, 22+1=23 → <strong>23</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">25 - 11<div class="espace-reponse" style="display:none;">Astuce: 25-10=15, 15-1=14 → <strong>14</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">30 + 11<div class="espace-reponse" style="display:none;">Astuce: 30+10=40, 40+1=41 → <strong>41</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">43 - 11<div class="espace-reponse" style="display:none;">Astuce: 43-10=33, 33-1=32 → <strong>32</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">18 + 11<div class="espace-reponse" style="display:none;">Astuce: 18+10=28, 28+1=29 → <strong>29</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">54 - 11<div class="espace-reponse" style="display:none;">Astuce: 54-10=44, 44-1=43 → <strong>43</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">41 + 11<div class="espace-reponse" style="display:none;">Astuce: 41+10=51, 51+1=52 → <strong>52</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">66 - 11<div class="espace-reponse" style="display:none;">Astuce: 66-10=56, 56-1=55 → <strong>55</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">22 + 11<div class="espace-reponse" style="display:none;">Astuce: 22+10=32, 32+1=33 → <strong>33</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">37 - 11<div class="espace-reponse" style="display:none;">Astuce: 37-10=27, 27-1=26 → <strong>26</strong></div></div>
-                </div>
-                <div class="aide-section"><div class="aide-titre">❓ Si tu bloques...</div><div class="astuce-aide"><strong>N'oublie pas :</strong> 11 = 10 + 1</div><div class="astuce-aide"><strong>Conseil :</strong> Fais toujours les deux étapes : d'abord +10 ou -10, puis +1 ou -1</div></div>
-            </div>
-        </div>
-        <div class="section">
-            <div class="section-title"><span class="emoji-icon">⚡</span><span>Entraînement 2 (Jeudi soir)</span></div>
-            <div class="entrainement" style="background: #ffe8e8; border-color: #ff6b6b;">
-                <div class="entrainement-titre">⏱️ Calcule rapidement !</div>
-                <p style="margin-bottom: 15px; color: #333;"><strong>Consigne :</strong> Tu maîtrises l'astuce ! Maintenant, calcule plus vite.</p>
-                <div class="grille-calculs">
-                    <div class="calcul-box" onclick="afficheSolution(this)">14 + 11<div class="espace-reponse" style="display:none;">→ <strong>25</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">31 - 11<div class="espace-reponse" style="display:none;">→ <strong>20</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">28 + 11<div class="espace-reponse" style="display:none;">→ <strong>39</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">40 - 11<div class="espace-reponse" style="display:none;">→ <strong>29</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">16 + 11<div class="espace-reponse" style="display:none;">→ <strong>27</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">49 - 11<div class="espace-reponse" style="display:none;">→ <strong>38</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">35 + 11<div class="espace-reponse" style="display:none;">→ <strong>46</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">62 - 11<div class="espace-reponse" style="display:none;">→ <strong>51</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">21 + 11<div class="espace-reponse" style="display:none;">→ <strong>32</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">27 - 11<div class="espace-reponse" style="display:none;">→ <strong>16</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">19 + 11<div class="espace-reponse" style="display:none;">→ <strong>30</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">71 - 11<div class="espace-reponse" style="display:none;">→ <strong>60</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">44 + 11<div class="espace-reponse" style="display:none;">→ <strong>55</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">58 - 11<div class="espace-reponse" style="display:none;">→ <strong>47</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">33 + 11<div class="espace-reponse" style="display:none;">→ <strong>44</strong></div></div>
-                </div>
-            </div>
-        </div>
-        <div class="section"><div class="section-title"><span class="emoji-icon">🧠</span><span>Bon à savoir</span></div><div style="background: #fff3e0; border-left: 5px solid #ff9800; padding: 20px; border-radius: 8px;"><div><strong style="color: #ff6f00;">❌ Erreur :</strong> "Je fais 10 + 10 au lieu de 10 + 1"<br><span style="color: #d84315;">✓ Mieux :</span> Rappelle-toi : 11 = 10 + 1 (pas 10 + 10 !)</div></div></div>
-        <div class="section"><div class="signature"><div class="checkbox-parent"><input type="checkbox" id="checkbox1"><label for="checkbox1">✓ Entraînement 1 fait</label></div><div class="checkbox-parent"><input type="checkbox" id="checkbox2"><label for="checkbox2">✓ Entraînement 2 fait</label></div><p style="margin-top: 15px; font-weight: 600;">Date du travail : ..................</p></div></div>
-    </div>
-    <script>function afficheSolution(element) { const reponse = element.querySelector('.espace-reponse'); if (reponse.style.display === 'none') { reponse.style.display = 'block'; element.classList.add('actif'); } else { reponse.style.display = 'none'; element.classList.remove('actif'); } }</script>
+<main class="wrap" id="app"></main>
+<script>var NUM = 2;</script>
+<script src="../cm-data.js"></script>
+<script src="../devoir.js"></script>
 </body>
 </html>

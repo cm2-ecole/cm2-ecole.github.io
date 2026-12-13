@@ -1,65 +1,15 @@
 <!DOCTYPE html>
 <html lang="fr">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Semaine 5 - Compléments</title><style>*{margin:0;padding:0;box-sizing:border-box;}body{font-family:'Segoe UI';background:linear-gradient(135deg,#9b59b6 0%,#8e44ad 100%);padding:20px;line-height:1.6;color:#2c3e50;}.container{max-width:800px;margin:0 auto;background:#fff;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,0.3);}.header{background:linear-gradient(135deg,#9b59b6 0%,#8e44ad 100%);color:#fff;padding:40px 30px;text-align:center;}.header h1{font-size:2.4em;margin-bottom:8px;font-weight:700;}.section{padding:30px;border-bottom:3px solid #ecf0f1;}.section-title{font-size:1.5em;color:#9b59b6;margin-bottom:20px;font-weight:700;display:flex;gap:12px;}.lecon-box{background:#f4ecf7;border-left:5px solid #9b59b6;padding:25px;border-radius:8px;}.astuce{background:#fff;border:2px solid #9b59b6;border-radius:8px;padding:20px;margin:15px 0;}.astuce h3{color:#9b59b6;margin-bottom:12px;}.astuce-numero{display:inline-block;background:#9b59b6;color:#fff;width:32px;height:32px;border-radius:50%;text-align:center;line-height:32px;font-weight:700;margin-right:10px;}.exemple{background:#fffacd;border-left:4px solid #ffc107;padding:15px;margin:12px 0;border-radius:4px;}.entrainement{background:#fff9e6;border:2px solid #ffc107;border-radius:8px;padding:25px;margin:20px 0;}.grille-calculs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:15px;margin:20px 0;}.calcul-box{background:#fff;border:2px solid #ddd;border-radius:8px;padding:15px;text-align:center;cursor:pointer;font-weight:600;transition:all 0.3s;}.calcul-box:hover{border-color:#9b59b6;box-shadow:0 4px 12px rgba(155,89,182,0.2);}.calcul-box.actif{background:#e8f5e9;border-color:#4caf50;}.espace-reponse{margin-top:12px;font-size:0.9em;color:#666;}.checkbox-parent{display:flex;gap:10px;margin-top:10px;}.checkbox-parent input{width:20px;height:20px;}.btn-retour{background:#9b59b6;color:#fff;padding:10px 20px;border-radius:6px;border:none;cursor:pointer;font-weight:600;margin-bottom:20px;}.btn-retour:hover{background:#7d3e66;}
-    </style>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Semaine 5 — Compléments à 10, 20, 50, 100</title>
+<link rel="stylesheet" href="../cm.css">
 </head>
 <body>
-    <div class="container">
-        <div style="padding:20px 30px;"><button class="btn-retour" onclick="window.history.back()">← Retour</button></div>
-        <div class="header"><h1>📚 Devoir Calcul Mental</h1><p>Semaine 5 — Compléments à 10, 20, 50, 100</p></div>
-        <div class="section">
-            <div class="section-title"><span>💡</span><span>Je comprends</span></div>
-            <div class="lecon-box">
-                <p style="margin-bottom:15px;font-weight:600;"><strong>Objectif :</strong> Trouver rapidement combien il manque pour arriver à un nombre !</p>
-                <div class="astuce">
-                    <h3><span class="astuce-numero">1</span>Complément à 10 : "Combien ajouter pour faire 10 ?"</h3>
-                    <div class="exemple"><strong>Exemples :</strong><br>6 + ? = 10 → Réponse : 4<br>7 + ? = 10 → Réponse : 3<br>8 + ? = 10 → Réponse : 2</div>
-                </div>
-                <div class="astuce">
-                    <h3><span class="astuce-numero">2</span>Complément à 20, 50, 100 : même idée !</h3>
-                    <div class="exemple"><strong>Exemples :</strong><br>14 + ? = 20 → Réponse : 6<br>35 + ? = 50 → Réponse : 15<br>76 + ? = 100 → Réponse : 24</div>
-                </div>
-                <p style="margin-top:20px;padding:15px;background:#e3f2fd;border-radius:6px;font-weight:600;color:#1565c0;">💪 C'est l'inverse de la soustraction !</p>
-            </div>
-        </div>
-        <div class="section">
-            <div class="section-title"><span>🎯</span><span>Entraînement 1</span></div>
-            <div class="entrainement">
-                <div style="font-size:1.2em;color:#ff6b6b;font-weight:700;margin-bottom:15px;">📝 Complète les nombres</div>
-                <div class="grille-calculs">
-                    <div class="calcul-box" onclick="afficheSolution(this)">3+?=10<div class="espace-reponse" style="display:none;">→<strong>7</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">5+?=10<div class="espace-reponse" style="display:none;">→<strong>5</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">12+?=20<div class="espace-reponse" style="display:none;">→<strong>8</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">15+?=20<div class="espace-reponse" style="display:none;">→<strong>5</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">35+?=50<div class="espace-reponse" style="display:none;">→<strong>15</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">40+?=50<div class="espace-reponse" style="display:none;">→<strong>10</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">75+?=100<div class="espace-reponse" style="display:none;">→<strong>25</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">80+?=100<div class="espace-reponse" style="display:none;">→<strong>20</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">6+?=10<div class="espace-reponse" style="display:none;">→<strong>4</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">18+?=20<div class="espace-reponse" style="display:none;">→<strong>2</strong></div></div>
-                </div>
-            </div>
-        </div>
-        <div class="section">
-            <div class="section-title"><span>⚡</span><span>Entraînement 2</span></div>
-            <div class="entrainement" style="background:#ffe8e8;border-color:#ff6b6b;">
-                <div style="font-size:1.2em;color:#ff6b6b;font-weight:700;margin-bottom:15px;">⏱️ Vite !</div>
-                <div class="grille-calculs">
-                    <div class="calcul-box" onclick="afficheSolution(this)">4+?=10<div class="espace-reponse" style="display:none;">→<strong>6</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">8+?=10<div class="espace-reponse" style="display:none;">→<strong>2</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">11+?=20<div class="espace-reponse" style="display:none;">→<strong>9</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">17+?=20<div class="espace-reponse" style="display:none;">→<strong>3</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">30+?=50<div class="espace-reponse" style="display:none;">→<strong>20</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">45+?=50<div class="espace-reponse" style="display:none;">→<strong>5</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">60+?=100<div class="espace-reponse" style="display:none;">→<strong>40</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">85+?=100<div class="espace-reponse" style="display:none;">→<strong>15</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">9+?=10<div class="espace-reponse" style="display:none;">→<strong>1</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">42+?=50<div class="espace-reponse" style="display:none;">→<strong>8</strong></div></div>
-                </div>
-            </div>
-        </div>
-        <div class="section" style="padding:30px;background:#f5f5f5;"><div class="checkbox-parent"><input type="checkbox" id="c1"><label for="c1">✓ E1</label></div><div class="checkbox-parent"><input type="checkbox" id="c2"><label for="c2">✓ E2</label></div></div>
-    </div>
-    <script>function afficheSolution(e){const r=e.querySelector('.espace-reponse');r.style.display='none'===r.style.display?'block':'none';}</script>
+<main class="wrap" id="app"></main>
+<script>var NUM = 5;</script>
+<script src="../cm-data.js"></script>
+<script src="../devoir.js"></script>
 </body>
 </html>

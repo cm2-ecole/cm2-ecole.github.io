@@ -1,74 +1,15 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Devoir Calcul Mental — Semaine 3</title>
-    <style>*{margin:0;padding:0;box-sizing:border-box;}body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:linear-gradient(135deg,#11998e 0%,#38ef7d 100%);padding:20px;line-height:1.6;color:#2c3e50;}.container{max-width:800px;margin:0 auto;background:#fff;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,0.3);overflow:hidden;}.header{background:linear-gradient(135deg,#11998e 0%,#38ef7d 100%);color:#fff;padding:40px 30px;text-align:center;}.header h1{font-size:2.4em;margin-bottom:8px;font-weight:700;}.header p{font-size:1.1em;opacity:0.95;}.section{padding:30px;border-bottom:3px solid #ecf0f1;}.section:last-child{border-bottom:none;}.section-title{font-size:1.5em;color:#11998e;margin-bottom:20px;font-weight:700;display:flex;align-items:center;gap:12px;}.emoji-icon{font-size:1.3em;}.lecon-box{background:#e8f8f5;border-left:5px solid #11998e;padding:25px;border-radius:8px;margin-bottom:20px;}.astuce{background:#fff;border:2px solid #11998e;border-radius:8px;padding:20px;margin:15px 0;}.astuce h3{color:#11998e;margin-bottom:12px;font-size:1.1em;}.astuce-numero{display:inline-block;background:#11998e;color:#fff;width:32px;height:32px;border-radius:50%;text-align:center;line-height:32px;font-weight:700;margin-right:10px;}.exemple{background:#fffacd;border-left:4px solid #ffc107;padding:15px;margin:12px 0;border-radius:4px;font-size:0.95em;}.pourquoi{background:#e8f5e9;border-left:4px solid #4caf50;padding:15px;margin:12px 0;border-radius:4px;font-size:0.95em;}.entrainement{background:#fff9e6;border:2px solid #ffc107;border-radius:8px;padding:25px;margin:20px 0;}.entrainement-titre{font-size:1.2em;color:#ff6b6b;font-weight:700;margin-bottom:15px;}.grille-calculs{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:15px;margin:20px 0;}.calcul-box{background:#fff;border:2px solid #ddd;border-radius:8px;padding:15px;text-align:center;cursor:pointer;transition:all 0.3s ease;font-weight:600;}.calcul-box:hover{border-color:#11998e;box-shadow:0 4px 12px rgba(17,153,142,0.2);transform:translateY(-2px);}.calcul-box.actif{background:#e8f5e9;border-color:#4caf50;}.espace-reponse{margin-top:12px;font-size:0.9em;color:#666;min-height:30px;}.aide-section{background:#fce4ec;border:2px dashed #e91e63;border-radius:8px;padding:20px;margin-top:20px;}.aide-titre{color:#e91e63;font-weight:700;margin-bottom:10px;font-size:1.05em;}.astuce-aide{background:#fff;padding:12px;margin:8px 0;border-radius:4px;border-left:4px solid #e91e63;font-size:0.95em;}.signature{background:#f5f5f5;border-top:2px solid #ddd;padding:20px;margin-top:20px;text-align:center;font-size:0.9em;color:#666;}.checkbox-parent{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:0.95em;}.checkbox-parent input[type="checkbox"]{width:20px;height:20px;cursor:pointer;}.btn-retour{display:inline-block;background:#11998e;color:#fff;padding:10px 20px;border-radius:6px;text-decoration:none;font-weight:600;margin-bottom:20px;cursor:pointer;border:none;}.btn-retour:hover{background:#0f8077;}@media(max-width:600px){.header h1{font-size:1.8em;}.section{padding:20px;}.grille-calculs{grid-template-columns:repeat(auto-fit,minmax(100px,1fr));}}
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Semaine 3 — Ajouter & Soustraire 99</title>
+<link rel="stylesheet" href="../cm.css">
 </head>
 <body>
-    <div class="container">
-        <div style="padding:20px 30px;"><button class="btn-retour" onclick="window.history.back()">← Retour aux devoirs</button></div>
-        <div class="header"><h1>📚 Devoir Calcul Mental</h1><p>Semaine 3 — Ajouter et Soustraire 99</p></div>
-        <div class="section">
-            <div class="section-title"><span class="emoji-icon">💡</span><span>Je comprends la technique</span></div>
-            <div class="lecon-box">
-                <p style="margin-bottom:15px;font-size:1.05em;font-weight:600;"><strong>Objectif :</strong> Ajouter ou soustraire 99 rapidement !</p>
-                <div class="astuce">
-                    <h3><span class="astuce-numero">1</span>Pour ajouter 99 : "J'ajoute 100, puis j'enlève 1"</h3>
-                    <p style="margin:10px 0;"><strong>La règle :</strong> 99 = 100 - 1. Je fais +100 (facile !) puis -1.</p>
-                    <div class="exemple"><strong>Exemple :</strong> 156 + 99 = ?<br>✓ Je fais 156 + 100 = 256<br>✓ Puis je retire 1 : 256 - 1 = 255<br><strong>Réponse : 156 + 99 = 255</strong></div>
-                    <div class="pourquoi"><strong>Pourquoi :</strong> il n'y a que la <strong>centaine</strong> qui change quand on ajoute 100 !</div>
-                </div>
-                <div class="astuce">
-                    <h3><span class="astuce-numero">2</span>Pour soustraire 99 : "Je soustrais 100, puis j'ajoute 1"</h3>
-                    <p style="margin:10px 0;"><strong>La règle :</strong> Je fais -100 (facile !) puis +1.</p>
-                    <div class="exemple"><strong>Exemple :</strong> 245 - 99 = ?<br>✓ Je fais 245 - 100 = 145<br>✓ Puis j'ajoute 1 : 145 + 1 = 146<br><strong>Réponse : 245 - 99 = 146</strong></div>
-                    <div class="pourquoi"><strong>Pourquoi :</strong> il n'y a que la <strong>centaine</strong> qui change quand on enlève 100 !</div>
-                </div>
-                <p style="margin-top:20px;padding:15px;background:#e3f2fd;border-radius:6px;font-weight:600;color:#1565c0;">💪 <strong>Le secret :</strong> 99 c'est "presque 100" ! On utilise 100, puis on corrige de 1.</p>
-            </div>
-        </div>
-        <div class="section">
-            <div class="section-title"><span class="emoji-icon">🎯</span><span>Entraînement 1 (Lundi soir)</span></div>
-            <div class="entrainement">
-                <div class="entrainement-titre">📝 Calcule et écris ton astuce</div>
-                <div class="grille-calculs">
-                    <div class="calcul-box" onclick="afficheSolution(this)">120+99<div class="espace-reponse" style="display:none;">120+100=220, 220-1=<strong>219</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">145-99<div class="espace-reponse" style="display:none;">145-100=45, 45+1=<strong>46</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">234+99<div class="espace-reponse" style="display:none;">234+100=334, 334-1=<strong>333</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">305-99<div class="espace-reponse" style="display:none;">305-100=205, 205+1=<strong>206</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">156+99<div class="espace-reponse" style="display:none;">156+100=256, 256-1=<strong>255</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">267-99<div class="espace-reponse" style="display:none;">267-100=167, 167+1=<strong>168</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">178+99<div class="espace-reponse" style="display:none;">178+100=278, 278-1=<strong>277</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">312-99<div class="espace-reponse" style="display:none;">312-100=212, 212+1=<strong>213</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">201+99<div class="espace-reponse" style="display:none;">201+100=301, 301-1=<strong>300</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">398-99<div class="espace-reponse" style="display:none;">398-100=298, 298+1=<strong>299</strong></div></div>
-                </div>
-                <div class="aide-section"><div class="aide-titre">❓ Si tu bloques...</div><div class="astuce-aide"><strong>Souviens-toi :</strong> Ajouter 99 = ajouter 100 puis enlever 1</div></div>
-            </div>
-        </div>
-        <div class="section">
-            <div class="section-title"><span class="emoji-icon">⚡</span><span>Entraînement 2 (Jeudi soir)</span></div>
-            <div class="entrainement" style="background:#ffe8e8;border-color:#ff6b6b;">
-                <div class="entrainement-titre">⏱️ Calcule rapidement !</div>
-                <div class="grille-calculs">
-                    <div class="calcul-box" onclick="afficheSolution(this)">135+99<div class="espace-reponse" style="display:none;">→<strong>234</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">200-99<div class="espace-reponse" style="display:none;">→<strong>101</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">289+99<div class="espace-reponse" style="display:none;">→<strong>388</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">450-99<div class="espace-reponse" style="display:none;">→<strong>351</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">167+99<div class="espace-reponse" style="display:none;">→<strong>266</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">321-99<div class="espace-reponse" style="display:none;">→<strong>222</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">234+99<div class="espace-reponse" style="display:none;">→<strong>333</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">567-99<div class="espace-reponse" style="display:none;">→<strong>468</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">189+99<div class="espace-reponse" style="display:none;">→<strong>288</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">275-99<div class="espace-reponse" style="display:none;">→<strong>176</strong></div></div>
-                </div>
-            </div>
-        </div>
-        <div class="section"><div class="signature"><div class="checkbox-parent"><input type="checkbox" id="checkbox1"><label for="checkbox1">✓ Entraînement 1 fait</label></div><div class="checkbox-parent"><input type="checkbox" id="checkbox2"><label for="checkbox2">✓ Entraînement 2 fait</label></div><p style="margin-top:15px;font-weight:600;">Date du travail : ..................</p></div></div>
-    </div>
-    <script>function afficheSolution(e){const r=e.querySelector('.espace-reponse');r.style.display='none'===r.style.display?'block':'none',e.classList.toggle('actif');}</script>
+<main class="wrap" id="app"></main>
+<script>var NUM = 3;</script>
+<script src="../cm-data.js"></script>
+<script src="../devoir.js"></script>
 </body>
 </html>

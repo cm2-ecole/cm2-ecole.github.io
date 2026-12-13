@@ -1,58 +1,15 @@
-<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Semaine 8 - Multiplier par 4</title><style>*{margin:0;padding:0;box-sizing:border-box;}body{font-family:'Segoe UI';background:linear-gradient(135deg,#3498db 0%,#2980b9 100%);padding:20px;color:#2c3e50;}.container{max-width:800px;margin:0 auto;background:#fff;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,0.3);}.header{background:linear-gradient(135deg,#3498db 0%,#2980b9 100%);color:#fff;padding:40px 30px;text-align:center;}.header h1{font-size:2.4em;}.section{padding:30px;border-bottom:3px solid #ecf0f1;}.section-title{font-size:1.5em;color:#3498db;font-weight:700;display:flex;gap:12px;}.lecon-box{background:#d6eaf8;border-left:5px solid #3498db;padding:25px;border-radius:8px;}.astuce{background:#fff;border:2px solid #3498db;padding:20px;margin:15px 0;}.astuce h3{color:#3498db;}.exemple{background:#fffacd;border-left:4px solid #ffc107;padding:15px;margin:12px 0;}.grille-calculs{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:15px;margin:20px 0;}.calcul-box{background:#fff;border:2px solid #ddd;border-radius:8px;padding:15px;text-align:center;cursor:pointer;font-weight:600;transition:all 0.3s;}.calcul-box:hover{border-color:#3498db;box-shadow:0 4px 12px rgba(52,152,219,0.2);}.entrainement{background:#fff9e6;border:2px solid #ffc107;padding:25px;margin:20px 0;}.espace-reponse{margin-top:12px;font-size:0.9em;color:#666;}.btn-retour{background:#3498db;color:#fff;padding:10px 20px;border-radius:6px;border:none;cursor:pointer;font-weight:600;margin-bottom:20px;}
-    </style>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Semaine 8 — Multiplier par 4</title>
+<link rel="stylesheet" href="../cm.css">
 </head>
 <body>
-    <div class="container">
-        <div style="padding:20px 30px;"><button class="btn-retour" onclick="window.history.back()">← Retour</button></div>
-        <div class="header"><h1>📚 Devoir Calcul Mental</h1><p>Semaine 8 — Multiplier par 4</p></div>
-        <div class="section">
-            <div class="section-title"><span>💡</span><span>Je comprends</span></div>
-            <div class="lecon-box">
-                <div class="astuce">
-                    <h3>Multiplier par 4 : "C'est doubler deux fois !"</h3>
-                    <p style="margin:10px 0;"><strong>La règle :</strong> 4 = 2 × 2. Je double le nombre, puis je double le résultat.</p>
-                    <div class="exemple"><strong>Exemple :</strong> 7 × 4 = ?<br>✓ Double de 7 = 14<br>✓ Double de 14 = 28<br><strong>Réponse : 7 × 4 = 28</strong></div>
-                </div>
-            </div>
-        </div>
-        <div class="section">
-            <div class="section-title"><span>🎯</span><span>Entraînement 1</span></div>
-            <div class="entrainement">
-                <div style="font-size:1.2em;color:#ff6b6b;font-weight:700;margin-bottom:15px;">📝 Calcule</div>
-                <div class="grille-calculs">
-                    <div class="calcul-box" onclick="afficheSolution(this)">3×4<div class="espace-reponse" style="display:none;">→<strong>12</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">5×4<div class="espace-reponse" style="display:none;">→<strong>20</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">7×4<div class="espace-reponse" style="display:none;">→<strong>28</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">9×4<div class="espace-reponse" style="display:none;">→<strong>36</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">6×4<div class="espace-reponse" style="display:none;">→<strong>24</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">8×4<div class="espace-reponse" style="display:none;">→<strong>32</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">10×4<div class="espace-reponse" style="display:none;">→<strong>40</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">12×4<div class="espace-reponse" style="display:none;">→<strong>48</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">4×4<div class="espace-reponse" style="display:none;">→<strong>16</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">11×4<div class="espace-reponse" style="display:none;">→<strong>44</strong></div></div>
-                </div>
-            </div>
-        </div>
-        <div class="section">
-            <div class="section-title"><span>⚡</span><span>Entraînement 2</span></div>
-            <div class="entrainement" style="background:#ffe8e8;">
-                <div style="font-size:1.2em;color:#ff6b6b;font-weight:700;margin-bottom:15px;">⏱️ Vite !</div>
-                <div class="grille-calculs">
-                    <div class="calcul-box" onclick="afficheSolution(this)">2×4<div class="espace-reponse" style="display:none;">→<strong>8</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">4×4<div class="espace-reponse" style="display:none;">→<strong>16</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">6×4<div class="espace-reponse" style="display:none;">→<strong>24</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">8×4<div class="espace-reponse" style="display:none;">→<strong>32</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">15×4<div class="espace-reponse" style="display:none;">→<strong>60</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">20×4<div class="espace-reponse" style="display:none;">→<strong>80</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">25×4<div class="espace-reponse" style="display:none;">→<strong>100</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">13×4<div class="espace-reponse" style="display:none;">→<strong>52</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">7×4<div class="espace-reponse" style="display:none;">→<strong>28</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">30×4<div class="espace-reponse" style="display:none;">→<strong>120</strong></div></div>
-                </div>
-            </div>
-        </div>
-        <div class="section" style="padding:30px;background:#f5f5f5;"><div style="display:flex;gap:10px;"><input type="checkbox" id="c1"><label for="c1">✓ E1</label></div></div>
-    </div>
-    <script>function afficheSolution(e){const r=e.querySelector('.espace-reponse');r.style.display='none'===r.style.display?'block':'none';}</script>
+<main class="wrap" id="app"></main>
+<script>var NUM = 8;</script>
+<script src="../cm-data.js"></script>
+<script src="../devoir.js"></script>
 </body>
 </html>

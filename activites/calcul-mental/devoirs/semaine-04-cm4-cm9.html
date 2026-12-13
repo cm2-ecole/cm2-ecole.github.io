@@ -1,69 +1,15 @@
 <!DOCTYPE html>
 <html lang="fr">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Semaine 4 - Ajouter/Soustraire 101</title><style>*{margin:0;padding:0;box-sizing:border-box;}body{font-family:'Segoe UI';background:linear-gradient(135deg,#f39c12 0%,#e74c3c 100%);padding:20px;line-height:1.6;color:#2c3e50;}.container{max-width:800px;margin:0 auto;background:#fff;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,0.3);}.header{background:linear-gradient(135deg,#f39c12 0%,#e74c3c 100%);color:#fff;padding:40px 30px;text-align:center;}.header h1{font-size:2.4em;margin-bottom:8px;font-weight:700;}.header p{font-size:1.1em;opacity:0.95;}.section{padding:30px;border-bottom:3px solid #ecf0f1;}.section-title{font-size:1.5em;color:#f39c12;margin-bottom:20px;font-weight:700;display:flex;gap:12px;}.lecon-box{background:#fef5e7;border-left:5px solid #f39c12;padding:25px;border-radius:8px;}.astuce{background:#fff;border:2px solid #f39c12;border-radius:8px;padding:20px;margin:15px 0;}.astuce h3{color:#f39c12;margin-bottom:12px;}.astuce-numero{display:inline-block;background:#f39c12;color:#fff;width:32px;height:32px;border-radius:50%;text-align:center;line-height:32px;font-weight:700;margin-right:10px;}.exemple{background:#fffacd;border-left:4px solid #ffc107;padding:15px;margin:12px 0;border-radius:4px;}.pourquoi{background:#e8f5e9;border-left:4px solid #4caf50;padding:15px;margin:12px 0;}.entrainement{background:#fff9e6;border:2px solid #ffc107;border-radius:8px;padding:25px;margin:20px 0;}.grille-calculs{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:15px;margin:20px 0;}.calcul-box{background:#fff;border:2px solid #ddd;border-radius:8px;padding:15px;text-align:center;cursor:pointer;font-weight:600;transition:all 0.3s;}.calcul-box:hover{border-color:#f39c12;box-shadow:0 4px 12px rgba(243,156,18,0.2);transform:translateY(-2px);}.calcul-box.actif{background:#e8f5e9;border-color:#4caf50;}.espace-reponse{margin-top:12px;font-size:0.9em;color:#666;}.aide-section{background:#fce4ec;border:2px dashed #e91e63;border-radius:8px;padding:20px;margin-top:20px;}.aide-titre{color:#e91e63;font-weight:700;margin-bottom:10px;}.checkbox-parent{display:flex;gap:10px;margin-top:10px;}.checkbox-parent input{width:20px;height:20px;}.btn-retour{background:#f39c12;color:#fff;padding:10px 20px;border-radius:6px;border:none;cursor:pointer;font-weight:600;margin-bottom:20px;}.btn-retour:hover{background:#d68910;}@media(max-width:600px){.header h1{font-size:1.8em;}.section{padding:20px;}}
-    </style>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Semaine 4 — Ajouter & Soustraire 101</title>
+<link rel="stylesheet" href="../cm.css">
 </head>
 <body>
-    <div class="container">
-        <div style="padding:20px 30px;"><button class="btn-retour" onclick="window.history.back()">← Retour</button></div>
-        <div class="header"><h1>📚 Devoir Calcul Mental</h1><p>Semaine 4 — Ajouter et Soustraire 101</p></div>
-        <div class="section">
-            <div class="section-title"><span>💡</span><span>Je comprends</span></div>
-            <div class="lecon-box">
-                <p style="margin-bottom:15px;font-weight:600;"><strong>Objectif :</strong> Ajouter ou soustraire 101 rapidement !</p>
-                <div class="astuce">
-                    <h3><span class="astuce-numero">1</span>Pour ajouter 101 : "J'ajoute 100, puis j'ajoute 1"</h3>
-                    <p style="margin:10px 0;"><strong>La règle :</strong> 101 = 100 + 1. Je fais +100 puis +1.</p>
-                    <div class="exemple"><strong>Exemple :</strong> 145 + 101 = ?<br>✓ Je fais 145 + 100 = 245<br>✓ Puis j'ajoute 1 : 245 + 1 = 246<br><strong>Réponse : 246</strong></div>
-                    <div class="pourquoi"><strong>Pourquoi :</strong> il n'y a que la <strong>centaine</strong> qui change avec +100, puis +1 sur les unités !</div>
-                </div>
-                <div class="astuce">
-                    <h3><span class="astuce-numero">2</span>Pour soustraire 101 : "Je soustrais 100, puis je soustrais 1"</h3>
-                    <p style="margin:10px 0;"><strong>La règle :</strong> Je fais -100 puis -1.</p>
-                    <div class="exemple"><strong>Exemple :</strong> 245 - 101 = ?<br>✓ Je fais 245 - 100 = 145<br>✓ Puis j'enlève 1 : 145 - 1 = 144<br><strong>Réponse : 144</strong></div>
-                    <div class="pourquoi"><strong>Pourquoi :</strong> il n'y a que la <strong>centaine</strong> qui change avec -100, puis -1 sur les unités !</div>
-                </div>
-                <p style="margin-top:20px;padding:15px;background:#e3f2fd;border-radius:6px;font-weight:600;color:#1565c0;">💪 101 = 100 + 1. Deux étapes simples !</p>
-            </div>
-        </div>
-        <div class="section">
-            <div class="section-title"><span>🎯</span><span>Entraînement 1</span></div>
-            <div class="entrainement">
-                <div style="font-size:1.2em;color:#ff6b6b;font-weight:700;margin-bottom:15px;">📝 Calcule et écris ton astuce</div>
-                <div class="grille-calculs">
-                    <div class="calcul-box" onclick="afficheSolution(this)">145+101<div class="espace-reponse" style="display:none;">+100=245, +1=<strong>246</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">200-101<div class="espace-reponse" style="display:none;">-100=100, -1=<strong>99</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">234+101<div class="espace-reponse" style="display:none;">+100=334, +1=<strong>335</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">305-101<div class="espace-reponse" style="display:none;">-100=205, -1=<strong>204</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">156+101<div class="espace-reponse" style="display:none;">+100=256, +1=<strong>257</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">267-101<div class="espace-reponse" style="display:none;">-100=167, -1=<strong>166</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">178+101<div class="espace-reponse" style="display:none;">+100=278, +1=<strong>279</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">312-101<div class="espace-reponse" style="display:none;">-100=212, -1=<strong>211</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">201+101<div class="espace-reponse" style="display:none;">+100=301, +1=<strong>302</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">398-101<div class="espace-reponse" style="display:none;">-100=298, -1=<strong>297</strong></div></div>
-                </div>
-            </div>
-        </div>
-        <div class="section">
-            <div class="section-title"><span>⚡</span><span>Entraînement 2</span></div>
-            <div class="entrainement" style="background:#ffe8e8;border-color:#ff6b6b;">
-                <div style="font-size:1.2em;color:#ff6b6b;font-weight:700;margin-bottom:15px;">⏱️ Calcule rapidement !</div>
-                <div class="grille-calculs">
-                    <div class="calcul-box" onclick="afficheSolution(this)">135+101<div class="espace-reponse" style="display:none;">→<strong>236</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">250-101<div class="espace-reponse" style="display:none;">→<strong>149</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">289+101<div class="espace-reponse" style="display:none;">→<strong>390</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">450-101<div class="espace-reponse" style="display:none;">→<strong>349</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">167+101<div class="espace-reponse" style="display:none;">→<strong>268</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">321-101<div class="espace-reponse" style="display:none;">→<strong>220</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">234+101<div class="espace-reponse" style="display:none;">→<strong>335</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">567-101<div class="espace-reponse" style="display:none;">→<strong>466</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">189+101<div class="espace-reponse" style="display:none;">→<strong>290</strong></div></div>
-                    <div class="calcul-box" onclick="afficheSolution(this)">275-101<div class="espace-reponse" style="display:none;">→<strong>174</strong></div></div>
-                </div>
-            </div>
-        </div>
-        <div class="section" style="padding:30px;background:#f5f5f5;"><div class="checkbox-parent"><input type="checkbox" id="c1"><label for="c1">✓ Entraînement 1</label></div><div class="checkbox-parent"><input type="checkbox" id="c2"><label for="c2">✓ Entraînement 2</label></div></div>
-    </div>
-    <script>function afficheSolution(e){const r=e.querySelector('.espace-reponse');r.style.display='none'===r.style.display?'block':'none';}</script>
+<main class="wrap" id="app"></main>
+<script>var NUM = 4;</script>
+<script src="../cm-data.js"></script>
+<script src="../devoir.js"></script>
 </body>
 </html>
