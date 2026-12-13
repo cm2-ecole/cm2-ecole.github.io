@@ -412,5 +412,6 @@ function nextQ(){S.i++;if(S.i<5){showQ();return;}
  <div class="row" style="justify-content:center">${S.M.ex.map((e,k)=>`<button class="go alt" onclick="openEx(${k});document.getElementById('ex${k}').scrollIntoView({behavior:'smooth'})">📘 Exercice n°${e.n} — fiche ${e.f}</button>`).join('')}<button class="go" onclick="startTrain(${S.L.id},${S.mi})">🔁 Nouvel entraînement</button></div>`;}
 go('home');
 </script>
+<script src="../../suivi.js"></script>
 </body>
 </html>

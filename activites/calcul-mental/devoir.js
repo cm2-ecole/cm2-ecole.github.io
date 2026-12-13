@@ -45,10 +45,8 @@
         var st = e.id === "lecon" ? (pr.lecon ? "✅" : "") : (pr[e.id] ? "⭐".repeat(etoilesPour(pr[e.id].best)) || "✔️" : "");
         return '<button class="etape' + (e.id === courante ? " on" : "") + '" data-e="' + e.id + '"><span class="ic">' + e.ic + '</span>' + (i ? i + ". " : "") + e.nom + '<span class="st">' + st + '</span></button>';
       }).join("") + '</nav>' +
-      '<section class="panneau" id="pan"></section>' +
-      '<section class="maitresse" id="mai"></section>';
+      '<section class="panneau" id="pan"></section>';
     app.querySelectorAll(".etape").forEach(function (b) { b.onclick = function () { aller(b.dataset.e); }; });
-    maitresse();
   }
   function aller(id) { stop(); courante = id; cadre(); if (id === "lecon") lecon(); else intro(id); window.scrollTo(0, 0); }
 
@@ -221,7 +219,8 @@
     var score = j.rep.filter(function (r) { return r && r.ok; }).length;
     var p = lireProgres(); p[NUM] = p[NUM] || {};
     var avant = p[NUM][j.E.id], record = !avant || score > avant.best;
-    if (record) p[NUM][j.E.id] = { best: score, date: new Date().toLocaleDateString("fr-FR") };
+    var essais = ((avant && avant.n) || (avant ? 1 : 0)) + 1;
+    p[NUM][j.E.id] = record ? { best: score, date: new Date().toLocaleDateString("fr-FR"), n: essais } : Object.assign({}, avant, { n: essais });
     ecrireProgres(p);
     courante = j.E.id; cadre();
     var et = etoilesPour(score), idx = ETAPES.indexOf(j.E);
@@ -254,16 +253,6 @@
       d.appendChild(s);
     }
     document.body.appendChild(d); setTimeout(function () { d.remove(); }, 2800);
-  }
-
-  /* ---------- Pour la maîtresse ---------- */
-  function maitresse() {
-    var pr = lireProgres()[NUM] || {};
-    var h = "<h3>📝 Pour ta maîtresse</h3><table>" + ETAPES.slice(1).map(function (e, i) {
-      var r = pr[e.id];
-      return "<tr><td>" + e.ic + " " + (i + 1) + ". " + e.nom + "</td><td>" + (r ? "✅ meilleur score : <b>" + r.best + " / 10</b> " + "⭐".repeat(etoilesPour(r.best)) + " (" + r.date + ")" : "pas encore fait") + "</td></tr>";
-    }).join("") + "</table>";
-    document.getElementById("mai").innerHTML = h;
   }
 
   cadre();

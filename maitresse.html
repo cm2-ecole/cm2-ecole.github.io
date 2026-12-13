@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tableau de bord — Suivi de la classe</title>
+<style>
+  :root{--v:#7c3aed;--vl:#f3efff;--ink:#1f2340;--mut:#5d6385;--line:#e4e2f2;--ok:#15803d;--okb:#dcfce7;--ko:#b91c1c;--kob:#fee2e2;--or:#b45309;--orb:#ffedd5;--gr:#6b7280;--grb:#f3f4f6}
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#f6f5fb}
+  header{background:linear-gradient(120deg,#4c1d95,#7c3aed);color:#fff;padding:16px 20px}
+  header h1{margin:0;font-size:24px}
+  header p{margin:4px 0 0;opacity:.9}
+  main{max-width:1300px;margin:0 auto;padding:16px}
+  .carte{background:#fff;border-radius:18px;padding:16px 18px;box-shadow:0 2px 10px rgba(31,35,64,.07);margin-bottom:16px}
+  h2{margin:0 0 10px;font-size:20px;color:var(--v)}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:9px 16px;font-weight:700;background:var(--v);color:#fff}
+  button.s{background:#fff;color:var(--v);border:2px solid var(--vl)}
+  button.d{background:#fff;color:var(--ko);border:2px solid var(--kob)}
+  input,select,textarea{font:inherit;border:2px solid var(--line);border-radius:10px;padding:8px 10px}
+  textarea{width:100%;min-height:96px}
+  .msg{border-radius:12px;padding:10px 14px;margin-top:10px}
+  .msg.ok{background:var(--okb);color:#14532d}.msg.ko{background:var(--kob);color:#7f1d1d}
+  .chips span{display:inline-flex;align-items:center;gap:6px;background:var(--vl);border-radius:999px;padding:4px 6px 4px 12px;margin:3px;font-weight:600}
+  .chips button{padding:2px 8px;border-radius:999px;background:#fff;color:var(--ko)}
+  .scroll{overflow-x:auto}
+  table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px}
+  th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+  th{position:sticky;top:0;background:#fff;font-size:12.5px;color:var(--mut);white-space:normal;min-width:84px;vertical-align:bottom}
+  th.m{color:var(--v)}
+  td.nom{text-align:left;font-weight:700;position:sticky;left:0;background:#fff;cursor:pointer;text-decoration:underline dotted}
+  td.c{border-radius:8px}
+  .t-avance{background:var(--okb);color:var(--ok);font-weight:700}
+  .t-bloque{background:var(--kob);color:var(--ko);font-weight:700}
+  .t-essais{background:var(--orb);color:var(--or);font-weight:700}
+  .t-fini{background:#fef9c3;color:#854d0e;font-weight:700}
+  .t-vu{background:#fff}
+  .t-rien{color:#c0c3d4}
+  .leg{display:flex;flex-wrap:wrap;gap:8px;font-size:14px;margin:6px 0 10px}
+  .leg span{border-radius:8px;padding:3px 10px}
+  .alerte{background:var(--kob);color:var(--ko);border-radius:8px;padding:2px 8px;font-weight:700}
+  .decroche{background:var(--grb);color:var(--gr);border-radius:8px;padding:2px 8px;font-weight:700}
+  .apercu td{text-align:left}
+  .petit{font-size:13.5px;color:var(--mut)}
+  dialog{border:0;border-radius:18px;max-width:1100px;width:95%;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+  dialog::backdrop{background:rgba(20,16,40,.5)}
+  label.seuil{display:inline-flex;align-items:center;gap:6px}
+  label.seuil input{width:70px}
+</style>
+</head>
+<body>
+<header>
+  <h1>📊 Tableau de bord de la classe</h1>
+  <p>Les prénoms et les codes restent uniquement dans ce navigateur, sur cet ordinateur. Rien n'est envoyé sur Internet.</p>
+</header>
+<main>
+  <section class="carte">
+    <h2>1. Mes élèves</h2>
+    <div class="row"><input id="nouveau" placeholder="Prénom de l'élève" maxlength="30"><button id="ajouterEleve">Ajouter</button></div>
+    <div class="chips" id="eleves" style="margin-top:8px"></div>
+  </section>
+
+  <section class="carte">
+    <h2>2. Ajouter un code</h2>
+    <div class="row"><label>Élève : <select id="choixEleve"></select></label></div>
+    <p class="petit">Tape ou colle les 3 phrases données par l'élève. Les majuscules, les accents et les points ne comptent pas.</p>
+    <textarea id="code" placeholder="Le chat mange 12 pommes au jardin. La tortue lit 30 livres sur la plage. Le lion range 45 ballons dans la forêt."></textarea>
+    <div class="row" style="margin-top:8px"><button id="ajouterCode">Ajouter ce code</button></div>
+    <div id="retour"></div>
+  </section>
+
+  <section class="carte">
+    <h2>3. La classe</h2>
+    <div class="row petit">
+      <label class="seuil">🔴 Bloqué si le niveau ne bouge pas depuis <input type="number" id="sBloque" min="7" max="120"> jours</label>
+      <label class="seuil">⚪ Ne travaille plus si aucun code depuis <input type="number" id="sDecroche" min="3" max="120"> jours</label>
+    </div>
+    <div class="leg"><span class="t-avance">🟢 a progressé</span><span class="t-bloque">🔴 bloqué</span><span class="t-essais">🟠 essais ratés répétés</span><span class="t-fini">🏆 terminé</span><span class="t-vu" style="border:1px solid var(--line)">ouvert</span><span class="t-rien">— jamais ouvert</span></div>
+    <div class="scroll"><table id="classe"></table></div>
+    <p class="petit">Clique sur un prénom pour voir l'historique de l'élève. Passe la souris sur une case pour voir le détail.</p>
+  </section>
+
+  <section class="carte">
+    <h2>4. Sauvegarde et fin d'année</h2>
+    <p class="petit">Les données ne sont que dans ce navigateur : si tu changes d'ordinateur ou effaces l'historique, elles disparaissent. Pense à exporter régulièrement le fichier et à le garder dans un dossier personnel.</p>
+    <div class="row"><button class="s" id="exporter">💾 Exporter (fichier)</button><label class="s" style="border:2px solid var(--vl);border-radius:12px;padding:7px 14px;font-weight:700;color:var(--v);cursor:pointer">📂 Importer un fichier<input type="file" id="importer" accept=".json" hidden></label><button class="d" id="effacer">🗑️ Tout effacer</button></div>
+  </section>
+</main>
+
+<dialog id="detail"></dialog>
+
+<script>window.SUIVI_SANS_BOUTON = true;</script>
+<script src="suivi.js"></script>
+<script>
+"use strict";
+(function () {
+  var CLE = "tableau-de-bord-classe-v1";
+  var D;
+  try { D = JSON.parse(localStorage.getItem(CLE)); } catch (e) {}
+  D = D || { eleves: [], codes: [], sBloque: 21, sDecroche: 14 };
+  function sauver() { try { localStorage.setItem(CLE, JSON.stringify(D)); } catch (e) { alert("Impossible d'enregistrer dans ce navigateur."); } }
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var A = SUIVI.ACTS;
+  var COLONNES = SUIVI.VISIBLES;
+  function sous(a) { return A.filter(function (x) { return x.visite === a.id; }); }
+
+  /* ---------- Élèves ---------- */
+  function majEleves() {
+    $("eleves").innerHTML = D.eleves.length ? D.eleves.map(function (n, i) { return "<span>" + esc(n) + ' <button data-i="' + i + '" title="Retirer">✕</button></span>'; }).join("") : '<span class="petit" style="background:none">Ajoute les prénoms de tes élèves.</span>';
+    $("eleves").querySelectorAll("button").forEach(function (b) { b.onclick = function () {
+      var n = D.eleves[+b.dataset.i];
+      if (!confirm("Retirer " + n + " et tous ses codes ?")) return;
+      D.eleves.splice(+b.dataset.i, 1); D.codes = D.codes.filter(function (c) { return c.eleve !== n; }); sauver(); tout();
+    }; });
+    $("choixEleve").innerHTML = D.eleves.map(function (n) { return "<option>" + esc(n) + "</option>"; }).join("");
+  }
+  $("ajouterEleve").onclick = function () {
+    var n = $("nouveau").value.trim(); if (!n) return;
+    if (D.eleves.indexOf(n) >= 0) { alert(n + " est déjà dans la liste."); return; }
+    D.eleves.push(n); D.eleves.sort(function (a, b) { return a.localeCompare(b, "fr"); }); $("nouveau").value = ""; sauver(); tout();
+  };
+  $("nouveau").addEventListener("keydown", function (e) { if (e.key === "Enter") $("ajouterEleve").click(); });
+
+  /* ---------- Codes ---------- */
+  function texteNiveau(a, n) { return a.m2 && n ? a.m2.txt(n) : a.m2 ? "ouvert, pas encore de niveau" : "ouvert"; }
+  $("ajouterCode").onclick = function () {
+    var el = $("choixEleve").value, t = $("code").value;
+    if (!el) { $("retour").innerHTML = '<div class="msg ko">Ajoute d\'abord tes élèves (étape 1).</div>'; return; }
+    var r = SUIVI.decoder(t);
+    if (r.erreur) { $("retour").innerHTML = '<div class="msg ko">❌ ' + esc(r.erreur) + "</div>"; return; }
+    var e = r.etat;
+    if (D.codes.some(function (c) { return c.eleve === el && c.jour === e.jour && JSON.stringify(c.act) === JSON.stringify(e.act); })) {
+      $("retour").innerHTML = '<div class="msg ko">Ce code a déjà été ajouté pour ' + esc(el) + ".</div>"; return;
+    }
+    D.codes.push({ eleve: el, jour: e.jour, act: e.act, saisi: SUIVI.jour() }); sauver();
+    var lignes = A.filter(function (a) { return e.act[a.id].v; }).map(function (a) { return "<tr><td>" + a.nom + "</td><td><b>" + texteNiveau(a, e.act[a.id].n) + "</b>" + (e.act[a.id].b ? " 🟠 essais ratés" : "") + "</td></tr>"; }).join("");
+    $("retour").innerHTML = '<div class="msg ok">✅ Code du ' + SUIVI.dateDe(e.jour) + " ajouté pour <b>" + esc(el) + "</b>.</div>" +
+      (lignes ? '<table class="apercu" style="margin-top:8px">' + lignes + "</table>" : '<p class="petit">Aucune activité ouverte pour l\'instant.</p>');
+    $("code").value = ""; tableau();
+  };
+
+  /* ---------- Signaux ---------- */
+  function codesDe(el) { return D.codes.filter(function (c) { return c.eleve === el; }).sort(function (a, b) { return a.jour - b.jour || a.saisi - b.saisi; }); }
+  function signal(cs, a) {
+    var L = cs[cs.length - 1], x = L.act[a.id], prev = cs.length > 1 ? cs[cs.length - 2].act[a.id] : null;
+    if (!x || !x.v) return { cl: "t-rien", ic: "—", tip: "jamais ouvert" };
+    var txt = texteNiveau(a, x.n), tip = a.nom + " : " + txt;
+    if (!a.m2 || !x.n) return { cl: "t-vu", ic: "ouvert", tip: a.nom + " : ouvert" + (a.m2 ? ", pas encore de niveau" : "") };
+    if (a.m2 && x.n >= a.m2.max) return { cl: "t-fini", ic: "🏆 " + court(a, x.n), tip: tip + " — terminé" };
+    // depuis quand ce niveau ?
+    var depuis = L.jour;
+    for (var i = cs.length - 1; i >= 0; i--) { var y = cs[i].act[a.id]; if (y && y.v && y.n === x.n) depuis = cs[i].jour; else break; }
+    var duree = L.jour - depuis;
+    if (a.m2 && duree >= D.sBloque) return { cl: "t-bloque", ic: "🔴 " + court(a, x.n), tip: tip + " — même niveau depuis " + duree + " jours" + (x.b ? ", essais ratés répétés" : "") };
+    if (x.b) return { cl: "t-essais", ic: "🟠 " + court(a, x.n), tip: tip + " — plusieurs essais ratés au même endroit" };
+    if (prev && a.m2 && x.n > prev.n) return { cl: "t-avance", ic: "🟢 " + court(a, x.n), tip: tip + " — a progressé depuis le code précédent" };
+    return { cl: "t-vu", ic: court(a, x.n), tip: tip + (a.m2 && duree ? " — même niveau depuis " + duree + " jours" : "") };
+  }
+  function court(a, n) {
+    if (!a.m2 || !n) return "ouvert";
+    if (a.id === "calcul-mental") return "S" + a.m2.txt(n).replace("Semaine ", "");
+    if (a.id === "commis-chef-fractions") return n + "/6";
+    return n + "/" + a.m2.max;
+  }
+
+  /* ---------- Tableau de la classe ---------- */
+  function tableau() {
+    $("sBloque").value = D.sBloque; $("sDecroche").value = D.sDecroche;
+    if (!D.eleves.length) { $("classe").innerHTML = '<tr><td class="petit">Ajoute tes élèves pour voir le tableau.</td></tr>'; return; }
+    var auj = SUIVI.jour();
+    var h = "<tr><th style='text-align:left'>Élève</th><th>Dernier code</th>" + COLONNES.map(function (a) { return "<th class='m'>" + a.nom + "</th>"; }).join("") + "</tr>";
+    D.eleves.forEach(function (el) {
+      var cs = codesDe(el);
+      h += "<tr><td class='nom' data-el='" + esc(el) + "'>" + esc(el) + "</td>";
+      if (!cs.length) { h += "<td><span class='decroche'>aucun code</span></td>" + COLONNES.map(function () { return "<td class='t-rien'>·</td>"; }).join("") + "</tr>"; return; }
+      var L = cs[cs.length - 1], age = auj - L.jour;
+      h += "<td>" + SUIVI.dateDe(L.jour) + (age >= D.sDecroche ? "<br><span class='decroche'>⚪ " + age + " j sans code</span>" : "") + "</td>";
+      COLONNES.forEach(function (a) {
+        var s = signal(cs, a), extra = sous(a).map(function (b) { var x = L.act[b.id]; return x && x.n ? "<br><small>" + b.nom.split(":").pop().trim() + " : " + court(b, x.n) + "</small>" : ""; }).join("");
+        h += "<td class='c " + s.cl + "' title='" + esc(s.tip) + "'>" + s.ic + extra + "</td>";
+      });
+      h += "</tr>";
+    });
+    $("classe").innerHTML = h;
+    $("classe").querySelectorAll("td.nom").forEach(function (td) { td.onclick = function () { detail(td.dataset.el); }; });
+  }
+  $("sBloque").onchange = function () { D.sBloque = Math.max(7, +this.value || 21); sauver(); tableau(); };
+  $("sDecroche").onchange = function () { D.sDecroche = Math.max(3, +this.value || 14); sauver(); tableau(); };
+
+  /* ---------- Détail d'un élève ---------- */
+  function detail(el) {
+    var cs = codesDe(el), dl = $("detail");
+    var h = "<div class='row' style='justify-content:space-between'><h2>📈 " + esc(el) + "</h2><button class='s' id='fermer'>Fermer</button></div>";
+    if (!cs.length) h += "<p>Aucun code pour l'instant.</p>";
+    else {
+      h += "<div class='scroll'><table><tr><th style='text-align:left'>Activité</th>" + cs.map(function (c, i) { return "<th>" + SUIVI.dateDe(c.jour) + "<br><button class='d' data-sup='" + i + "' style='padding:1px 8px;font-size:12px'>suppr.</button></th>"; }).join("") + "</tr>";
+      A.forEach(function (a) {
+        if (!cs.some(function (c) { return c.act[a.id] && c.act[a.id].v; })) return;
+        h += "<tr><td style='text-align:left;font-weight:700'>" + a.nom + "</td>" + cs.map(function (c, i) {
+          var x = c.act[a.id], p = i ? cs[i - 1].act[a.id] : null;
+          if (!x || !x.v) return "<td class='t-rien'>—</td>";
+          var up = p && a.m2 && x.n > p.n;
+          return "<td class='" + (up ? "t-avance" : x.b ? "t-essais" : "") + "'>" + texteNiveau(a, x.n) + (x.b ? " 🟠" : "") + (up ? " ⬆" : "") + "</td>";
+        }).join("") + "</tr>";
+      });
+      h += "</table></div><p class='petit'>⬆ = a progressé depuis le code précédent · 🟠 = plusieurs essais ratés au même endroit.</p>";
+    }
+    dl.innerHTML = h; dl.showModal();
+    $("fermer").onclick = function () { dl.close(); };
+    dl.querySelectorAll("[data-sup]").forEach(function (b) { b.onclick = function () {
+      var c = cs[+b.dataset.sup]; if (!confirm("Supprimer le code du " + SUIVI.dateDe(c.jour) + " ?")) return;
+      D.codes.splice(D.codes.indexOf(c), 1); sauver(); tableau(); detail(el);
+    }; });
+  }
+
+  /* ---------- Sauvegarde ---------- */
+  $("exporter").onclick = function () {
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(D, null, 1)], { type: "application/json" }));
+    a.download = "suivi-classe-" + new Date().toISOString().slice(0, 10) + ".json"; a.click();
+  };
+  $("importer").onchange = function () {
+    var f = this.files[0]; if (!f) return;
+    var r = new FileReader();
+    r.onload = function () {
+      try { var x = JSON.parse(r.result); if (!x.eleves || !x.codes) throw 0; if (!confirm("Remplacer les données actuelles par celles du fichier ?")) return; D = x; sauver(); tout(); }
+      catch (e) { alert("Ce fichier n'est pas une sauvegarde du tableau de bord."); }
+    };
+    r.readAsText(f);
+  };
+  $("effacer").onclick = function () {
+    if (!confirm("Effacer tous les prénoms et tous les codes de ce navigateur ? (Pense à exporter avant si besoin.)")) return;
+    D = { eleves: [], codes: [], sBloque: 21, sDecroche: 14 }; sauver(); tout();
+  };
+
+  function tout() { majEleves(); tableau(); }
+  tout();
+})();
+</script>
+</body>
+</html>
