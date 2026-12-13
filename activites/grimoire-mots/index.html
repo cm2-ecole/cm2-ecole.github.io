@@ -106,6 +106,12 @@
   .fin .medaillon{margin:0 auto}
   @keyframes brille{0%{transform:scale(.4) rotate(-30deg);opacity:0}60%{transform:scale(1.25) rotate(10deg);opacity:1}100%{transform:scale(1)}}
   .nouveau{display:inline-block;animation:brille .9s ease-out both}
+  .valide{display:flex;align-items:center;gap:10px;margin-top:16px;background:#f0fdf4;border:2px dashed #86efac;border-radius:14px;padding:10px 14px;font-weight:700;cursor:pointer}
+  .valide input{width:26px;height:26px;accent-color:#16a34a;flex:none}
+  .valide .quand{font-weight:400;color:#166534}
+  .officiel{margin:8px 2px 0;font-size:.9em;color:#5f5b80}
+  .ligne a.valide-classe{background:#22c55e;color:#fff}
+  .sort.valide-classe{background:#f0fdf4;border-color:#86efac}
   body.enjeu #suivi-btn{display:none!important}
   @media (max-width:600px){body{font-size:17px}.medaillon{width:84px;height:84px;font-size:40px}.ligne a{min-width:44px;height:46px}}
   @media (prefers-reduced-motion:reduce){.nouveau{animation:none}}
@@ -536,6 +542,15 @@ VOC14(){
 /* =========================================================
    LE GRIMOIRE
    ========================================================= */
+
+/* Validation en classe : même case que dans « Mes compétences » (cochée par l'élève) */
+var CLE_VALIDES = "competences-valides-v1";
+function valides() { try { return JSON.parse(localStorage.getItem(CLE_VALIDES)) || {}; } catch (e) { return {}; } }
+function setValide(code, oui) { var v = valides(); if (oui) v[code] = new Date().toLocaleDateString("fr-FR"); else delete v[code]; try { localStorage.setItem(CLE_VALIDES, JSON.stringify(v)); } catch (e) {} }
+function caseValide(code) {
+  var d = valides()[code];
+  return '<label class="valide"><input type="checkbox" id="val-classe"' + (d ? " checked" : "") + "> ✅ Ma maîtresse l'a validée en classe" + (d ? " <span class='quand'>(le " + d + ")</span>" : "") + '</label><p class="officiel">📘 Le seul livret officiel est ton <b>livret de réussite</b>, dans le cartable.</p>';
+}
 var CLE = "grimoireMots_v1";
 var ST = (function () { try { return JSON.parse(localStorage.getItem(CLE)); } catch (e) { return null; } })() || {};
 ST.c = ST.c || {}; ST.used = ST.used || {};
@@ -584,7 +599,8 @@ function bandeau() {
   document.getElementById("rang").innerHTML = "<b>" + r[2] + " " + r[1] + "</b><small>💎 " + totalCr() + "/42 cristaux · 🌟 " + nbPrets() + "/14 sorts maîtrisés" + (p ? " · encore " + (p[0] - totalCr()) + " 💎 pour devenir " + p[1] : "") + "</small>";
   document.getElementById("ligne").innerHTML = COMPS.map(function (c) {
     var e = ST.c[c.c], n = e ? e.cr : 0;
-    return '<a href="#' + c.c + '" class="' + (e && e.pret ? "pret" : "") + (c.c === courant ? " ici" : "") + '" title="' + esc(c.s) + '">' + c.c.replace("VOC", "") + "<small>" + (e && e.pret ? "🌟" : n ? "💎".repeat(n) : "·") + "</small></a>";
+    var vc = valides()[joli(c.c)];
+    return '<a href="#' + c.c + '" class="' + (vc ? "valide-classe" : e && e.pret ? "pret" : "") + (c.c === courant ? " ici" : "") + '" title="' + esc(c.s) + '">' + c.c.replace("VOC", "") + "<small>" + (vc ? "✅" : e && e.pret ? "🌟" : n ? "💎".repeat(n) : "·") + "</small></a>";
   }).join("");
 }
 
@@ -599,7 +615,8 @@ function accueil() {
     var L = CHAP_LOOK[i];
     return '<section class="chapitre" style="--c:' + L.c + '"><h2>' + L.emo + " Chapitre " + (i + 1) + " · " + ch.nom + "</h2>" + ch.codes.map(function (code) {
       var c = compDe(code), e = ST.c[code];
-      return '<a class="sort' + (e && e.pret ? " pret" : "") + '" href="#' + code + '"><span class="code">' + EMO[code] + " " + code.replace("VOC", "") + '</span><span class="t">' + c.s + tagDe(c) + "<small>" + joli(code) + "</small></span>" + (e && e.pret ? '<span class="cristaux">🌟</span>' : cristaux(e ? e.cr : 0)) + "</a>";
+      var vc = valides()[joli(code)];
+      return '<a class="sort' + (vc ? " valide-classe" : e && e.pret ? " pret" : "") + '" href="#' + code + '"><span class="code">' + EMO[code] + " " + code.replace("VOC", "") + '</span><span class="t">' + c.s + tagDe(c) + "<small>" + joli(code) + (vc ? " · ✅ validé en classe" : "") + "</small></span>" + (e && e.pret ? '<span class="cristaux">🌟</span>' : cristaux(e ? e.cr : 0)) + "</a>";
     }).join("") + "</section>";
   }).join("") + "</div>";
   app.innerHTML = h;
@@ -617,9 +634,11 @@ function pageSort(code) {
   h += '<div class="actions"><button class="btn" id="go">' + (e.pret ? "🔁 S'entraîner encore" : "✨ Lancer l'entraînement") + "</button></div>";
   var der = e.ess.slice(-2);
   if (!e.pret && der.length === 2 && der.every(function (s) { return s < 80; })) h += '<div class="conseil">🦉 Ce sort résiste ? Relis bien la page du grimoire ci-dessous avant de réessayer. Tu peux aussi demander de l\'aide.</div>';
+  h += caseValide(joli(code));
   h += '<div class="page"><h3>📜 La page du grimoire</h3>' + MEMO[code] + "</div>";
   if (e.ess.length) h += '<p class="note">Mes entraînements : ' + e.ess.map(function (s) { return s + " %"; }).join(" · ") + "</p>";
   app.innerHTML = h + "</div>";
+  document.getElementById("val-classe").onchange = function () { setValide(joli(code), this.checked); pageSort(code); };
   document.getElementById("go").onclick = function () { entrainement(code); };
 }
 
@@ -630,6 +649,8 @@ function bilan() {
   var h = '<div class="haut"><a class="pill" href="#">← Le grimoire</a></div><div class="carte"><h2>📋 Mon bilan pour le cahier de devoirs</h2>';
   h += prets.length ? "<p>Je suis prêt(e) pour l'évaluation en classe de :</p><ul>" + prets.map(function (c) { return "<li><b>" + joli(c.c) + "</b> — " + c.l + " <span class='note'>(depuis le " + ST.c[c.c].pret + ")</span></li>"; }).join("") + "</ul><div class='cahier'>✏️ Recopie dans ton <b>cahier de devoirs</b> : <b>" + prets.map(function (c) { return joli(c.c); }).join(", ") + "</b>.</div>"
     : "<p>Aucun sort n'est encore maîtrisé. Au travail, apprenti(e) ! 🪄</p>";
+  var vals = COMPS.filter(function (c) { return valides()[joli(c.c)]; });
+  if (vals.length) h += "<h3>✅ Validé en classe</h3><ul>" + vals.map(function (c) { return "<li><b>" + joli(c.c) + "</b> " + c.s + " <span class='note'>(le " + valides()[joli(c.c)] + ")</span></li>"; }).join("") + "</ul>";
   var enCours = COMPS.filter(function (c) { return ST.c[c.c] && !ST.c[c.c].pret && ST.c[c.c].cr; });
   if (enCours.length) h += "<h3>💎 En cours</h3><ul>" + enCours.map(function (c) { return "<li><b>" + joli(c.c) + "</b> " + c.s + " : " + ST.c[c.c].cr + "/3 cristaux</li>"; }).join("") + "</ul>";
   app.innerHTML = h + "</div>";

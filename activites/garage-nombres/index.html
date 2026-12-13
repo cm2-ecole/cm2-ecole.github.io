@@ -87,6 +87,11 @@
   .rangee .sig{background:none;color:var(--mut);padding:0}
   .ligne{width:100%;overflow-x:auto}
   .ligne svg{display:block;width:100%;height:auto;touch-action:manipulation}
+  .valide{display:flex;align-items:center;gap:10px;margin-top:16px;background:#f0fdf4;border:2px dashed #86efac;border-radius:14px;padding:10px 14px;font-weight:700;cursor:pointer}
+  .valide input{width:26px;height:26px;accent-color:#16a34a;flex:none}
+  .valide .quand{font-weight:400;color:#166534}
+  .officiel{margin:8px 2px 0;font-size:.9em;color:#5d6385}
+  .place.valide-classe{background:#f0fdf4;border:2px solid #22c55e}
   body.enjeu #suivi-btn{display:none!important}
   .ligne .tick{cursor:pointer}
   .ligne .tick:hover rect{fill:rgba(250,204,21,.25)}
@@ -114,6 +119,15 @@
 /* =========================================================
    DONNÉES : ateliers, compétences, niveaux
    ========================================================= */
+
+/* Validation en classe : même case que dans « Mes compétences » (cochée par l'élève) */
+var CLE_VALIDES = "competences-valides-v1";
+function valides() { try { return JSON.parse(localStorage.getItem(CLE_VALIDES)) || {}; } catch (e) { return {}; } }
+function setValide(code, oui) { var v = valides(); if (oui) v[code] = new Date().toLocaleDateString("fr-FR"); else delete v[code]; try { localStorage.setItem(CLE_VALIDES, JSON.stringify(v)); } catch (e) {} }
+function caseValide(code) {
+  var d = valides()[code];
+  return '<label class="valide"><input type="checkbox" id="val-classe"' + (d ? " checked" : "") + "> ✅ Ma maîtresse l'a validée en classe" + (d ? " <span class='quand'>(le " + d + ")</span>" : "") + '</label><p class="officiel">📘 Le seul livret officiel est ton <b>livret de réussite</b>, dans le cartable.</p>';
+}
 var CLE = "garageNombres_v1";
 var NIV = [null,
   { nom: "CE1", piece: "le châssis", emo: "🔩", jusque: "jusqu'à 1 000" },
@@ -440,7 +454,8 @@ function accueil() {
     return '<section class="atelier" style="--c:' + at.c + ";--cl:" + at.cl + '"><h2>' + at.emo + " " + at.nom + '</h2><p class="q">' + at.quoi + " · " + at.codes.join(", ") + "</p>" +
       (fait ? '<div class="parking">' + at.codes.map(function (code) {
         var c = S.c[code];
-        return '<a class="place' + (c && c.pret ? " pret" : "") + '" href="#' + code + '">' + voiture(pieces(code), c && c.pret, at.c) + "<b>" + code + "</b><small>" + etiquette(code) + "</small></a>";
+        var vc = valides()[code];
+        return '<a class="place' + (vc ? " valide-classe" : c && c.pret ? " pret" : "") + '" href="#' + code + '">' + voiture(pieces(code), c && c.pret, at.c) + "<b>" + code + "</b><small>" + (vc ? "✅ validé en classe" : etiquette(code)) + "</small></a>";
       }).join("") + "</div>" + '<button class="btn gris" data-diag="' + at.id + '" style="align-self:flex-start;font-size:.85em;padding:8px 12px">🔁 Refaire le diagnostic</button>'
         : '<div class="verrou">🔧 Avant de construire, le garagiste vérifie ce que tu sais déjà : ' + at.codes.length + " compétences, environ " + (at.codes.length * 3) + " questions.</div>" + '<button class="btn" data-diag="' + at.id + '" style="align-self:flex-start">🔍 Passer le diagnostic</button>') +
       "</section>";
@@ -459,7 +474,7 @@ function accueil() {
 function pageCompetence(code) {
   document.body.classList.remove("enjeu");
   var at = atelierDe(code); couleurs(at); compteur();
-  if (!S.diag[at.id]) { app.innerHTML = '<div class="haut"><a class="pill" href="#">← Le garage</a></div><div class="carte"><h2>' + at.emo + " " + at.nom + "</h2><p>Pour travailler <b>" + code + "</b>, passe d'abord le diagnostic de cet atelier.</p><button class='btn' id='go'>🔍 Passer le diagnostic</button></div>"; document.getElementById("go").onclick = function () { diagnostic(at); }; return; }
+  if (!S.diag[at.id]) { app.innerHTML = '<div class="haut"><a class="pill" href="#">← Le garage</a></div><div class="carte"><h2>' + at.emo + " " + at.nom + "</h2><p>Pour travailler <b>" + code + "</b>, passe d'abord le diagnostic de cet atelier.</p><button class='btn' id='go'>🔍 Passer le diagnostic</button>" + caseValide(code) + "</div>"; document.getElementById("go").onclick = function () { diagnostic(at); }; document.getElementById("val-classe").onchange = function () { setValide(code, this.checked); pageCompetence(code); }; return; }
   var c = C(code), p = pieces(code), co = COMP[code];
   var h = '<div class="haut"><a class="pill" href="#">← Le garage</a><span class="pill" style="border-color:' + at.c + '">' + at.emo + " " + at.nom + "</span></div>";
   h += '<div class="carte"><div class="entete">' + voiture(p, c.pret, at.c) + "<div><h2>" + code + '</h2><div class="je">' + co.je + "</div><div>" + (c.pret ? "🏁 <b>Voiture prête</b> depuis le " + c.pret + "." : "Tu travailles au niveau <b>" + NIV[c.niv].nom + "</b> : tu poses " + NIV[c.niv].piece + " " + NIV[c.niv].emo + ".") + "</div></div></div>";
@@ -471,8 +486,10 @@ function pageCompetence(code) {
   }).join("") + "</div>";
   var dernier = (c.ess[c.niv] || []);
   if (!c.pret && dernier.length >= 2 && Math.max.apply(null, dernier.slice(-2)) < 5) h += '<p class="retour ko">🧰 Ce niveau résiste ? Relis bien le mémo ci-dessous, puis réessaie. Tu peux aussi demander de l\'aide à ta maîtresse.</p>';
+  h += caseValide(code);
   h += '<div class="memo" style="margin-top:14px"><h3>📒 Le mémo du garagiste</h3>' + co.memo + "</div></div>";
   app.innerHTML = h;
+  document.getElementById("val-classe").onchange = function () { setValide(code, this.checked); pageCompetence(code); };
   app.querySelectorAll("[data-l]").forEach(function (b) { b.onclick = function () { serie(code, +b.dataset.l); }; });
 }
 
@@ -483,6 +500,8 @@ function bilan() {
   var h = '<div class="haut"><a class="pill" href="#">← Le garage</a></div><div class="carte"><h2>📋 Mon bilan pour le cahier de devoirs</h2>';
   h += prets.length ? "<p>Je suis prêt(e) pour l'évaluation en classe de :</p><ul class='bilan'>" + prets.map(function (c) { return "<li><b>" + c + "</b> — " + COMP[c].je + " <span class='petit'>(depuis le " + S.c[c].pret + ")</span></li>"; }).join("") + "</ul><div class='cahier'>✏️ Recopie les codes dans ton <b>cahier de devoirs</b> pour ta maîtresse : <b>" + prets.join(", ") + "</b>.</div>"
     : "<p>Aucune voiture n'est encore prête. Continue à construire !</p>";
+  var vals = Object.keys(COMP).filter(function (c) { return valides()[c]; });
+  if (vals.length) h += "<h3>✅ Validé en classe</h3><ul class='bilan'>" + vals.map(function (c) { return "<li><b>" + c + "</b> <span class='petit'>(le " + valides()[c] + ")</span></li>"; }).join("") + "</ul>";
   var enCours = Object.keys(COMP).filter(function (c) { return S.c[c] && !S.c[c].pret; });
   if (enCours.length) h += "<h3>🔧 En construction</h3><ul class='bilan'>" + enCours.map(function (c) { return "<li><b>" + c + "</b> : niveau " + NIV[S.c[c].niv].nom + "</li>"; }).join("") + "</ul>";
   app.innerHTML = h + "</div>";
