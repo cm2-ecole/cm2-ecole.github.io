@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Devoir Calcul Mental — Semaine 1</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            line-height: 1.6;
+            color: #2c3e50;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.4em;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .section {
+            padding: 30px;
+            border-bottom: 3px solid #ecf0f1;
+        }
+
+        .section:last-child {
+            border-bottom: none;
+        }
+
+        .section-title {
+            font-size: 1.5em;
+            color: #667eea;
+            margin-bottom: 20px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .emoji-icon {
+            font-size: 1.3em;
+        }
+
+        /* LEÇON */
+        .lecon-box {
+            background: #f0f4ff;
+            border-left: 5px solid #667eea;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .astuce {
+            background: white;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+
+        .astuce h3 {
+            color: #667eea;
+            margin-bottom: 12px;
+            font-size: 1.1em;
+        }
+
+        .astuce-numero {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 32px;
+            font-weight: 700;
+            margin-right: 10px;
+        }
+
+        .exemple {
+            background: #fffacd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 12px 0;
+            border-radius: 4px;
+            font-size: 0.95em;
+        }
+
+        .pourquoi {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 15px;
+            margin: 12px 0;
+            border-radius: 4px;
+            font-size: 0.95em;
+        }
+
+        /* ENTRAÎNEMENTS */
+        .entrainement {
+            background: #fff9e6;
+            border: 2px solid #ffc107;
+            border-radius: 8px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+
+        .entrainement-titre {
+            font-size: 1.2em;
+            color: #ff6b6b;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .grille-calculs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .calcul-box {
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .calcul-box:hover {
+            border-color: #667eea;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .calcul-box.actif {
+            background: #e8f5e9;
+            border-color: #4caf50;
+        }
+
+        .espace-reponse {
+            margin-top: 12px;
+            font-size: 0.9em;
+            color: #666;
+            min-height: 30px;
+        }
+
+        /* SECTION AIDE */
+        .aide-section {
+            background: #fce4ec;
+            border: 2px dashed #e91e63;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .aide-titre {
+            color: #e91e63;
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 1.05em;
+        }
+
+        .astuce-aide {
+            background: white;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 4px;
+            border-left: 4px solid #e91e63;
+            font-size: 0.95em;
+        }
+
+        /* SIGNATURE */
+        .signature {
+            background: #f5f5f5;
+            border-top: 2px solid #ddd;
+            padding: 20px;
+            margin-top: 20px;
+            text-align: center;
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .signature input {
+            width: 300px;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin-top: 10px;
+            font-size: 0.9em;
+        }
+
+        .checkbox-parent {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+            font-size: 0.95em;
+        }
+
+        .checkbox-parent input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .btn-retour {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 20px;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-retour:hover {
+            background: #764ba2;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .section {
+                padding: 20px;
+            }
+
+            .grille-calculs {
+                grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            }
+
+            .signature input {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- BOUTON RETOUR -->
+        <div style="padding: 20px 30px;">
+            <button class="btn-retour" onclick="window.history.back()">← Retour aux devoirs</button>
+        </div>
+
+        <!-- HEADER -->
+        <div class="header">
+            <h1>📚 Devoir Calcul Mental</h1>
+            <p>Semaine 1 — Ajouter et Soustraire 9</p>
+        </div>
+
+        <!-- SECTION 1 : JE COMPRENDS -->
+        <div class="section">
+            <div class="section-title">
+                <span class="emoji-icon">💡</span>
+                <span>Je comprends la technique</span>
+            </div>
+
+            <div class="lecon-box">
+                <p style="margin-bottom: 15px; font-size: 1.05em; font-weight: 600;">
+                    <strong>Objectif :</strong> Ajouter ou soustraire 9 rapidement, sans compter sur les doigts !
+                </p>
+
+                <!-- ASTUCE 1 : AJOUTER 9 -->
+                <div class="astuce">
+                    <h3>
+                        <span class="astuce-numero">1</span>
+                        Pour ajouter 9 : "J'ajoute 10, puis j'enlève 1"
+                    </h3>
+                    <p style="margin: 10px 0;">
+                        <strong>La règle :</strong> Quand tu ajoutes 9, c'est presque comme ajouter 10 (c'est plus facile !), 
+                        mais après, tu enlèves 1 parce que c'était 9 et pas 10.
+                    </p>
+                    
+                    <div class="exemple">
+                        <strong>Exemple 1 :</strong> 24 + 9 = ?<br>
+                        ✓ Je fais 24 + 10 = 34<br>
+                        ✓ Puis je retire 1 : 34 - 1 = 33<br>
+                        <strong>Réponse : 24 + 9 = 33</strong>
+                    </div>
+
+                    <div class="exemple">
+                        <strong>Exemple 2 :</strong> 47 + 9 = ?<br>
+                        ✓ Je fais 47 + 10 = 57<br>
+                        ✓ Puis je retire 1 : 57 - 1 = 56<br>
+                        <strong>Réponse : 47 + 9 = 56</strong>
+                    </div>
+
+                    <div class="pourquoi">
+                        <strong>Pourquoi ça marche ?</strong><br>
+                        9 = 10 - 1<br>
+                        Donc ajouter 9 = ajouter 10 et soustraire 1<br>
+                        C'est plus rapide parce que "ajouter 10" il n'y a que la <strong>dizaine</strong> qui change ! 
+                        (La <strong>dizaine</strong> monte de 1 : 20 → 30, 40 → 50, etc.)
+                    </div>
+                </div>
+
+                <!-- ASTUCE 2 : SOUSTRAIRE 9 -->
+                <div class="astuce">
+                    <h3>
+                        <span class="astuce-numero">2</span>
+                        Pour soustraire 9 : "Je soustrais 10, puis j'ajoute 1"
+                    </h3>
+                    <p style="margin: 10px 0;">
+                        <strong>La règle :</strong> C'est l'inverse ! Tu soustrais d'abord 10 (c'est facile), 
+                        puis tu ajoutes 1 parce que tu as enlevé trop (tu as enlevé 10 au lieu de 9).
+                    </p>
+                    
+                    <div class="exemple">
+                        <strong>Exemple 1 :</strong> 35 - 9 = ?<br>
+                        ✓ Je fais 35 - 10 = 25<br>
+                        ✓ Puis j'ajoute 1 : 25 + 1 = 26<br>
+                        <strong>Réponse : 35 - 9 = 26</strong>
+                    </div>
+
+                    <div class="exemple">
+                        <strong>Exemple 2 :</strong> 52 - 9 = ?<br>
+                        ✓ Je fais 52 - 10 = 42<br>
+                        ✓ Puis j'ajoute 1 : 42 + 1 = 43<br>
+                        <strong>Réponse : 52 - 9 = 43</strong>
+                    </div>
+
+                    <div class="pourquoi">
+                        <strong>Pourquoi ça marche ?</strong><br>
+                        9 = 10 - 1<br>
+                        Donc soustraire 9 = soustraire 10 et ajouter 1<br>
+                        "Soustraire 10" il n'y a que la <strong>dizaine</strong> qui change ! 
+                        (La <strong>dizaine</strong> baisse de 1 : 30 → 20, 50 → 40, etc.)
+                    </div>
+                </div>
+
+                <p style="margin-top: 20px; padding: 15px; background: #e3f2fd; border-radius: 6px; font-weight: 600; color: #1565c0;">
+                    💪 <strong>Le secret :</strong> Ajouter ou soustraire 9 c'est juste ajouter/soustraire 10, 
+                    puis corriger de 1. C'est automatique une fois qu'on comprend !
+                </p>
+            </div>
+        </div>
+
+        <!-- SECTION 2 : ENTRAÎNEMENT 1 -->
+        <div class="section">
+            <div class="section-title">
+                <span class="emoji-icon">🎯</span>
+                <span>Entraînement 1 (Lundi soir ou Mardi soir)</span>
+            </div>
+
+            <div class="entrainement">
+                <div class="entrainement-titre">📝 Calcule et écris ton astuce</div>
+                <p style="margin-bottom: 15px; color: #333;">
+                    <strong>Consigne :</strong> Pour chaque calcul, écris d'abord ton astuce (ajoute/soustrais 10, puis corrige de 1), 
+                    puis donne le résultat. Prends ton temps pour bien comprendre !
+                </p>
+
+                <div class="grille-calculs">
+                    <div class="calcul-box" onclick="afficheSolution(this)">
+                        13 + 9
+                        <div class="espace-reponse" style="display:none;">
+                            Astuce: 13+10=23, 23-1=22 → <strong>22</strong>
+                        </div>
+                    </div>
+                    <div class="calcul-box" onclick="afficheSolution(this)">
+                        26 - 9
+                        <div class="espace-reponse" style="display:none;">
+                            Astuce: 26-10=16, 16+1=17 → <strong>17</strong>
+                        </div>
+                    </div>
+                    <div class="calcul-box" onclick="afficheSolution(this)">
+                        31 + 9
+                        <div class="espace-reponse" style="display:none;">
+                            Astuce: 31+10=41, 41-1=40 → <strong>40</strong>
+                        </div>
+                    </div>
+                    <div class="calcul-box" onclick="afficheSolution(this)">
+                        44 - 9
+                        <div class="espace-reponse" style="display:none;">
+                            Astuce: 44-10=34, 34+1=35 → <strong>35</strong>
+                        </div>
+                    </div>
+                    <div class="calcul-box" onclick="afficheSolution(this)">
+                        18 + 9
+                        <div class="espace-reponse" style="display:none;">
+                            Astuce: 18+10=28, 28-1=27 → <strong>27</strong>
+                        </div>
+                    </div>
+                    <div class="calcul-box" onclick="afficheSolution(this)">
+                        55 - 9
+                        <div class="espace-reponse" style="display:none;">
+                            Astuce: 55-10=45, 45+1=46 → <strong>46</strong>
+                        </div>
+                    </div>
+                    <div class="calcul-box" onclick="afficheSolution(this)">
+                        42 + 9
+                        <div class="espace-reponse" style="display:none;">
+                            Astuce: 42+10=52, 52-1=51 → <strong>51</strong>
+                        </div>
+                    </div>
+                    <div class="calcul-box" onclick="afficheSolution(this)">
+                        67 - 9
+                        <div class="espace-reponse" style="display:none;">
+                            Astuce: 67-10=57, 57+1=58 → <strong>58</strong>
+                        </div>
+                    </div>
+                    <div class="calcul-box" onclick="afficheSolution(this)">
+                        21 + 9
+                        <div class="espace-reponse" style="display:none;">
+                            Astuce: 21+10=31, 31-1=30 → <strong>30</strong>
+                        </div>
+                    </div>
+                    <div class="calcul-box" onclick="afficheSolution(this)">
+                        38 - 9
+                        <div class="espace-reponse" style="display:none;">
+                            Astuce: 38-10=28, 28+1=29 → <strong>29</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="aide-section">
+                    <div class="aide-titre">❓ Si tu bloques...</div>
+                    <div class="astuce-aide">
+                        <strong>N'oublie pas :</strong> Ajouter 9 = ajouter 10 puis enlever 1
+                    </div>
+                    <div class="astuce-aide">
+                        <strong>N'oublie pas :</strong> Soustraire 9 = soustraire 10 puis ajouter 1
+                    </div>
+                    <div class="astuce-aide">
+                        <strong>Conseil :</strong> Dis à haute voix ton astuce en faisant le calcul. Cela aide le cerveau à mémoriser !
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 3 : ENTRAÎNEMENT 2 -->
+        <div class="section">
+            <div class="section-title">
+                <span class="emoji-icon">⚡</span>
+                <span>Entraînement 2 (Jeudi soir)</span>
+            </div>
+
+            <div class="entrainement" style="background: #ffe8e8; border-color: #ff6b6b;">
+                <div class="entrainement-titre">⏱️ Calcule rapidement (sans forcément écrire l'astuce)</div>
+                <p style="margin-bottom: 15px; color: #333;">
+                    <strong>Consigne :</strong> Tu as déjà bien compris l'astuce ! Maintenant, calcule vite. 
+                    Tu peux vérifier en cliquant sur les calculs.
+                </p>
+
+                <div class="grille-calculs">
+                    <div class="calcul-box" onclick="afficheSolution(this)">
+                        15 + 9
+                        <div class="espace-reponse" style="display:none;">
+                            → <strong>24</strong>
+                        </div>
+                    </div>
+                    <div class="calcul-box" onclick="afficheSolution(this)">
+                        32 - 9
+                        <div class="espace-reponse" style="display:none;">
+                            → <strong>23</strong>
+                        </div>
+                    </div>
+                    <div class="calcul-box" onclick="afficheSolution(this)">
+                        29 + 9
+                        <div class="espace-reponse" style="display:none;">
+                            → <strong>38</strong>
+                        </div>
+                    </div>
+                    <div class="calcul-box" onclick="afficheSolution(this)">
+                        41 - 9
+                        <div class="espace-reponse" style="display:none;">
+                            → <strong>32</strong>
+                        </div>
+                    </div>
+                    <div class="calcul-box" onclick="afficheSolution(this)">
+                        17 + 9
+                        <div class="espace-reponse" style="display:none;">
+                            → <strong>26</strong>
+                        </div>
+                    </div>
+                    <div class="calcul-box" onclick="afficheSolution(this)">
+                        50 - 9
+                        <div class="espace-reponse" style="display:none;">
+                            → <strong>41</strong>
+                        </div>
+                    </div>
+                    <div class="calcul-box" onclick="afficheSolution(this)">
+                        36 + 9
+                        <div class="espace-reponse" style="display:none;">
+                            → <strong>45</strong>
+                        </div>
+                    </div>
+                    <div class="calcul-box" onclick="afficheSolution(this)">
+                        63 - 9
+                        <div class="espace-reponse" style="display:none;">
+                            → <strong>54</strong>
+                        </div>
+                    </div>
+                    <div class="calcul-box" onclick="afficheSolution(this)">
+                        22 + 9
+                        <div class="espace-reponse" style="display:none;">
+                            → <strong>31</strong>
+                        </div>
+                    </div>
+                    <div class="calcul-box" onclick="afficheSolution(this)">
+                        28 - 9
+                        <div class="espace-reponse" style="display:none;">
+                            → <strong>19</strong>
+                        </div>
+                    </div>
+                    <div class="calcul-box" onclick="afficheSolution(this)">
+                        19 + 9
+                        <div class="espace-reponse" style="display:none;">
+                            → <strong>28</strong>
+                        </div>
+                    </div>
+                    <div class="calcul-box" onclick="afficheSolution(this)">
+                        72 - 9
+                        <div class="espace-reponse" style="display:none;">
+                            → <strong>63</strong>
+                        </div>
+                    </div>
+                    <div class="calcul-box" onclick="afficheSolution(this)">
+                        45 + 9
+                        <div class="espace-reponse" style="display:none;">
+                            → <strong>54</strong>
+                        </div>
+                    </div>
+                    <div class="calcul-box" onclick="afficheSolution(this)">
+                        59 - 9
+                        <div class="espace-reponse" style="display:none;">
+                            → <strong>50</strong>
+                        </div>
+                    </div>
+                    <div class="calcul-box" onclick="afficheSolution(this)">
+                        34 + 9
+                        <div class="espace-reponse" style="display:none;">
+                            → <strong>43</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="aide-section">
+                    <div class="aide-titre">💡 Un petit défi ?</div>
+                    <div class="astuce-aide">
+                        <strong>Si tu trouves facile :</strong> Essaie avec des nombres plus grands comme 78 + 9 ou 105 - 9. L'astuce marche partout !
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 4 : BON À SAVOIR -->
+        <div class="section">
+            <div class="section-title">
+                <span class="emoji-icon">🧠</span>
+                <span>Bon à savoir (Erreurs courantes)</span>
+            </div>
+
+            <div style="background: #fff3e0; border-left: 5px solid #ff9800; padding: 20px; border-radius: 8px;">
+                <div style="margin-bottom: 15px;">
+                    <strong style="color: #ff6f00;">❌ Erreur 1 :</strong> "Je compte sur les doigts 1, 2, 3... jusqu'à 9"<br>
+                    <span style="color: #d84315;">✓ Mieux :</span> Utilise l'astuce ! C'est 100 fois plus rapide et c'est plus sûr.
+                </div>
+                <div>
+                    <strong style="color: #ff6f00;">❌ Erreur 2 :</strong> "Je confonds l'astuce : est-ce que j'enlève ou j'ajoute 1 ?"<br>
+                    <span style="color: #d84315;">✓ Mieux :</span> Dis toujours : "J'ajoute/soustrais 10, puis je corrige de 1" à voix haute.
+                </div>
+            </div>
+        </div>
+
+        <!-- SIGNATURE -->
+        <div class="section">
+            <div class="signature">
+                <p style="margin-bottom: 15px;">
+                    <strong>Pour ta maîtresse :</strong> Tes entraînements sont faits ! ✓
+                </p>
+
+                <div class="checkbox-parent">
+                    <input type="checkbox" id="checkbox1">
+                    <label for="checkbox1">✓ Entraînement 1 fait</label>
+                </div>
+                
+                <div class="checkbox-parent">
+                    <input type="checkbox" id="checkbox2">
+                    <label for="checkbox2">✓ Entraînement 2 fait</label>
+                </div>
+
+                <p style="margin-top: 15px; font-weight: 600;">
+                    Date du travail : ..................
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function afficheSolution(element) {
+            const reponse = element.querySelector('.espace-reponse');
+            if (reponse.style.display === 'none') {
+                reponse.style.display = 'block';
+                element.classList.add('actif');
+            } else {
+                reponse.style.display = 'none';
+                element.classList.remove('actif');
+            }
+        }
+    </script>
+</body>
+</html>
