@@ -62,7 +62,7 @@
           var n = 0; Object.keys(S.sk).forEach(function (k) { Object.keys(S.sk[k]).forEach(function (L) { var sc = S.sk[k][L].scores || []; if (sc.length && Math.max.apply(null, sc) >= 5) n++; }); });
           return { n: Math.min(15, n) };
         }, txt: compte(12, "macarons") } },
-    { id: "atelier-fractions-escalier", nom: "Atelier des fractions : escalier", m: "Maths", visite: "atelier-fractions", m2: { bits: 4, max: 10,
+    { id: "atelier-fractions-escalier", nom: "Atelier des fractions : escalier", m: "Maths", visite: "atelier-fractions", ancien: true, m2: { bits: 4, max: 10,
         lire: function () { var S = lit("atelier-fractions-v1"); return { n: S && S.stairs ? Math.min(15, (S.stairs.solved || []).length) : 0 }; },
         txt: compte(10, "marches") } },
     { id: "fractions-droites", nom: "Atelier des fractions : droites", m: "Maths", m2: { bits: 4, max: 9,
@@ -89,6 +89,9 @@
           }
           return { n: n, b: b };
         }, txt: compte(5, "insignes") } },
+    { id: "garage-nombres", nom: "Le garage des nombres", m: "Maths", nouveau: true, m2: { bits: 4, max: 15,
+        lire: function () { var S = lit("garageNombres_v1"); if (!S || !S.c) return { n: 0 }; return { n: Object.keys(S.c).filter(function (k) { return S.c[k].pret; }).length }; },
+        txt: compte(15, "voitures prêtes") } },
     { id: "calendrier-enigmes-2", nom: "Calendrier des énigmes", m: "Concours", m2: { bits: 5, max: 24,
         lire: function () { var s = lit("avent-enigmes-2026-n2"); return { n: s && s.solved ? Math.min(31, Object.keys(s.solved).length) : 0 }; },
         txt: compte(24, "énigmes") } },
@@ -114,19 +117,22 @@
     });
     return e;
   }
-  function champs() {
-    var f = [["version", 1], ["jour", 10]];
-    VISIBLES.forEach(function (a) { f.push(["v:" + a.id, 1]); });
-    ACTS.forEach(function (a) { if (a.m2) { f.push(["n:" + a.id, a.m2.bits]); if (a.m2.bloc) f.push(["b:" + a.id, 1]); } });
+  /* Version 0 : codes de novembre-décembre 2026. Version 1 : ajoute le garage des nombres
+     (le jour tient sur 9 bits, l'escalier de l'atelier n'est plus transmis). */
+  function champs(ver) {
+    var garde = function (a) { return ver ? !a.ancien : !a.nouveau; };
+    var f = [["version", 1], ["jour", ver ? 9 : 10]];
+    VISIBLES.filter(garde).forEach(function (a) { f.push(["v:" + a.id, 1]); });
+    ACTS.filter(garde).forEach(function (a) { if (a.m2) { f.push(["n:" + a.id, a.m2.bits]); if (a.m2.bloc) f.push(["b:" + a.id, 1]); } });
     return f;
   }
   var MASQUE = 0x2b7e151628aed2a6abf7158n; // brouille les bits (pour varier les phrases)
   function versBits(e) {
     var x = 0n, pos = 0;
-    champs().forEach(function (c) {
+    champs(1).forEach(function (c) {
       var nom = c[0], w = c[1], val = 0;
-      if (nom === "version") val = 0;
-      else if (nom === "jour") val = e.jour % 1024;
+      if (nom === "version") val = 1;
+      else if (nom === "jour") val = e.jour % 512;
       else { var t = nom.split(":"), a = e.act[t[1]]; val = t[0] === "v" ? a.v : t[0] === "n" ? a.n : a.b; }
       val = Math.max(0, Math.min((1 << w) - 1, val));
       x |= BigInt(val) << BigInt(pos); pos += w;
@@ -135,14 +141,15 @@
     return x;
   }
   function depuisBits(x) {
-    var e = { jour: 0, act: {} }, pos = 0;
+    var e = { jour: 0, act: {} }, pos = 0, ver = Number(x & 1n);
     ACTS.forEach(function (a) { e.act[a.id] = { v: 0, n: 0, b: 0 }; });
-    champs().forEach(function (c) {
+    champs(ver).forEach(function (c) {
       var nom = c[0], w = c[1], val = Number((x >> BigInt(pos)) & BigInt((1 << w) - 1)); pos += w;
       if (nom === "jour") e.jour = val;
       else if (nom !== "version") { var t = nom.split(":"); e.act[t[1]][t[0]] = val; }
     });
-    ACTS.forEach(function (a) { if (a.visite) e.act[a.id].v = e.act[a.visite].v; });
+    ACTS.forEach(function (a) { if (a.visite) e.act[a.id].v = (ver && a.ancien) ? 0 : e.act[a.visite].v; });
+    if (ver) { var auj = jour() + 1; while (e.jour + 512 <= auj) e.jour += 512; }
     return e;
   }
   function somme(x) { var h = 11; for (var i = 0; i < PAYLOAD / 6; i++) h = (h * 37 + Number((x >> BigInt(6 * i)) & 63n) + 5) % 64; return h; }

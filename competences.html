@@ -62,6 +62,7 @@
   .bientot{background:#f3f4f6;border-radius:14px;padding:10px 14px;color:var(--mut)}
   .valide{display:flex;align-items:center;gap:10px;margin-top:14px;background:#f0fdf4;border:2px dashed #86efac;border-radius:14px;padding:10px 14px;font-weight:700;cursor:pointer}
   .valide input{width:26px;height:26px;accent-color:#16a34a}
+  .officiel{margin:8px 2px 0;font-size:.9em;color:var(--mut)}
   .fermer{margin-left:auto;background:#fff;border:2px solid var(--line);border-radius:999px;padding:4px 12px;font-weight:700}
   /* liste détaillée */
   .groupe{background:#fff;border-radius:20px;padding:12px 14px;margin-bottom:12px}
@@ -155,7 +156,7 @@
     if (st < 3) h += "<p>" + (auto === 2 ? "Bravo, tu as bien réussi dans les activités : tu es prêt(e) pour l'évaluation ! Montre-le à ta maîtresse." : auto === 1 ? "Tu as commencé : continue à t'entraîner jusqu'à être prêt(e) pour l'évaluation." : "Pour t'entraîner sur cette compétence :") + "</p>";
     h += L.length ? '<div class="acts">' + L.map(function (a) { return '<a class="act" href="' + a.lien + '" target="_blank" rel="noopener"><span>🎮 ' + esc(a.nom) + (a.txt ? "<small>" + esc(a.txt) + "</small>" : "") + '</span><span class="go">➜</span></a>'; }).join("") + "</div>"
       : '<div class="bientot">🚧 L\'activité pour cette compétence arrive bientôt. En attendant, entraîne-toi avec ta fiche en classe.</div>';
-    h += '<label class="valide"><input type="checkbox" id="val"' + (st === 3 ? " checked" : "") + "> ✅ Ma maîtresse l'a validée en classe</label></div>";
+    h += '<label class="valide"><input type="checkbox" id="val"' + (st === 3 ? " checked" : "") + "> ✅ Ma maîtresse l'a validée en classe</label><p class=\"officiel\">📘 Le seul livret officiel est ton <b>livret de réussite</b>, dans le cartable.</p></div>";
     var f = document.getElementById("fiche"); f.innerHTML = h;
     document.getElementById("ferme").onclick = function () { ouvert = null; f.innerHTML = ""; app.querySelectorAll(".codes .code").forEach(function (b) { b.classList.remove("on"); }); };
     document.getElementById("val").onchange = function () { setValide(code, this.checked); afficher(); };

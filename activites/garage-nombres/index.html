@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Le garage des nombres — N1 à N15</title>
+<style>
+  @import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap");
+  :root{--route:#1f2433;--route2:#2b3145;--jaune:#facc15;--ink:#1f2340;--mut:#5d6385;--line:#e4e2f2;--ok:#16a34a;--ko:#dc2626;--c:#ef4444;--cl:#fee2e2}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font:18px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#eef0f6;min-height:100dvh}
+  h1,h2,h3,.f{font-family:Fredoka,system-ui,sans-serif}
+  button{font:inherit;cursor:pointer;color:inherit}
+  header{background:var(--route);color:#fff;padding:14px 16px 18px;position:relative;overflow:hidden}
+  header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:repeating-linear-gradient(90deg,var(--jaune) 0 26px,var(--route) 26px 52px)}
+  header .in{max-width:980px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  header h1{margin:0;font-size:clamp(22px,4.5vw,32px);cursor:pointer}
+  header .sous{opacity:.85;font-size:.9em}
+  header .compteur{margin-left:auto;background:var(--route2);border-radius:999px;padding:6px 14px;font-weight:700}
+  .wrap{max-width:980px;margin:0 auto;padding:16px 14px 40px}
+  .btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:14px;padding:12px 18px;font-weight:800;background:var(--c);color:#fff;box-shadow:0 4px 0 color-mix(in srgb,var(--c) 70%,#000);text-decoration:none}
+  .btn:active{transform:translateY(2px);box-shadow:0 2px 0 color-mix(in srgb,var(--c) 70%,#000)}
+  .btn.gris{background:#fff;color:var(--ink);box-shadow:0 4px 0 #cfd2e0;border:2px solid var(--line)}
+  .btn.jaune{background:var(--jaune);color:#3b2f00;box-shadow:0 4px 0 #b9930a}
+  .btn[disabled]{opacity:.45;cursor:default}
+  .pill{display:inline-flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:700;text-decoration:none;color:inherit}
+  .haut{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+  .carte{background:#fff;border-radius:22px;padding:18px;box-shadow:0 4px 16px rgba(31,35,64,.07);margin-bottom:16px}
+  .bienvenue{background:linear-gradient(120deg,#fff,#fff8d6);border:3px solid var(--jaune)}
+  .bienvenue h2{margin:0 0 6px}
+  .ateliers{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+  .atelier{background:#fff;border-radius:22px;padding:16px;border-top:10px solid var(--c);box-shadow:0 4px 16px rgba(31,35,64,.07);display:flex;flex-direction:column;gap:10px}
+  .atelier h2{margin:0;font-size:1.25em;color:var(--c)}
+  .atelier .q{color:var(--mut);font-size:.92em;margin:0}
+  .parking{display:flex;flex-wrap:wrap;gap:8px}
+  .place{display:flex;flex-direction:column;align-items:center;width:92px;background:#f3f4f8;border:2px dashed #cfd2e0;border-radius:14px;padding:6px 4px 4px;text-decoration:none;color:inherit}
+  .place:hover{border-color:var(--c)}
+  .place b{font-family:Fredoka,system-ui,sans-serif}
+  .place small{font-size:.72em;color:var(--mut);text-align:center;line-height:1.1}
+  .place.pret{background:#ecfdf3;border:2px solid #86efac}
+  .verrou{background:#fff7e6;border-radius:14px;padding:10px 12px;font-size:.95em}
+  svg.auto{width:84px;height:46px;display:block}
+  /* page compétence */
+  .entete{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .entete svg.auto{width:200px;height:110px}
+  .entete h2{margin:0;color:var(--c)}
+  .entete .je{font-weight:700;font-size:1.1em;margin:4px 0}
+  .niveaux{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:12px}
+  .niv{border:3px solid var(--line);border-radius:16px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;background:#fafbff}
+  .niv .t{font-weight:800}
+  .niv.fait{border-color:#86efac;background:#f0fdf4}
+  .niv.ici{border-color:var(--c);background:var(--cl)}
+  .niv.ferme{opacity:.55}
+  .memo{background:#fffbea;border-left:6px solid var(--jaune);border-radius:12px;padding:10px 14px}
+  .memo h3{margin:0 0 4px}
+  .pretbox{background:#ecfdf3;border:3px solid #22c55e;border-radius:18px;padding:14px;margin:12px 0}
+  .cahier{background:#fff;border:2px dashed #94a3b8;border-radius:14px;padding:10px 14px;margin-top:10px;font-size:.95em}
+  /* questions */
+  .jeu{max-width:760px;margin:0 auto}
+  .prog{display:flex;gap:6px;margin:6px 0 14px}
+  .prog i{flex:1;height:10px;border-radius:6px;background:#dfe2ec}
+  .prog i.ok{background:#22c55e}.prog i.ko{background:#f87171}.prog i.ici{background:var(--c)}
+  .enonce{font-size:1.2em;font-weight:700;margin:4px 0 12px}
+  .grosnb{font:700 clamp(28px,7vw,44px) Fredoka,system-ui,sans-serif;letter-spacing:.02em;text-align:center;background:#f3f4f8;border-radius:16px;padding:10px;margin:8px 0 14px;word-break:break-word}
+  .rep{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:1.2em;font-weight:700}
+  input.n,input.t{font:700 1.2em Fredoka,system-ui,sans-serif;border:3px solid #cfd2e0;border-radius:14px;padding:8px 12px;min-width:0;width:220px;max-width:100%;color:var(--ink);background:#fff}
+  input.t{width:100%;font-family:system-ui,sans-serif;font-size:1.05em}
+  input.n:focus,input.t:focus{outline:none;border-color:var(--c)}
+  input.n.court{width:170px}
+  .choix{display:grid;gap:10px}
+  .choix.cmp{grid-template-columns:repeat(3,1fr);max-width:420px}
+  .choix button{border:3px solid #cfd2e0;background:#fff;border-radius:14px;padding:12px 14px;text-align:left;font-weight:700}
+  .choix.cmp button{text-align:center;font:700 1.8em Fredoka,system-ui,sans-serif}
+  .choix button.sel{border-color:var(--c);background:var(--cl)}
+  .choix button.bon{border-color:var(--ok);background:#dcfce7}
+  .choix button.faux{border-color:var(--ko);background:#fee2e2}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .retour{margin-top:14px;border-radius:16px;padding:12px 14px;font-weight:600}
+  .retour.ok{background:#dcfce7;color:#14532d}
+  .retour.ko{background:#fee2e2;color:#7f1d1d}
+  .ordre{display:flex;flex-wrap:wrap;gap:10px}
+  .ordre button{border:3px solid #cfd2e0;background:#fff;border-radius:14px;padding:8px 12px;font:700 1.1em Fredoka,system-ui,sans-serif;display:flex;align-items:center;gap:6px}
+  .ordre button[disabled]{opacity:.3}
+  .rangee{display:flex;flex-wrap:wrap;gap:8px;min-height:56px;background:#f3f4f8;border-radius:14px;padding:8px;margin:10px 0;align-items:center}
+  .rangee span{background:var(--c);color:#fff;border-radius:10px;padding:6px 10px;font:700 1em Fredoka,system-ui,sans-serif}
+  .rangee .sig{background:none;color:var(--mut);padding:0}
+  .ligne{width:100%;overflow-x:auto}
+  .ligne svg{display:block;width:100%;height:auto;touch-action:manipulation}
+  body.enjeu #suivi-btn{display:none!important}
+  .ligne .tick{cursor:pointer}
+  .ligne .tick:hover rect{fill:rgba(250,204,21,.25)}
+  .fin{text-align:center}
+  .fin .gros{font:700 2.4em Fredoka,system-ui,sans-serif}
+  .bilan li{margin:4px 0}
+  .petit{font-size:.85em;color:var(--mut)}
+  .diag-res{display:grid;gap:8px;margin:10px 0}
+  .diag-res div{display:flex;align-items:center;gap:10px;background:#f6f7fb;border-radius:12px;padding:8px 10px}
+  .diag-res div.pret{background:#ecfdf3}
+  .diag-res b{min-width:42px;font-family:Fredoka,system-ui,sans-serif;color:var(--c)}
+  @media (max-width:600px){body{font-size:17px}.entete svg.auto{width:150px;height:82px}input.n{width:100%}input.n.court{width:130px}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <span style="font-size:40px">🏭</span>
+  <div><h1 id="logo">Le garage des nombres</h1><div class="sous">Nombres entiers · N1 à N15 · construis une voiture par compétence</div></div>
+  <span class="compteur" id="compteur"></span>
+</div></header>
+<div class="wrap" id="app"></div>
+
+<script>
+"use strict";
+/* =========================================================
+   DONNÉES : ateliers, compétences, niveaux
+   ========================================================= */
+var CLE = "garageNombres_v1";
+var NIV = [null,
+  { nom: "CE1", piece: "le châssis", emo: "🔩", jusque: "jusqu'à 1 000" },
+  { nom: "CE2", piece: "les roues", emo: "🛞", jusque: "jusqu'à 10 000" },
+  { nom: "CM1", piece: "le moteur", emo: "⚙️", jusque: "jusqu'à 1 000 000" },
+  { nom: "CM2", piece: "la carrosserie", emo: "🚗", jusque: "jusqu'aux milliards" }];
+var ATELIERS = [
+  { id: 1, nom: "L'atelier des plans", emo: "📐", c: "#ef4444", cl: "#fee2e2", quoi: "Lire, écrire et représenter les nombres", codes: ["N1", "N2", "N3", "N4", "N5"] },
+  { id: 2, nom: "L'atelier des pièces détachées", emo: "🔧", c: "#2563eb", cl: "#dbeafe", quoi: "Comprendre comment un nombre est construit", codes: ["N6", "N7"] },
+  { id: 3, nom: "La piste d'essai", emo: "🛣️", c: "#16a34a", cl: "#dcfce7", quoi: "Repérer et placer sur une ligne graduée", codes: ["N8", "N9"] },
+  { id: 4, nom: "Le Grand Prix", emo: "🏆", c: "#ea580c", cl: "#ffedd5", quoi: "Comparer et ranger", codes: ["N10", "N11"] },
+  { id: 5, nom: "Le parking", emo: "🅿️", c: "#7c3aed", cl: "#ede9fe", quoi: "Encadrer et intercaler", codes: ["N12", "N13", "N14", "N15"] }];
+var COMP = {
+  N1: { je: "Je distingue chiffre et nombre.", memo: "Le <b>chiffre</b> des centaines, c'est <b>un seul chiffre</b> : celui qui est au rang des centaines.<br>Le <b>nombre</b> de centaines, c'est <b>tout ce qui est à gauche</b>, jusqu'au rang des centaines compris.<br>Dans 4 523 : chiffre des centaines = <b>5</b> ; nombre de centaines = <b>45</b>." },
+  N2: { je: "Je sais associer un nombre à différentes représentations.", memo: "Un même nombre peut s'écrire de plusieurs façons :<br>4 520 = 4 000 + 500 + 20 = (4 × 1 000) + (5 × 100) + (2 × 10) = 4 milliers, 5 centaines et 2 dizaines.<br>Attention à l'ordre : 2 dizaines + 4 milliers, c'est aussi 4 020 !<br>Et 45 centaines = 4 500." },
+  N3: { je: "Je sais lire à voix haute les nombres.", memo: "Je sépare le nombre en <b>classes</b> de 3 chiffres en partant de la droite : milliards | millions | mille | unités.<br>Je lis chaque classe puis son nom : 3 <b>052</b> 400 → « trois <b>millions</b> cinquante-deux <b>mille</b> quatre cents ».<br>Une classe 000 ne se lit pas." },
+  N4: { je: "Je sais écrire sous la dictée les nombres.", memo: "J'écoute classe par classe et je prépare les cases : _ _ _ | _ _ _ | _ _ _.<br>Chaque classe a <b>3 chiffres</b> (sauf la première) : « deux millions cinq mille huit » → 2 <b>005 008</b>.<br>Les zéros remplissent les rangs vides." },
+  N5: { je: "Je sais écrire en lettres les nombres.", memo: "<b>Mille</b> ne prend jamais de s. <b>Million</b> et <b>milliard</b> prennent un s au pluriel.<br><b>Cent</b> et <b>vingt</b> prennent un s s'ils sont multipliés et à la fin : deux cent<b>s</b>, quatre-vingt<b>s</b> ; mais deux cent un, quatre-vingt-trois, deux cent mille.<br>On met des traits d'union entre les mots (ou seulement sous 100 : les deux sont acceptés)." },
+  N6: { je: "Je connais la valeur des chiffres en fonction de leur position.", memo: "La valeur d'un chiffre dépend de son <b>rang</b>.<br>Dans 789, le 8 est au rang des dizaines : il vaut <b>80</b>.<br>Dans 3 <b>8</b>00 000, le 8 est au rang des centaines de mille : il vaut <b>800 000</b>." },
+  N7: { je: "Je sais décomposer un nombre entier.", memo: "Je démonte le nombre rang par rang : 4 507 = 4 000 + 500 + 7 = (4 × 1 000) + (5 × 100) + (7 × 1).<br>Les rangs à 0 disparaissent.<br>Pour les grands nombres, je peux décomposer par classes : 25 300 600 = (25 × 1 000 000) + (300 × 1 000) + 600." },
+  N8: { je: "Je sais lire / repérer un nombre sur une demi-droite graduée.", memo: "1. Je cherche <b>l'écart entre deux graduations</b> (le pas) : je prends deux nombres écrits et je divise leur écart par le nombre de petits espaces.<br>2. Je pars d'un nombre connu et j'avance de pas en pas jusqu'à la voiture." },
+  N9: { je: "Je sais placer un nombre sur une demi-droite graduée.", memo: "1. Je trouve le <b>pas</b> de la graduation.<br>2. Je calcule combien de pas il faut depuis un nombre connu pour arriver au nombre demandé.<br>Exemple : de 3 000 à 3 600 avec un pas de 200, il faut 3 pas." },
+  N10: { je: "Je sais comparer deux nombres avec <, >, =.", memo: "1. Le nombre qui a <b>le plus de chiffres</b> est le plus grand.<br>2. S'ils ont autant de chiffres, je compare <b>de gauche à droite</b> jusqu'au premier chiffre différent.<br>Le signe est une bouche ouverte vers le plus grand : 5 <b>&lt;</b> 8, 8 <b>&gt;</b> 5." },
+  N11: { je: "Je sais ranger des nombres dans l'ordre croissant ou décroissant.", memo: "<b>Croissant</b> : du plus petit au plus grand (on monte).<br><b>Décroissant</b> : du plus grand au plus petit (on descend).<br>Je compare d'abord le nombre de chiffres, puis les chiffres de gauche à droite." },
+  N12: { je: "Je sais encadrer un nombre à l'unité près.", memo: "J'écris le nombre juste <b>avant</b> et le nombre juste <b>après</b> : 4 567 &lt; <b>4 568</b> &lt; 4 569.<br>Attention aux passages : 4 999 &lt; 5 000 &lt; 5 001." },
+  N13: { je: "Je sais encadrer un nombre à la dizaine près.", memo: "Je cherche les deux <b>dizaines entières</b> (qui finissent par 0) qui entourent le nombre : 4 560 &lt; 4 568 &lt; 4 570.<br>Astuce : je remplace le chiffre des unités par 0, puis j'ajoute 10." },
+  N14: { je: "Je sais encadrer un nombre à la centaine près.", memo: "Je cherche les deux <b>centaines entières</b> (qui finissent par 00) : 4 500 &lt; 4 568 &lt; 4 600.<br>Astuce : je remplace les dizaines et les unités par 00, puis j'ajoute 100.<br>Attention : 4 968 → 4 900 &lt; 4 968 &lt; 5 000." },
+  N15: { je: "Je sais intercaler un nombre entier entre deux autres.", memo: "Je cherche un nombre plus grand que le premier et plus petit que le second.<br>Entre 1 200 et 1 300, je peux écrire 1 250 (ou 1 201, 1 299…).<br>Je regarde le chiffre qui change pour savoir où « glisser » mon nombre." }
+};
+function atelierDe(code) { for (var i = 0; i < ATELIERS.length; i++) if (ATELIERS[i].codes.indexOf(code) >= 0) return ATELIERS[i]; return null; }
+
+/* =========================================================
+   ENREGISTREMENT (sur l'appareil uniquement)
+   ========================================================= */
+var S = (function () { try { return JSON.parse(localStorage.getItem(CLE)); } catch (e) { return null; } })() || {};
+S.diag = S.diag || {}; S.c = S.c || {};
+function sauver() { try { localStorage.setItem(CLE, JSON.stringify(S)); } catch (e) {} }
+function C(code) { return S.c[code] || (S.c[code] = { niv: 1, pret: false, ess: {} }); }
+function aujourdhui() { return new Date().toLocaleDateString("fr-FR"); }
+function pieces(code) { var c = S.c[code]; if (!c) return 0; return c.pret ? 4 : c.niv - 1; }
+
+/* =========================================================
+   NOMBRES : outils
+   ========================================================= */
+function R(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+function pick(t) { return t[Math.floor(Math.random() * t.length)]; }
+function melange(t) { t = t.slice(); for (var i = t.length - 1; i > 0; i--) { var j = R(0, i), x = t[i]; t[i] = t[j]; t[j] = x; } return t; }
+function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " "); }
+function lireNb(s) { s = String(s).replace(/[\s  .]/g, ""); return /^\d{1,13}$/.test(s) ? Number(s) : null; }
+var P10 = [1, 10, 100, 1e3, 1e4, 1e5, 1e6, 1e7, 1e8, 1e9, 1e10];
+function chiffre(n, k) { return Math.floor(n / P10[k]) % 10; }
+function longueur(n) { return String(n).length; }
+var RANGS = ["unités", "dizaines", "centaines", "unités de mille", "dizaines de mille", "centaines de mille", "unités de millions", "dizaines de millions", "centaines de millions", "unités de milliards", "dizaines de milliards"];
+var NOMBRE_DE = { 1: "dizaines", 2: "centaines", 3: "milliers", 6: "millions" };
+
+/* un nombre « du niveau », avec parfois des zéros pièges */
+function nb(L, zeros) {
+  var n;
+  if (L === 1) n = R(101, 999);
+  else if (L === 2) n = R(1001, 9999);
+  else if (L === 3) n = Math.random() < 0.3 ? R(10001, 99999) : R(100001, 999999);
+  else n = Math.random() < 0.2 ? R(1e9 + 1, 99e9) : (Math.random() < 0.5 ? R(1e6 + 1, 99999999) : R(1e8 + 1, 999999999));
+  if (zeros || (zeros === undefined && Math.random() < 0.45)) {
+    var s = String(n).split(""), k = R(1, Math.max(1, Math.floor(s.length / 3)));
+    for (var i = 0; i < k; i++) { var p = R(1, s.length - 1); s[p] = "0"; if (L >= 3 && Math.random() < 0.5 && p + 1 < s.length) s[p + 1] = "0"; }
+    n = Number(s.join(""));
+  }
+  return n;
+}
+
+/* --- nombres en lettres (règles traditionnelles ; les traits d'union partout sont aussi acceptés) --- */
+var U = ["zéro", "un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix", "onze", "douze", "treize", "quatorze", "quinze", "seize", "dix-sept", "dix-huit", "dix-neuf"];
+var D = ["", "dix", "vingt", "trente", "quarante", "cinquante", "soixante", "soixante", "quatre-vingt", "quatre-vingt"];
+function deux(n) {
+  if (n < 20) return U[n];
+  var t = Math.floor(n / 10), u = n % 10;
+  if (t === 7 || t === 9) return D[t] + (t === 7 && u === 1 ? " et onze" : "-" + U[10 + u]);
+  if (u === 0) return t === 8 ? "quatre-vingts" : D[t];
+  if (u === 1 && t !== 8) return D[t] + " et un";
+  return D[t] + "-" + U[u];
+}
+function trois(n, devantMille) {
+  var c = Math.floor(n / 100), r = n % 100, s = "";
+  if (c) s = c === 1 ? "cent" : U[c] + " cent" + (r === 0 ? "s" : "");
+  if (r) s += (s ? " " : "") + deux(r);
+  if (devantMille) s = s.replace(/cents$/, "cent").replace(/vingts$/, "vingt");
+  return s;
+}
+function lettres(n) {
+  if (n === 0) return "zéro";
+  var ga = Math.floor(n / 1e9), mi = Math.floor(n / 1e6) % 1000, th = Math.floor(n / 1e3) % 1000, r = n % 1000, p = [];
+  if (ga) p.push(trois(ga) + " milliard" + (ga > 1 ? "s" : ""));
+  if (mi) p.push(trois(mi) + " million" + (mi > 1 ? "s" : ""));
+  if (th) p.push(th === 1 ? "mille" : trois(th, true) + " mille");
+  if (r) p.push(trois(r));
+  return p.join(" ");
+}
+function normLettres(s) { return String(s).toLowerCase().replace(/[’']/g, " ").replace(/[-‐–]/g, " ").replace(/[.,;!]/g, " ").replace(/\s+/g, " ").trim(); }
+
+/* --- petits morceaux d'affichage --- */
+function decompAdd(n, melanger) {
+  var t = [], s = String(n);
+  for (var k = s.length - 1; k >= 0; k--) { var d = chiffre(n, k); if (d) t.push(d * P10[k]); }
+  if (melanger) t = melange(t);
+  return t.map(fmt).join(" + ");
+}
+function decompMul(n, melanger) {
+  var t = [], s = String(n);
+  for (var k = s.length - 1; k >= 0; k--) { var d = chiffre(n, k); if (d) t.push("(" + d + " × " + fmt(P10[k]) + ")"); }
+  if (melanger) t = melange(t);
+  return t.join(" + ");
+}
+var NOMS_UNITES = ["unité", "dizaine", "centaine", "millier", "dizaine de mille", "centaine de mille", "million", "dizaine de millions", "centaine de millions", "milliard", "dizaine de milliards"];
+var PLUR = ["unités", "dizaines", "centaines", "milliers", "dizaines de mille", "centaines de mille", "millions", "dizaines de millions", "centaines de millions", "milliards", "dizaines de milliards"];
+function enMots(parts) { // parts: [[nombre, rang]]
+  var t = parts.map(function (p) { return fmt(p[0]) + " " + (p[0] > 1 ? PLUR[p[1]] : NOMS_UNITES[p[1]]); });
+  return t.length > 1 ? t.slice(0, -1).join(", ") + " et " + t[t.length - 1] : t[0];
+}
+
+/* =========================================================
+   GÉNÉRATEURS : une question par compétence et par niveau
+   Chaque question : {txt, grand?, type, ok(rep), sol, aide}
+   types : num | deux | txt | qcm | cmp | ordre | lire | placer | dictee
+   ========================================================= */
+function distincts(n, f, combien) {
+  var out = [], essais = 0;
+  while (out.length < combien && essais++ < 200) { var x = f(); if (x !== n && x > 0 && out.indexOf(x) < 0) out.push(x); }
+  return out;
+}
+function voisinTrompeur(n) {
+  var s = String(n).split(""), r = R(0, 3);
+  if (r === 0 && s.length > 2) { var i = R(0, s.length - 2), x = s[i]; s[i] = s[i + 1]; s[i + 1] = x; return Number(s.join("")); }
+  if (r === 1 && s.indexOf("0") > 0) { return Number(s.filter(function (c, j) { return !(c === "0" && j === s.lastIndexOf("0")); }).join("")); }
+  if (r === 2 && s.length > 2) { var p = R(1, s.length - 1); s.splice(p, 0, "0"); return Number(s.join("")); }
+  var q = R(0, s.length - 1); s[q] = String((+s[q] + R(1, 8)) % 10); if (s[0] === "0") s[0] = "1"; return Number(s.join(""));
+}
+
+var GEN = {
+  N1: function (L) {
+    var n = nb(L, false), len = longueur(n);
+    var nombreDe = Math.random() < (L === 1 ? 0.5 : 0.65);
+    if (nombreDe) {
+      var ks = [1, 2, 3, 6].filter(function (k) { return k < len - (L === 1 ? 0 : 1) && (L >= 4 || k !== 6) && (L > 1 || k < 3); });
+      var k = pick(ks), rep = Math.floor(n / P10[k]);
+      return { type: "num", txt: "Dans ce nombre, quel est le <b>nombre de " + NOMBRE_DE[k] + "</b> ?", grand: fmt(n), ok: function (v) { return lireNb(v) === rep; },
+        sol: "Le nombre de " + NOMBRE_DE[k] + " est <b>" + fmt(rep) + "</b> : on prend tout ce qui est à gauche, jusqu'au rang des " + RANGS[k] + ". (Le <i>chiffre</i> des " + RANGS[k] + " est " + chiffre(n, k) + ".)" };
+    }
+    var k2 = R(L === 1 ? 0 : 1, len - 1), d = chiffre(n, k2);
+    return { type: "num", txt: "Dans ce nombre, quel est le <b>chiffre des " + RANGS[k2] + "</b> ?", grand: fmt(n), ok: function (v) { return lireNb(v) === d; },
+      sol: "Le chiffre des " + RANGS[k2] + " est <b>" + d + "</b> : un seul chiffre. (Le <i>nombre</i> de " + RANGS[k2] + " serait " + fmt(Math.floor(n / P10[k2])) + ".)" };
+  },
+  N2: function (L) {
+    var n = nb(L, true), v = R(0, L === 1 ? 2 : 4), forme;
+    if (v === 4 && L >= 2) { // QCM : quelle écriture correspond ?
+      var bonne = Math.random() < 0.5 ? decompAdd(n, L >= 3) : decompMul(n, L >= 3);
+      var faux = distincts(n, function () { return voisinTrompeur(n); }, 2).map(function (x) { return Math.random() < 0.5 ? decompAdd(x, L >= 3) : decompMul(x, L >= 3); });
+      var opts = melange([bonne].concat(faux));
+      return { type: "qcm", txt: "Quelle écriture est égale à ce nombre ?", grand: fmt(n), opts: opts, ok: function (r) { return opts[r] === bonne; }, sol: fmt(n) + " = <b>" + bonne + "</b>" };
+    }
+    if (v === 3 && L >= 3) { // en paquets : 45 centaines et 3 dizaines
+      var k = L === 3 ? pick([2, 3]) : pick([3, 6]), gros = Math.floor(n / P10[k]), reste = n % P10[k];
+      var parts = [[gros, k]]; if (reste) parts.push([reste, 0]);
+      forme = enMots(parts);
+    } else if (v === 2) {
+      var ps = [], s = String(n);
+      for (var j = s.length - 1; j >= 0; j--) { var d = chiffre(n, j); if (d) ps.push([d, j]); }
+      if (L >= 2) ps = melange(ps);
+      forme = enMots(ps);
+    } else forme = v === 1 ? decompMul(n, L >= 3) : decompAdd(n, L >= 3);
+    return { type: "num", txt: "Écris ce nombre en chiffres :", grand: forme, ok: function (x) { return lireNb(x) === n; }, sol: forme + " = <b>" + fmt(n) + "</b>" };
+  },
+  N3: function (L) {
+    var n = nb(L, Math.random() < 0.6);
+    var faux = distincts(n, function () { return voisinTrompeur(n); }, 3);
+    var opts = melange([n].concat(faux)).map(lettres), bonne = lettres(n);
+    return { type: "qcm", txt: "Comment se lit ce nombre ? <span class='petit'>(lis-le d'abord à voix haute !)</span>", grand: fmt(n), opts: opts, parle: true,
+      ok: function (r) { return opts[r] === bonne; }, sol: fmt(n) + " se lit : <b>« " + bonne + " »</b>" };
+  },
+  N4: function (L) {
+    var n = nb(L, Math.random() < 0.6), mots = lettres(n);
+    return { type: "dictee", txt: "Écoute le nombre et écris-le en chiffres.", mots: mots, ok: function (x) { return lireNb(x) === n; }, sol: "« " + mots + " » s'écrit <b>" + fmt(n) + "</b>" };
+  },
+  N5: function (L) {
+    var n;
+    if (L === 1) n = pick([R(101, 999), R(101, 999), pick([80, 200, 300, 71, 91, 180, 280, 400, 1000, 81])]);
+    else if (L === 2) n = Math.random() < 0.5 ? nb(2, true) : pick([R(2, 9) * 1000 + pick([80, 200, 71, 91, 300]), R(2, 9) * 100 + 80]);
+    else if (L === 3) n = Math.random() < 0.5 ? nb(3, true) : pick([R(2, 9) * 100000, 80000 + R(1, 9) * 100, R(2, 9) * 100 * 1000 + 80, R(2, 9) * 1e5 + R(1, 9) * 1e3]);
+    else n = Math.random() < 0.6 ? R(1, 999) * 1e6 + pick([0, R(1, 999) * 1e3, 200, 80]) : R(2, 9) * 1e9 + R(0, 9) * 1e6 * pick([0, 1]) + pick([0, 80000, 200]);
+    var bonne = lettres(n);
+    return { type: "txt", txt: "Écris ce nombre <b>en lettres</b> :", grand: fmt(n),
+      ok: function (x) { return normLettres(x) === normLettres(bonne); }, sol: fmt(n) + " s'écrit : <b>" + bonne + "</b>" };
+  },
+  N6: function (L) {
+    var n, k, d, ess = 0;
+    do { n = nb(L, false); var len = longueur(n); k = R(L === 1 ? 0 : 1, len - 1); d = chiffre(n, k); ess++; }
+    while ((d === 0 || String(n).split(String(d)).length > 2) && ess < 100);
+    if (Math.random() < 0.3 && L >= 2) {
+      var vrais = RANGS[k], ch = [k - 1, k + 1, k + 2, k - 2, k + 3].filter(function (x) { return x >= 0 && x < 11; }).slice(0, 3).map(function (x) { return RANGS[x]; });
+      var opts = melange([vrais].concat(ch));
+      return { type: "qcm", txt: "Dans ce nombre, à quel rang est le chiffre <b>" + d + "</b> ?", grand: fmt(n), opts: opts.map(function (o) { return "rang des " + o; }), ok: function (r) { return opts[r] === vrais; }, sol: "Le " + d + " est au rang des <b>" + vrais + "</b> : il vaut " + fmt(d * P10[k]) + "." };
+    }
+    var rep = d * P10[k];
+    return { type: "num", txt: "Dans ce nombre, combien vaut le chiffre <b>" + d + "</b> ?", grand: fmt(n), ok: function (v) { return lireNb(v) === rep; }, sol: "Le " + d + " est au rang des " + RANGS[k] + " : il vaut <b>" + fmt(rep) + "</b>." };
+  },
+  N7: function (L) {
+    var n = nb(L, true), s = String(n), termes = [];
+    if (L === 4 && Math.random() < 0.5) { // par classes
+      var cl = [Math.floor(n / 1e9), Math.floor(n / 1e6) % 1000, Math.floor(n / 1e3) % 1000, n % 1000], pw = [1e9, 1e6, 1e3, 1];
+      cl.forEach(function (x, i) { if (x) termes.push([x, pw[i]]); });
+      var h = R(0, termes.length - 1), hideMult = termes[h][1] !== 1;
+      var aff = termes.map(function (t, i) { var a = t[1] === 1 ? fmt(t[0]) : "(" + (i === h && hideMult ? "▢" : fmt(t[0])) + " × " + fmt(t[1]) + ")"; if (i === h && t[1] === 1) a = "▢"; return a; }).join(" + ");
+      var rep = termes[h][0];
+      return { type: "num", txt: "Complète la décomposition (▢ = ?) :", grand: fmt(n) + " = " + aff, ok: function (v) { return lireNb(v) === rep; }, sol: "▢ = <b>" + fmt(rep) + "</b> ; " + fmt(n) + " = " + termes.map(function (t) { return t[1] === 1 ? fmt(t[0]) : "(" + fmt(t[0]) + " × " + fmt(t[1]) + ")"; }).join(" + ") };
+    }
+    for (var k = s.length - 1; k >= 0; k--) { var d = chiffre(n, k); if (d) termes.push([d, k]); }
+    if (termes.length < 2) return GEN.N7(L);
+    var i0 = R(0, termes.length - 1), mul = Math.random() < 0.5, cache = mul ? R(0, 1) : 0, rep2;
+    var texte = termes.map(function (t, i) {
+      if (!mul) { if (i === i0) { rep2 = t[0] * P10[t[1]]; return "▢"; } return fmt(t[0] * P10[t[1]]); }
+      if (i === i0) { if (cache === 0) { rep2 = t[0]; return "(▢ × " + fmt(P10[t[1]]) + ")"; } rep2 = P10[t[1]]; return "(" + t[0] + " × ▢)"; }
+      return "(" + t[0] + " × " + fmt(P10[t[1]]) + ")";
+    }).join(" + ");
+    var r2 = rep2;
+    return { type: "num", txt: "Complète la décomposition (▢ = ?) :", grand: fmt(n) + " = " + texte, ok: function (v) { return lireNb(v) === r2; }, sol: "▢ = <b>" + fmt(r2) + "</b> ; " + fmt(n) + " = " + (mul ? decompMul(n) : decompAdd(n)) };
+  },
+  N8: function (L) { var g = graduation(L), i = R(1, 9); while (g.lab.indexOf(i) >= 0) i = R(1, 9); var rep = g.a + i * g.pas;
+    return { type: "lire", g: g, pos: i, txt: "La voiture s'est arrêtée sur la piste. <b>À quel nombre ?</b>", ok: function (v) { return lireNb(v) === rep; }, sol: "Le pas est de " + fmt(g.pas) + ". La voiture est à <b>" + fmt(rep) + "</b>." }; },
+  N9: function (L) { var g = graduation(L), i = R(1, 9); while (g.lab.indexOf(i) >= 0) i = R(1, 9); var x = g.a + i * g.pas;
+    return { type: "placer", g: g, cible: i, txt: "Touche la graduation où doit s'arrêter la voiture n° <b>" + fmt(x) + "</b>.", ok: function (v) { return v === i; }, sol: "Le pas est de " + fmt(g.pas) + " : " + fmt(x) + " est " + i + " graduation" + (i > 1 ? "s" : "") + " après " + fmt(g.a) + "." }; },
+  N10: function (L) {
+    var a = nb(L, Math.random() < 0.4), b, t = R(0, 7), egal = false, bAff;
+    if (t === 0) { b = a; egal = true; bAff = L >= 2 ? decompAdd(a, true) : fmt(a); }
+    else if (t === 1 && L >= 2) { b = Number(String(a).slice(0, -1)); if (Math.random() < 0.5) b = Number(String(b).replace(/^\d/, "9")); }
+    else { var s = String(a).split(""), p = R(Math.min(1, s.length - 1), s.length - 1); s[p] = String((+s[p] + R(1, 9)) % 10); b = Number(s.join("")); if (b === a) b = a + 1; }
+    if (Math.random() < 0.5 && !egal) { var x = a; a = b; b = x; }
+    var bon = a < b ? "<" : a > b ? ">" : "=";
+    var opts = ["<", "=", ">"];
+    return { type: "cmp", txt: "Choisis le bon signe :", grand: fmt(a) + " &nbsp;▢&nbsp; " + (bAff || fmt(b)), opts: opts, ok: function (r) { return opts[r] === bon; }, sol: fmt(a) + " <b>" + bon.replace("<", "&lt;").replace(">", "&gt;") + "</b> " + (bAff || fmt(b)) + (egal ? " (c'est le même nombre décomposé)" : "") };
+  },
+  N11: function (L) {
+    var k = L === 1 ? 4 : 5, base = nb(L, false), t = [base], ess = 0;
+    while (t.length < k && ess++ < 200) {
+      var s = String(base).split(""), p = R(Math.min(1, s.length - 1), s.length - 1); s[p] = String(R(0, 9)); var x = Number(s.join(""));
+      if (L >= 3 && Math.random() < 0.25) x = Number(String(base).slice(0, -1));
+      if (x > 0 && t.indexOf(x) < 0) t.push(x);
+    }
+    var croissant = Math.random() < 0.5, bon = t.slice().sort(function (a, b) { return croissant ? a - b : b - a; });
+    return { type: "ordre", nbs: melange(t), croissant: croissant, txt: "Range les numéros des voitures dans l'ordre <b>" + (croissant ? "croissant (du plus petit au plus grand)" : "décroissant (du plus grand au plus petit)") + "</b>.",
+      ok: function (r) { return r.join() === bon.join(); }, sol: bon.map(fmt).join(croissant ? " &lt; " : " &gt; ") };
+  },
+  N12: function (L) { return encadre(L, 0); },
+  N13: function (L) { return encadre(L, 1); },
+  N14: function (L) { return encadre(L, 2); },
+  N15: function (L) {
+    var a = nb(L, false), pas = pick(L === 1 ? [1, 10] : L === 2 ? [10, 100] : L === 3 ? [100, 1000, 10000] : [1000, 100000, 1000000]);
+    a = Math.floor(a / pas) * pas; if (a === 0) a = pas;
+    var ecart = pick([2, 3, 5, 10]), b;
+    if (Math.random() < 0.4) { a = a - 1; b = a + 1 + R(1, 3); } else b = a + ecart * (pas >= 10 ? pas / 10 : 1) + (pas >= 10 ? 0 : 0);
+    if (b - a < 2) b = a + 2;
+    if (Math.random() < 0.35) {
+      var bonne = R(a + 1, b - 1), faux = [a, b, b + R(1, 9) * Math.max(1, pas / 10), Math.max(1, a - R(1, 9))].filter(function (x, i, arr) { return arr.indexOf(x) === i; }).slice(0, 3);
+      var opts = melange([bonne].concat(faux));
+      return { type: "qcm", txt: "Quel nombre peut se garer entre <b>" + fmt(a) + "</b> et <b>" + fmt(b) + "</b> ?", opts: opts.map(fmt), ok: function (r) { return opts[r] === bonne; }, sol: fmt(a) + " &lt; <b>" + fmt(bonne) + "</b> &lt; " + fmt(b) };
+    }
+    return { type: "num", txt: "Écris un nombre qui peut se garer <b>entre " + fmt(a) + " et " + fmt(b) + "</b>.", grand: fmt(a) + " &lt; ▢ &lt; " + fmt(b), ok: function (v) { var x = lireNb(v); return x !== null && x > a && x < b; },
+      sol: "Par exemple <b>" + fmt(Math.floor((a + b) / 2) === a ? a + 1 : Math.floor((a + b) / 2)) + "</b> : il est plus grand que " + fmt(a) + " et plus petit que " + fmt(b) + "." };
+  }
+};
+function encadre(L, k) {
+  var n, p = P10[k + (k === 0 ? 0 : 0)], step = [1, 10, 100][k], ess = 0;
+  do { n = nb(L, false); if (Math.random() < 0.3 && k > 0) { n = Math.floor(n / (step * 10)) * step * 10 + (step * 10 - step) + R(1, step - 1); } ess++; } while ((k > 0 && n % step === 0) && ess < 50);
+  if (k === 0 && Math.random() < 0.3) n = Math.floor(n / 10) * 10 + pick([0, 9]);
+  if (k > 0 && n % step === 0) n += 1;
+  var bas = k === 0 ? n - 1 : Math.floor(n / step) * step, haut = k === 0 ? n + 1 : bas + step;
+  var mot = ["à l'unité près", "à la dizaine près", "à la centaine près"][k];
+  return { type: "deux", txt: "Encadre ce nombre <b>" + mot + "</b> :", milieu: fmt(n),
+    ok: function (x, y) { return lireNb(x) === bas && lireNb(y) === haut; }, sol: "<b>" + fmt(bas) + "</b> &lt; " + fmt(n) + " &lt; <b>" + fmt(haut) + "</b>" };
+}
+function graduation(L) {
+  var pas = pick(L === 1 ? [1, 10, 5] : L === 2 ? [10, 100, 50] : L === 3 ? [100, 1000, 10000, 500] : [10000, 100000, 1000000, 50000]);
+  var max = [0, 990, 9900, 990000, 990000000][L], a = Math.floor(R(pas * 10, max - pas * 10) / (pas * 10)) * pas * 10;
+  if (Math.random() < 0.3) a += pas * R(1, 9);
+  var lab = L === 1 ? [0, 1] : L === 2 ? pick([[0, 1], [0, 10], [0, 5]]) : pick([[0, 10], [0, 5], [0, 2], [0, 4]]);
+  return { a: a, pas: pas, lab: lab };
+}
+
+/* =========================================================
+   AFFICHAGE
+   ========================================================= */
+var app = document.getElementById("app");
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+function couleurs(at) { document.documentElement.style.setProperty("--c", at ? at.c : "#ef4444"); document.documentElement.style.setProperty("--cl", at ? at.cl : "#fee2e2"); }
+function compteur() { var n = Object.keys(COMP).filter(function (c) { return S.c[c] && S.c[c].pret; }).length; document.getElementById("compteur").textContent = "🏁 " + n + "/15 voitures prêtes"; }
+
+function voiture(p, pret, coul) {
+  // p : nombre de pièces posées (0 à 4)
+  var h = '<svg class="auto" viewBox="0 0 200 110" aria-hidden="true">';
+  h += '<line x1="6" y1="100" x2="194" y2="100" stroke="#cfd2e0" stroke-width="3" stroke-dasharray="10 8"/>';
+  if (p < 1) h += '<rect x="30" y="70" width="140" height="12" rx="6" fill="none" stroke="#b6bbcf" stroke-width="3" stroke-dasharray="6 5"/>';
+  if (p >= 4) h += '<path d="M20 78 L28 56 Q34 46 48 46 L72 46 L92 24 Q98 18 110 18 L138 18 Q150 18 158 28 L172 46 Q186 48 188 60 L188 78 Z" fill="' + coul + '"/><path d="M98 28 L84 46 L124 46 L124 28 Z M132 28 L132 46 L162 46 L150 30 Q146 28 140 28 Z" fill="#cfe8ff"/><circle cx="182" cy="62" r="4" fill="#fde047"/>';
+  if (p >= 1) h += '<rect x="22" y="70" width="160" height="12" rx="6" fill="#4b5563"/>';
+  if (p >= 3) h += '<rect x="132" y="52" width="40" height="20" rx="4" fill="#9ca3af"/><circle cx="152" cy="62" r="6" fill="#6b7280"/>';
+  if (p >= 2) h += '<circle cx="54" cy="84" r="15" fill="#111827"/><circle cx="54" cy="84" r="6" fill="#d1d5db"/><circle cx="152" cy="84" r="15" fill="#111827"/><circle cx="152" cy="84" r="6" fill="#d1d5db"/>';
+  if (pret) h += '<g transform="translate(10 4)"><line x1="4" y1="2" x2="4" y2="40" stroke="#374151" stroke-width="3"/><rect x="5" y="2" width="24" height="16" fill="#fff" stroke="#374151"/><rect x="5" y="2" width="8" height="8" fill="#111"/><rect x="21" y="2" width="8" height="8" fill="#111"/><rect x="13" y="10" width="8" height="8" fill="#111"/></g>';
+  return h + "</svg>";
+}
+
+function etiquette(code) {
+  var c = S.c[code]; if (!c) return "à diagnostiquer";
+  if (c.pret) return "🏁 prête !";
+  return "niveau " + NIV[c.niv].nom;
+}
+
+/* ---------- Le garage (accueil) ---------- */
+function accueil() {
+  document.body.classList.remove("enjeu"); couleurs(null); compteur();
+  var h = "";
+  if (!Object.keys(S.diag).length) h += '<div class="carte bienvenue"><h2>👋 Bienvenue au garage !</h2><p>Ici, chaque <b>compétence</b> (N1 à N15) est une <b>voiture à construire</b>. À chaque niveau réussi, tu poses une pièce :</p><p>' +
+    [1, 2, 3, 4].map(function (l) { return NIV[l].emo + " <b>" + NIV[l].nom + "</b> : " + NIV[l].piece + " <span class='petit'>(" + NIV[l].jusque + ")</span>"; }).join("<br>") +
+    "</p><p>Quand la carrosserie CM2 est posée, ta voiture est <b>🏁 prête</b> : tu es prêt(e) pour l'évaluation en classe !</p><p><b>Pour commencer</b>, choisis un atelier et passe son <b>diagnostic</b> : il te dira où tu en es.</p></div>";
+  else h += '<div class="haut"><a class="pill" href="../../index.html">← Portail</a><a class="pill" href="../../competences.html#maths/numeration/entiers">🎯 Mes compétences</a><button class="pill" id="bilan">📋 Mon bilan pour le cahier</button></div>';
+  h += '<div class="ateliers">' + ATELIERS.map(function (at) {
+    var fait = S.diag[at.id];
+    return '<section class="atelier" style="--c:' + at.c + ";--cl:" + at.cl + '"><h2>' + at.emo + " " + at.nom + '</h2><p class="q">' + at.quoi + " · " + at.codes.join(", ") + "</p>" +
+      (fait ? '<div class="parking">' + at.codes.map(function (code) {
+        var c = S.c[code];
+        return '<a class="place' + (c && c.pret ? " pret" : "") + '" href="#' + code + '">' + voiture(pieces(code), c && c.pret, at.c) + "<b>" + code + "</b><small>" + etiquette(code) + "</small></a>";
+      }).join("") + "</div>" + '<button class="btn gris" data-diag="' + at.id + '" style="align-self:flex-start;font-size:.85em;padding:8px 12px">🔁 Refaire le diagnostic</button>'
+        : '<div class="verrou">🔧 Avant de construire, le garagiste vérifie ce que tu sais déjà : ' + at.codes.length + " compétences, environ " + (at.codes.length * 3) + " questions.</div>" + '<button class="btn" data-diag="' + at.id + '" style="align-self:flex-start">🔍 Passer le diagnostic</button>') +
+      "</section>";
+  }).join("") + "</div>";
+  if (!Object.keys(S.diag).length) h += '<p style="margin-top:18px"><a class="pill" href="../../index.html">← Portail</a></p>';
+  app.innerHTML = h;
+  app.querySelectorAll("[data-diag]").forEach(function (b) { b.onclick = function () {
+    var at = ATELIERS[+b.dataset.diag - 1];
+    if (S.diag[at.id] && !confirm("Refaire le diagnostic de « " + at.nom + " » ? Tes niveaux de cet atelier seront remplacés par le nouveau résultat (une voiture prête le reste).")) return;
+    diagnostic(at);
+  }; });
+  var bb = document.getElementById("bilan"); if (bb) bb.onclick = bilan;
+}
+
+/* ---------- Une compétence ---------- */
+function pageCompetence(code) {
+  document.body.classList.remove("enjeu");
+  var at = atelierDe(code); couleurs(at); compteur();
+  if (!S.diag[at.id]) { app.innerHTML = '<div class="haut"><a class="pill" href="#">← Le garage</a></div><div class="carte"><h2>' + at.emo + " " + at.nom + "</h2><p>Pour travailler <b>" + code + "</b>, passe d'abord le diagnostic de cet atelier.</p><button class='btn' id='go'>🔍 Passer le diagnostic</button></div>"; document.getElementById("go").onclick = function () { diagnostic(at); }; return; }
+  var c = C(code), p = pieces(code), co = COMP[code];
+  var h = '<div class="haut"><a class="pill" href="#">← Le garage</a><span class="pill" style="border-color:' + at.c + '">' + at.emo + " " + at.nom + "</span></div>";
+  h += '<div class="carte"><div class="entete">' + voiture(p, c.pret, at.c) + "<div><h2>" + code + '</h2><div class="je">' + co.je + "</div><div>" + (c.pret ? "🏁 <b>Voiture prête</b> depuis le " + c.pret + "." : "Tu travailles au niveau <b>" + NIV[c.niv].nom + "</b> : tu poses " + NIV[c.niv].piece + " " + NIV[c.niv].emo + ".") + "</div></div></div>";
+  if (c.pret) h += '<div class="pretbox"><b>💪 Tu es prêt(e) pour l\'évaluation de ' + code + " en classe !</b><div class='cahier'>✏️ Note dans ton <b>cahier de devoirs</b> : « Je suis prêt(e) pour l'évaluation " + code + " » pour que ta maîtresse le sache.</div></div>";
+  h += '<div class="niveaux">' + [1, 2, 3, 4].map(function (l) {
+    var fait = c.pret || l < c.niv, ici = !c.pret && l === c.niv, es = (c.ess[l] || []);
+    return '<div class="niv' + (fait ? " fait" : ici ? " ici" : " ferme") + '"><span class="t">' + NIV[l].emo + " " + NIV[l].nom + "</span><span class='petit'>" + NIV[l].jusque + " · " + NIV[l].piece + "</span>" +
+      (fait ? "<span>✅ pièce posée</span><button class='btn gris' data-l='" + l + "'>Rejouer</button>" : ici ? "<span>" + (es.length ? "Essais : " + es.length + " · meilleur " + Math.max.apply(null, es) + "/6" : "6 questions, il en faut 5 justes") + "</span><button class='btn' data-l='" + l + "'>▶ Poser " + NIV[l].piece + "</button>" : "<span>🔒 plus tard</span>") + "</div>";
+  }).join("") + "</div>";
+  var dernier = (c.ess[c.niv] || []);
+  if (!c.pret && dernier.length >= 2 && Math.max.apply(null, dernier.slice(-2)) < 5) h += '<p class="retour ko">🧰 Ce niveau résiste ? Relis bien le mémo ci-dessous, puis réessaie. Tu peux aussi demander de l\'aide à ta maîtresse.</p>';
+  h += '<div class="memo" style="margin-top:14px"><h3>📒 Le mémo du garagiste</h3>' + co.memo + "</div></div>";
+  app.innerHTML = h;
+  app.querySelectorAll("[data-l]").forEach(function (b) { b.onclick = function () { serie(code, +b.dataset.l); }; });
+}
+
+/* ---------- Bilan pour le cahier ---------- */
+function bilan() {
+  couleurs(null);
+  var prets = Object.keys(COMP).filter(function (c) { return S.c[c] && S.c[c].pret; });
+  var h = '<div class="haut"><a class="pill" href="#">← Le garage</a></div><div class="carte"><h2>📋 Mon bilan pour le cahier de devoirs</h2>';
+  h += prets.length ? "<p>Je suis prêt(e) pour l'évaluation en classe de :</p><ul class='bilan'>" + prets.map(function (c) { return "<li><b>" + c + "</b> — " + COMP[c].je + " <span class='petit'>(depuis le " + S.c[c].pret + ")</span></li>"; }).join("") + "</ul><div class='cahier'>✏️ Recopie les codes dans ton <b>cahier de devoirs</b> pour ta maîtresse : <b>" + prets.join(", ") + "</b>.</div>"
+    : "<p>Aucune voiture n'est encore prête. Continue à construire !</p>";
+  var enCours = Object.keys(COMP).filter(function (c) { return S.c[c] && !S.c[c].pret; });
+  if (enCours.length) h += "<h3>🔧 En construction</h3><ul class='bilan'>" + enCours.map(function (c) { return "<li><b>" + c + "</b> : niveau " + NIV[S.c[c].niv].nom + "</li>"; }).join("") + "</ul>";
+  app.innerHTML = h + "</div>";
+  window.scrollTo(0, 0);
+}
+
+/* =========================================================
+   MOTEUR DE QUESTIONS
+   ========================================================= */
+function poser(q, zone, fini) {
+  // zone : élément ; fini(juste:boolean)
+  var h = '<div class="enonce">' + q.txt + "</div>";
+  if (q.grand) h += '<div class="grosnb">' + q.grand + "</div>";
+  if (q.type === "num") h += '<div class="rep"><input class="n" id="r1" inputmode="numeric" autocomplete="off" aria-label="Ta réponse"></div>';
+  if (q.type === "txt") h += '<div class="rep" style="display:block"><input class="t" id="r1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Ta réponse en lettres" placeholder="écris en lettres…"></div>';
+  if (q.type === "deux") h += '<div class="rep"><input class="n court" id="r1" inputmode="numeric" autocomplete="off" aria-label="Nombre avant"> &lt; <span class="f">' + q.milieu + '</span> &lt; <input class="n court" id="r2" inputmode="numeric" autocomplete="off" aria-label="Nombre après"></div>';
+  if (q.type === "dictee") h += '<div class="actions" style="margin:0 0 12px"><button class="btn jaune" id="ecoute">🔊 Écouter le nombre</button></div><div class="rep"><input class="n" id="r1" inputmode="numeric" autocomplete="off" aria-label="Ta réponse"></div><p class="petit" id="pasdeson"></p>';
+  if (q.type === "qcm" || q.type === "cmp") h += '<div class="choix' + (q.type === "cmp" ? " cmp" : "") + '">' + q.opts.map(function (o, i) { return '<button data-o="' + i + '">' + (q.type === "cmp" ? esc(o) : o) + "</button>"; }).join("") + "</div>";
+  if (q.type === "ordre") h += '<div class="rangee" id="rangee"><span class="sig petit">Touche les voitures dans l\'ordre…</span></div><div class="ordre">' + q.nbs.map(function (n, i) { return '<button data-n="' + i + '">🚗 ' + fmt(n) + "</button>"; }).join("") + '</div><div class="actions"><button class="btn gris" id="efface">↺ Recommencer</button></div>';
+  if (q.type === "lire" || q.type === "placer") h += '<div class="ligne">' + ligneSVG(q) + "</div>" + (q.type === "lire" ? '<div class="rep" style="margin-top:10px"><input class="n" id="r1" inputmode="numeric" autocomplete="off" aria-label="Ta réponse"></div>' : "");
+  h += '<div class="actions" id="actval"><button class="btn" id="valider">✔ Valider</button></div><div id="retour"></div>';
+  zone.innerHTML = h;
+  var choix = null, ordre = [], fait = false;
+  var r1 = document.getElementById("r1"), r2 = document.getElementById("r2"), val = document.getElementById("valider");
+  if (r1) setTimeout(function () { try { r1.focus({ preventScroll: true }); } catch (e) {} }, 50);
+  [r1, r2].forEach(function (inp) { if (inp) inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { if (inp === r1 && r2 && !r2.value) r2.focus(); else val.click(); } }); });
+  zone.querySelectorAll("[data-o]").forEach(function (b) { b.onclick = function () { if (fait) return; choix = +b.dataset.o; zone.querySelectorAll("[data-o]").forEach(function (x) { x.classList.toggle("sel", x === b); }); }; });
+  if (q.type === "ordre") {
+    var rangee = document.getElementById("rangee");
+    var dessine = function () { rangee.innerHTML = ordre.length ? ordre.map(function (i) { return "<span>" + fmt(q.nbs[i]) + "</span>"; }).join('<span class="sig">' + (q.croissant ? "&lt;" : "&gt;") + "</span>") : '<span class="sig petit">Touche les voitures dans l\'ordre…</span>'; zone.querySelectorAll("[data-n]").forEach(function (b) { b.disabled = ordre.indexOf(+b.dataset.n) >= 0 || fait; }); };
+    zone.querySelectorAll("[data-n]").forEach(function (b) { b.onclick = function () { if (!fait) { ordre.push(+b.dataset.n); dessine(); } }; });
+    document.getElementById("efface").onclick = function () { if (!fait) { ordre = []; dessine(); } };
+  }
+  if (q.type === "placer") zone.querySelectorAll(".tick").forEach(function (t) { t.onclick = function () { if (fait) return; choix = +t.dataset.i; zone.querySelectorAll(".tick .pion").forEach(function (p) { p.style.display = "none"; }); t.querySelector(".pion").style.display = ""; }; });
+  if (q.type === "dictee") {
+    var parle = function () {
+      if (!("speechSynthesis" in window)) { document.getElementById("pasdeson").innerHTML = "Pas de son sur cet appareil : lis le nombre ici → <b>« " + q.mots + " »</b>"; return; }
+      try { speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(q.mots); u.lang = "fr-FR"; u.rate = 0.85; var v = speechSynthesis.getVoices().filter(function (x) { return /^fr/i.test(x.lang); })[0]; if (v) u.voice = v; speechSynthesis.speak(u); } catch (e) { document.getElementById("pasdeson").innerHTML = "Pas de son : « " + q.mots + " »"; }
+    };
+    document.getElementById("ecoute").onclick = parle; parle();
+  }
+  val.onclick = function () {
+    if (fait) return;
+    var juste;
+    if (q.type === "num" || q.type === "txt" || q.type === "dictee" || q.type === "lire") { if (!r1.value.trim()) { r1.focus(); return; } juste = q.ok(r1.value); }
+    else if (q.type === "deux") { if (!r1.value.trim() || !r2.value.trim()) { (r1.value.trim() ? r2 : r1).focus(); return; } juste = q.ok(r1.value, r2.value); }
+    else if (q.type === "qcm" || q.type === "cmp" || q.type === "placer") { if (choix === null) return; juste = q.ok(choix); }
+    else if (q.type === "ordre") { if (ordre.length < q.nbs.length) return; juste = q.ok(ordre.map(function (i) { return q.nbs[i]; })); }
+    fait = true;
+    [r1, r2].forEach(function (x) { if (x) x.disabled = true; });
+    if (q.type === "qcm" || q.type === "cmp") zone.querySelectorAll("[data-o]").forEach(function (b) { if (q.ok(+b.dataset.o)) b.classList.add("bon"); else if (+b.dataset.o === choix) b.classList.add("faux"); });
+    if (q.type === "placer") { var bonT = zone.querySelector('.tick[data-i="' + q.cible + '"] .bonne'); if (bonT) bonT.style.display = ""; }
+    if (q.type === "ordre") zone.querySelectorAll("[data-n]").forEach(function (b) { b.disabled = true; });
+    document.getElementById("retour").innerHTML = '<div class="retour ' + (juste ? "ok" : "ko") + '">' + (juste ? "✅ Bravo !" : "❌ Pas tout à fait.") + " " + q.sol + "</div>";
+    val.style.display = "none";
+    fini(juste);
+  };
+}
+
+function ligneSVG(q) {
+  var g = q.g, W = 660, x0 = 40, dx = 58, y = 96, h = '<svg viewBox="0 0 ' + W + ' ' + (g.lab[1] - g.lab[0] < 5 ? 210 : 170) + '" role="img" aria-label="ligne graduée">';
+  h += '<rect x="0" y="' + (y - 20) + '" width="' + W + '" height="40" fill="#3a4157" rx="6"/>';
+  h += '<line x1="' + (x0 - 14) + '" y1="' + y + '" x2="' + (W - 6) + '" y2="' + y + '" stroke="#fff" stroke-width="3"/><path d="M' + (W - 4) + " " + y + " l-12 -7 v14 z\" fill=\"#fff\"/>";
+  for (var i = 0; i <= 10; i++) {
+    var x = x0 + i * dx, lab = g.lab.indexOf(i) >= 0;
+    h += '<g class="tick" data-i="' + i + '">' + (q.type === "placer" ? '<rect x="' + (x - dx / 2) + '" y="20" width="' + dx + '" height="100" fill="transparent"/>' : "") +
+      '<line x1="' + x + '" y1="' + (y - (lab ? 16 : 11)) + '" x2="' + x + '" y2="' + (y + (lab ? 16 : 11)) + '" stroke="#fff" stroke-width="' + (lab ? 4 : 3) + '"/>';
+    if (lab) { var txtL = fmt(g.a + i * g.pas), fs = txtL.length > 8 ? 28 : 32, larg = txtL.length * fs * 0.56, bas = i === g.lab[1] && (g.lab[1] - g.lab[0]) * dx < larg + 12, yy = y + (bas ? 98 : 58);
+      h += '<line x1="' + x + '" y1="' + (y + 20) + '" x2="' + x + '" y2="' + (yy - fs + 4) + '" stroke="#1f2340" stroke-width="2"/><text x="' + (i === 0 ? 4 : i === 10 ? W - 4 : x) + '" y="' + yy + '" text-anchor="' + (i === 0 ? "start" : i === 10 ? "end" : "middle") + '" font-family="Fredoka,system-ui" font-weight="700" font-size="' + fs + '" fill="#1f2340">' + txtL + "</text>"; }
+    if (q.type === "lire" && i === q.pos) h += '<text x="' + x + '" y="' + (y - 26) + '" text-anchor="middle" font-size="44">🚗</text><path d="M' + x + " " + (y - 14) + " l-6 -8 h12 z\" fill=\"#ef4444\"/>";
+    if (q.type === "placer") h += '<g class="pion" style="display:none"><text x="' + x + '" y="' + (y - 26) + '" text-anchor="middle" font-size="44">🚗</text></g><g class="bonne" style="display:none"><circle cx="' + x + '" cy="' + y + '" r="18" fill="none" stroke="#22c55e" stroke-width="6"/></g>';
+    h += "</g>";
+  }
+  return h + "</svg>";
+}
+
+/* ---------- Une série d'entraînement (6 questions) ---------- */
+function serie(code, L) {
+  var at = atelierDe(code); couleurs(at); document.body.classList.add("enjeu");
+  var c = C(code), qs = [], i = 0, score = 0, res = [];
+  for (var k = 0; k < 6; k++) qs.push(GEN[code](L));
+  app.innerHTML = '<div class="jeu"><div class="haut"><button class="pill" id="quitte">✕ Quitter</button><span class="pill">' + code + " · " + NIV[L].emo + " niveau " + NIV[L].nom + '</span></div><div class="prog" id="prog"></div><div class="carte" id="zone"></div></div>';
+  document.getElementById("quitte").onclick = function () { if (confirm("Quitter la série ? Elle ne sera pas comptée.")) location.hash = "#" + code, pageCompetence(code); };
+  function suivante() {
+    document.getElementById("prog").innerHTML = qs.map(function (_, j) { return "<i class='" + (j < i ? (res[j] ? "ok" : "ko") : j === i ? "ici" : "") + "'></i>"; }).join("");
+    var zone = document.getElementById("zone");
+    poser(qs[i], zone, function (juste) {
+      res.push(juste); if (juste) score++;
+      var b = document.createElement("button"); b.className = "btn"; b.textContent = i < 5 ? "Question suivante ➜" : "Voir mon résultat ➜";
+      zone.querySelector("#actval").appendChild(b); b.focus();
+      b.onclick = function () { i++; if (i < 6) { suivante(); window.scrollTo(0, 0); } else termine(); };
+    });
+  }
+  function termine() {
+    var monte = false, devientPret = false, rejoue = c.pret || L < c.niv;
+    if (!rejoue) {
+      (c.ess[L] = c.ess[L] || []).push(score);
+      if (score >= 5) { if (L === 4) { c.pret = aujourdhui(); devientPret = true; } else { c.niv = L + 1; monte = true; } }
+      sauver();
+    }
+    var h = '<div class="carte fin">' + voiture(pieces(code), c.pret, at.c).replace('class="auto"', 'class="auto" style="width:240px;height:132px;margin:0 auto"') + '<div class="gros">' + score + "/6</div>";
+    if (devientPret) h += "<h2>🏁 Ta voiture " + code + " est prête !</h2><p>Tu es prêt(e) pour l'évaluation en classe.</p><div class='cahier' style='text-align:left'>✏️ Note dans ton <b>cahier de devoirs</b> : « Je suis prêt(e) pour l'évaluation <b>" + code + "</b> » pour ta maîtresse.</div>";
+    else if (monte) h += "<h2>" + NIV[L].emo + " Pièce posée : " + NIV[L].piece + " !</h2><p>Tu passes au niveau <b>" + NIV[c.niv].nom + "</b>.</p>";
+    else if (rejoue) h += "<p>" + (score >= 5 ? "Bravo, toujours au point !" : "Tu peux relire le mémo et réessayer.") + "</p>";
+    else h += "<h2>Encore un petit effort !</h2><p>Il faut 5 bonnes réponses sur 6 pour poser " + NIV[L].piece + ". Relis le mémo et réessaie.</p>";
+    h += '<div class="actions" style="justify-content:center"><button class="btn" id="encore">🔁 Une autre série</button><button class="btn gris" id="retourC">Retour à ' + code + "</button></div></div>";
+    document.getElementById("prog").innerHTML = res.map(function (r) { return "<i class='" + (r ? "ok" : "ko") + "'></i>"; }).join("");
+    document.getElementById("zone").outerHTML = h;
+    document.getElementById("encore").onclick = function () { serie(code, c.pret ? 4 : (rejoue ? L : c.niv)); };
+    document.getElementById("retourC").onclick = function () { pageCompetence(code); };
+    compteur();
+  }
+  suivante(); window.scrollTo(0, 0);
+}
+
+/* =========================================================
+   DIAGNOSTIC d'un atelier
+   Pour chaque compétence : question CM2 → juste : 2e question CM2 → juste : PRÊT.
+   Sinon on descend (CM1, CE2, CE1) jusqu'à trouver le niveau de départ.
+   ========================================================= */
+function diagnostic(at) {
+  couleurs(at); document.body.classList.add("enjeu");
+  var codes = at.codes.slice(), ci = 0, resultat = {}, total = 0, etape;
+  app.innerHTML = '<div class="jeu"><div class="haut"><button class="pill" id="quitte">✕ Quitter</button><span class="pill">🔍 Diagnostic · ' + at.emo + " " + at.nom + '</span></div><div class="prog" id="prog"></div><div class="carte" id="zone"></div></div>';
+  document.getElementById("quitte").onclick = function () { if (confirm("Quitter le diagnostic ? Il faudra le recommencer.")) { location.hash = ""; accueil(); } };
+  function prog() { document.getElementById("prog").innerHTML = codes.map(function (c, j) { return "<i class='" + (j < ci ? "ok" : j === ci ? "ici" : "") + "'></i>"; }).join(""); }
+  function competence() {
+    if (ci >= codes.length) return fin();
+    etape = { L: 4, bonsCM2: 0 }; prog(); question();
+  }
+  function question() {
+    var code = codes[ci], q = GEN[code](etape.L), zone = document.getElementById("zone"); total++;
+    zone.innerHTML = "";
+    var ent = document.createElement("div"); ent.className = "petit"; ent.textContent = "Compétence " + code + " · question " + total;
+    zone.appendChild(ent); var z = document.createElement("div"); zone.appendChild(z);
+    poser(q, z, function (juste) {
+      var niveau = null;
+      if (etape.L === 4) { if (juste) { etape.bonsCM2++; if (etape.bonsCM2 >= 2) niveau = 5; } else niveau = etape.bonsCM2 ? 4 : null; if (niveau === null && !juste) etape.L = 3; }
+      else if (juste) niveau = etape.L + 1; else if (etape.L === 1) niveau = 1; else etape.L--;
+      var b = document.createElement("button"); b.className = "btn"; b.textContent = "Suivant ➜";
+      z.querySelector("#actval").appendChild(b); b.focus();
+      b.onclick = function () {
+        if (niveau !== null) { resultat[code] = niveau; ci++; competence(); } else question();
+        window.scrollTo(0, 0);
+      };
+    });
+  }
+  function fin() {
+    S.diag[at.id] = aujourdhui();
+    at.codes.forEach(function (code) {
+      var c = C(code), r = resultat[code];
+      if (c.pret) return; // une voiture prête le reste
+      if (r === 5) { c.pret = aujourdhui(); c.niv = 4; } else c.niv = r;
+    });
+    sauver(); compteur();
+    var prets = at.codes.filter(function (c) { return S.c[c].pret; });
+    var h = '<div class="carte"><h2>🔍 Résultat du diagnostic</h2><div class="diag-res">' + at.codes.map(function (code) {
+      var c = S.c[code];
+      return '<div class="' + (c.pret ? "pret" : "") + '">' + voiture(pieces(code), c.pret, at.c) + "<b>" + code + "</b><span>" + (c.pret ? "🏁 <b>Prêt(e) pour l'évaluation !</b>" : "Tu commences au niveau <b>" + NIV[c.niv].nom + "</b>" + (c.niv > 1 ? " (" + (c.niv - 1) + " pièce" + (c.niv > 2 ? "s" : "") + " déjà posée" + (c.niv > 2 ? "s" : "") + ")" : "")) + "</span></div>";
+    }).join("") + "</div>";
+    h += prets.length ? "<div class='cahier'>✏️ <b>Note dans ton cahier de devoirs</b>, pour ta maîtresse :<br>« Je suis prêt(e) pour l'évaluation de : <b>" + prets.join(", ") + "</b> »</div>"
+      : "<p>Aucune compétence n'est encore prête pour l'évaluation : au travail, garagiste ! 🔧</p>";
+    h += '<div class="actions"><button class="btn" id="augarage">🏭 Aller au garage</button></div></div>';
+    document.getElementById("prog").innerHTML = codes.map(function () { return "<i class='ok'></i>"; }).join("");
+    document.getElementById("zone").outerHTML = h;
+    document.getElementById("augarage").onclick = function () { if (location.hash) location.hash = ""; else accueil(); window.scrollTo(0, 0); };
+  }
+  competence(); window.scrollTo(0, 0);
+}
+
+/* =========================================================
+   NAVIGATION
+   ========================================================= */
+function route() {
+  document.body.classList.remove("enjeu");
+  if ("speechSynthesis" in window) try { speechSynthesis.cancel(); } catch (e) {}
+  var h = location.hash.slice(1);
+  if (COMP[h]) pageCompetence(h); else accueil();
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
+document.addEventListener("click", function (e) { var l = e.target.closest && e.target.closest('a[href="#"]'); if (l && !location.hash.slice(1)) { e.preventDefault(); route(); } });
+document.getElementById("logo").onclick = function () { location.hash = ""; accueil(); };
+/* Remise à zéro (pour la maîtresse) : 5 appuis rapides sur le titre */
+(function () { var n = 0, t; document.getElementById("logo").addEventListener("click", function () { n++; clearTimeout(t); t = setTimeout(function () { n = 0; }, 1500); if (n >= 5) { n = 0; if (confirm("Tout effacer dans le garage des nombres sur cet appareil ?")) { try { localStorage.removeItem(CLE); } catch (e) {} S = { diag: {}, c: {} }; accueil(); } } }); })();
+if ("speechSynthesis" in window) try { speechSynthesis.getVoices(); } catch (e) {}
+route();
+</script>
+<script src="../../suivi.js"></script>
+</body>
+</html>
