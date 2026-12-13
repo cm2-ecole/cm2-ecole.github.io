@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mes compétences — CM2 B</title>
+<style>
+  @import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap");
+  :root{--c:#2563eb;--cl:#e8f0ff;--ink:#1f2340;--mut:#5d6385;--line:#e4e2f2;
+    --s0:#eef0f5;--s0t:#8a8fa8;--s1:#dbeafe;--s1t:#1d4ed8;--s2:#fef3c7;--s2t:#a16207;--s3:#dcfce7;--s3t:#15803d}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font:18px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:radial-gradient(circle at 10% 5%,#ffe9f3 0,transparent 30%),radial-gradient(circle at 90% 0,#e3f2ff 0,transparent 30%),#f6f5fb;min-height:100dvh}
+  h1,h2,h3,.f{font-family:Fredoka,system-ui,sans-serif}
+  a{color:inherit}
+  button{font:inherit;cursor:pointer;color:inherit}
+  .wrap{max-width:960px;margin:0 auto;padding:14px 14px 40px}
+  .haut{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+  .pill{display:inline-flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:700;text-decoration:none}
+  .fil{color:var(--mut);font-size:.95em}
+  .fil a{text-decoration:none;font-weight:700;color:var(--c)}
+  .titre{border-radius:24px;padding:20px;color:#fff;background:linear-gradient(120deg,var(--c),color-mix(in srgb,var(--c) 55%,#ec4899));box-shadow:0 10px 24px color-mix(in srgb,var(--c) 25%,transparent);margin-bottom:16px;position:relative}
+  .titre h1{margin:0;font-size:clamp(26px,5vw,38px);line-height:1.1}
+  .titre p{margin:6px 0 0;opacity:.95}
+  .titre .emo{position:absolute;right:16px;top:10px;font-size:56px}
+  .grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+  .porte{display:flex;flex-direction:column;gap:8px;text-decoration:none;background:#fff;border-radius:22px;padding:18px;border:3px solid var(--cl);box-shadow:0 6px 0 var(--cl);transition:transform .15s}
+  .porte:hover,.porte:focus-visible{transform:translateY(-3px);border-color:var(--c);outline:none}
+  .porte .emo{font-size:42px;line-height:1}
+  .porte h2{margin:0;font-size:1.3em;color:var(--c)}
+  .porte.grande{padding:26px;min-height:190px}
+  .porte.grande .emo{font-size:60px}
+  .porte.grande h2{font-size:1.7em}
+  .barre{height:12px;border-radius:8px;background:var(--s0);overflow:hidden;display:flex}
+  .barre i{display:block;height:100%}
+  .compte{font-size:.9em;color:var(--mut)}
+  /* ligne de codes */
+  .ligne{background:#fff;border-radius:22px;padding:14px;box-shadow:0 4px 16px rgba(31,35,64,.06);margin-bottom:14px}
+  .ligne h2{margin:0 0 8px;font-size:1.15em;color:var(--c)}
+  .codes{display:flex;flex-wrap:wrap;gap:8px}
+  .code{min-width:62px;border:3px solid transparent;border-radius:14px;padding:6px 10px;font:700 1em Fredoka,system-ui,sans-serif;text-align:center}
+  .code small{display:block;font-size:.75em;line-height:1}
+  .s0{background:var(--s0);color:var(--s0t)}.s1{background:var(--s1);color:var(--s1t)}.s2{background:var(--s2);color:var(--s2t)}.s3{background:var(--s3);color:var(--s3t)}
+  .code.on{border-color:var(--c);transform:scale(1.06)}
+  .leg{display:flex;flex-wrap:wrap;gap:8px;font-size:.85em;margin-top:10px}
+  .leg span{border-radius:8px;padding:2px 10px;font-weight:700}
+  .note{background:#fff7e6;border-left:6px solid #f59e0b;border-radius:12px;padding:8px 14px;margin:0 0 14px;font-size:.95em}
+  /* fiche d'une compétence */
+  .fiche{background:#fff;border-radius:22px;padding:18px;border:3px solid var(--c);margin-bottom:16px;box-shadow:0 10px 24px rgba(31,35,64,.08)}
+  .fiche .tete{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .fiche .gros{font:700 1.8em Fredoka,system-ui,sans-serif;color:var(--c)}
+  .fiche .je{font-size:1.2em;font-weight:700;margin:8px 0 4px}
+  .fiche .ex{color:var(--mut);font-style:italic}
+  .tag{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.8em;font-weight:700}
+  .tag.pre{background:#e0f2fe;color:#075985}.tag.cm2{background:#fae8ff;color:#86198f}.tag.e6{background:#e5e7eb;color:#374151}
+  .etat{display:inline-block;border-radius:12px;padding:6px 12px;font-weight:700;margin:10px 0}
+  .acts{display:grid;gap:8px;margin-top:6px}
+  .act{display:flex;align-items:center;gap:10px;text-decoration:none;background:var(--cl);border-radius:14px;padding:10px 14px;font-weight:700}
+  .act:hover{outline:3px solid var(--c)}
+  .act small{display:block;font-weight:500;color:var(--mut)}
+  .act .go{margin-left:auto;font-size:1.3em}
+  .bientot{background:#f3f4f6;border-radius:14px;padding:10px 14px;color:var(--mut)}
+  .valide{display:flex;align-items:center;gap:10px;margin-top:14px;background:#f0fdf4;border:2px dashed #86efac;border-radius:14px;padding:10px 14px;font-weight:700;cursor:pointer}
+  .valide input{width:26px;height:26px;accent-color:#16a34a}
+  .fermer{margin-left:auto;background:#fff;border:2px solid var(--line);border-radius:999px;padding:4px 12px;font-weight:700}
+  /* liste détaillée */
+  .groupe{background:#fff;border-radius:20px;padding:12px 14px;margin-bottom:12px}
+  .groupe h3{margin:2px 0 8px;font-size:1.05em;color:var(--c)}
+  .item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:9px 2px}
+  .item:first-of-type{border-top:0}
+  .item .code{flex:none}
+  .item .t{flex:1}
+  .item .t small{color:var(--mut)}
+  @media (max-width:600px){body{font-size:17px}.titre .emo{font-size:42px}.code{min-width:56px;padding:5px 8px}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script src="competences-data.js"></script>
+<script>
+"use strict";
+(function () {
+  var app = document.getElementById("app");
+  var ETATS = [["s0", "⬜", "Pas encore"], ["s1", "🔄", "En cours"], ["s2", "💪", "Prêt pour l'évaluation"], ["s3", "✅", "Validé en classe"]];
+  var TAGS = { pre: ["pre", "Prérequis CE1/CE2"], cm2: ["cm2", "CM2"], "6e": ["e6", "Bonus 6e"] };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var ouvert = null;
+
+  function trouve(chemin) {
+    var n = { enfants: DOMAINES }, pile = [];
+    for (var i = 0; i < chemin.length; i++) {
+      var x = (n.enfants || []).filter(function (e) { return e.id === chemin[i]; })[0];
+      if (!x) break; pile.push(x); n = x;
+    }
+    return pile;
+  }
+  function couleurs(pile) {
+    var c = "#7c3aed", cl = "#f3efff";
+    pile.forEach(function (n) { if (n.couleur) { c = n.couleur; cl = n.clair; } });
+    document.documentElement.style.setProperty("--c", c); document.documentElement.style.setProperty("--cl", cl);
+  }
+  function codesDe(n) {
+    if (n.groupes) return [].concat.apply([], n.groupes.map(function (g) { return g.c; }));
+    return [].concat.apply([], (n.enfants || []).map(codesDe));
+  }
+  function stats(n) {
+    var cs = codesDe(n), t = [0, 0, 0, 0];
+    cs.forEach(function (c) { t[etat(c[0])]++; });
+    return { n: cs.length, t: t };
+  }
+  function barre(st) {
+    var w = function (k) { return (100 * st.t[k] / st.n) + "%"; };
+    return '<div class="barre"><i style="width:' + w(3) + ';background:#22c55e"></i><i style="width:' + w(2) + ';background:#f59e0b"></i><i style="width:' + w(1) + ';background:#60a5fa"></i></div>' +
+      '<div class="compte">✅ ' + st.t[3] + " validée" + (st.t[3] > 1 ? "s" : "") + " · 💪 " + st.t[2] + " prête" + (st.t[2] > 1 ? "s" : "") + " · 🔄 " + st.t[1] + " en cours · sur " + st.n + "</div>";
+  }
+
+  function afficher() {
+    var chemin = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
+    var pile = trouve(chemin), n = pile[pile.length - 1];
+    couleurs(pile);
+    var fil = '<span class="fil"><a href="#">🎯 Mes compétences</a>' + pile.map(function (p, i) { return ' › <a href="#' + pile.slice(0, i + 1).map(function (x) { return x.id; }).join("/") + '">' + p.nom + "</a>"; }).join("") + "</span>";
+    var h = '<div class="haut"><a class="pill" href="index.html">← Portail</a>' + (pile.length ? fil : "") + "</div>";
+    if (!n) {
+      h += '<div class="titre" style="--c:#7c3aed"><span class="emo">🎯</span><h1>Mes compétences</h1><p>Choisis une matière, puis touche un code pour savoir ce qu\'il veut dire et t\'entraîner.</p></div><div class="grille">' +
+        DOMAINES.map(function (d) { return '<a class="porte grande" style="--c:' + d.couleur + ";--cl:" + d.clair + '" href="#' + d.id + '"><span class="emo">' + d.emoji + "</span><h2>Compétences " + (d.id === "maths" ? "mathématiques" : "de français") + "</h2>" + barre(stats(d)) + "</a>"; }).join("") + "</div>";
+    } else if (n.enfants) {
+      h += '<div class="titre"><span class="emo">' + n.emoji + "</span><h1>" + n.nom + "</h1><p>Choisis un domaine.</p></div><div class=\"grille\">" +
+        n.enfants.map(function (e) { var p = pile.map(function (x) { return x.id; }).concat(e.id).join("/"); return '<a class="porte" ' + (e.couleur ? 'style="--c:' + e.couleur + ";--cl:" + e.clair + '"' : "") + ' href="#' + p + '"><span class="emo">' + e.emoji + "</span><h2>" + e.nom + "</h2>" + barre(stats(e)) + "</a>"; }).join("") + "</div>";
+    } else {
+      var cs = codesDe(n);
+      h += '<div class="titre"><span class="emo">' + n.emoji + "</span><h1>" + n.nom + "</h1><p>" + cs.length + " compétences à valider</p></div>";
+      if (n.note) h += '<p class="note">ℹ️ ' + n.note + "</p>";
+      h += '<div class="ligne"><h2>Ma ligne de codes</h2><div class="codes">' + cs.map(pastille).join("") + '</div><div class="leg">' + ETATS.map(function (e) { return '<span class="' + e[0] + '">' + e[1] + " " + e[2] + "</span>"; }).join("") + "</div></div>";
+      h += '<div id="fiche"></div>';
+      n.groupes.forEach(function (g) {
+        h += '<div class="groupe"><h3>' + g.titre + "</h3>" + g.c.map(function (c) {
+          var e = ETATS[etat(c[0])];
+          return '<button class="item" data-code="' + esc(c[0]) + '"><span class="code ' + e[0] + '">' + esc(c[0]) + "<small>" + e[1] + '</small></span><span class="t">' + esc(c[1]) + (c[3] ? ' <span class="tag ' + TAGS[c[3]][0] + '">' + TAGS[c[3]][1] + "</span>" : "") + (lien(c[0]).length ? "" : " <small>· activité bientôt</small>") + "</span></button>";
+        }).join("") + "</div>";
+      });
+    }
+    app.innerHTML = h;
+    app.querySelectorAll("[data-code]").forEach(function (b) { b.onclick = function () { ouvrir(b.dataset.code, cs); }; });
+    if (n && n.groupes && ouvert && cs.some(function (c) { return c[0] === ouvert; })) ouvrir(ouvert, cs, true);
+    function pastille(c) { var e = ETATS[etat(c[0])]; return '<button class="code ' + e[0] + (c[0] === ouvert ? " on" : "") + '" data-code="' + esc(c[0]) + '" title="' + esc(c[1]) + '">' + esc(c[0]) + "<small>" + e[1] + "</small></button>"; }
+  }
+
+  function ouvrir(code, cs, sansDefiler) {
+    ouvert = code;
+    var c = cs.filter(function (x) { return x[0] === code; })[0], st = etat(code), auto = etatAuto(code), e = ETATS[st], L = lien(code);
+    app.querySelectorAll(".codes .code").forEach(function (b) { b.classList.toggle("on", b.dataset.code === code); });
+    var h = '<div class="fiche"><div class="tete"><span class="gros">' + esc(code) + "</span>" + (c[3] ? '<span class="tag ' + TAGS[c[3]][0] + '">' + TAGS[c[3]][1] + "</span>" : "") + '<button class="fermer" id="ferme">✕ Fermer</button></div>' +
+      '<div class="je">' + esc(c[1]) + "</div>" + (c[2] ? '<div class="ex">Exemple : ' + esc(c[2]) + "</div>" : "") +
+      '<div class="etat ' + e[0] + '">' + e[1] + " " + e[2] + (st === 3 ? " (le " + valides()[code] + ")" : "") + "</div>";
+    if (st < 3) h += "<p>" + (auto === 2 ? "Bravo, tu as bien réussi dans les activités : tu es prêt(e) pour l'évaluation ! Montre-le à ta maîtresse." : auto === 1 ? "Tu as commencé : continue à t'entraîner jusqu'à être prêt(e) pour l'évaluation." : "Pour t'entraîner sur cette compétence :") + "</p>";
+    h += L.length ? '<div class="acts">' + L.map(function (a) { return '<a class="act" href="' + a.lien + '" target="_blank" rel="noopener"><span>🎮 ' + esc(a.nom) + (a.txt ? "<small>" + esc(a.txt) + "</small>" : "") + '</span><span class="go">➜</span></a>'; }).join("") + "</div>"
+      : '<div class="bientot">🚧 L\'activité pour cette compétence arrive bientôt. En attendant, entraîne-toi avec ta fiche en classe.</div>';
+    h += '<label class="valide"><input type="checkbox" id="val"' + (st === 3 ? " checked" : "") + "> ✅ Ma maîtresse l'a validée en classe</label></div>";
+    var f = document.getElementById("fiche"); f.innerHTML = h;
+    document.getElementById("ferme").onclick = function () { ouvert = null; f.innerHTML = ""; app.querySelectorAll(".codes .code").forEach(function (b) { b.classList.remove("on"); }); };
+    document.getElementById("val").onchange = function () { setValide(code, this.checked); afficher(); };
+    if (!sansDefiler) f.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  window.addEventListener("hashchange", function () { ouvert = null; afficher(); window.scrollTo(0, 0); });
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) afficher(); });
+  afficher();
+})();
+</script>
+<script src="suivi.js"></script>
+</body>
+</html>

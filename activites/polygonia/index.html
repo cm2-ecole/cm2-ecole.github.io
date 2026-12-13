@@ -613,6 +613,7 @@ function chEnd(){
   $('again').onclick=function(){runQuiz(makeChallenge(),'Grand Défi',chEnd);};$('map').onclick=function(){go(MAP);};
 }
 render();
+(function(){var m={GM7:0,GM8:1,GM9:2,GM10:3,GM11:4}[location.hash.slice(1)];if(m!==undefined)go(m);})();
 </script>
 <script src="../../suivi.js"></script>
 </body>

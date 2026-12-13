@@ -702,7 +702,7 @@ function confetti(){
     if(++t<200)requestAnimationFrame(f);else{ctx.clearRect(0,0,cv.width,cv.height);cv.hidden=true}})();
 }
 
-go("home");
+go(SKILLS[location.hash.slice(1)]?location.hash.slice(1):(location.hash==="#prob"?"prob":"home"));
 </script>
 <script src="../../suivi.js"></script>
 </body>

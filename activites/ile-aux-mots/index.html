@@ -463,6 +463,7 @@ document.addEventListener('keydown',e=>{if(!S||S.done)return;const x=S.items[S.i
   else if(e.key.length===1&&/[a-zàâäéèêëîïôöùûüçœ'\- ]/i.test(e.key)){e.preventDefault();typeK(e.key.toLowerCase())}});
 window.__I={newItems,CC,get S(){return S}};
 render();
+{const h=location.hash.slice(1);const b=document.querySelector('[data-act="open"][data-c="'+h+'"]');if(b)b.click();}
 }
 </script>
 <script src="../../suivi.js"></script>

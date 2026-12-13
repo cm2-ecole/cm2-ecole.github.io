@@ -75,6 +75,10 @@
   .sous-onglets.niveau2{padding:10px; background:#fff; border-radius:16px; border:2px solid var(--bord)}
   .sous-onglets.niveau2 button{min-height:44px; padding:10px 14px; font-size:1rem}
   .intro{margin:0 0 14px; padding:12px 14px; background:#fff; border-radius:12px; border-left:6px solid var(--coul)}
+  .competences{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; margin:0 0 18px}
+  .competences a{display:flex; align-items:center; gap:12px; text-decoration:none; color:#fff; font-weight:800; font-size:1.15rem; padding:16px 18px; border-radius:18px; box-shadow:0 6px 14px rgba(0,0,0,.12)}
+  .competences a span{font-size:2rem}
+  .competences a small{display:block; font-weight:500; font-size:.85rem; opacity:.95}
   footer{text-align:center; color:var(--doux); font-size:.9rem; padding:24px 16px 32px}
 </style>
 </head>
@@ -239,7 +243,11 @@ function accueil(){
   const nouv = ACTIVITES.filter(estNouveau);
   const blocNouv = nouv.length
     ? `<section class="nouveautes"><h2>✨ Nouveautés</h2>${listeCartes(nouv)}</section>` : "";
-  app.innerHTML = `<div class="grille">${tuiles}</div>${blocNouv}`;
+  const blocComp = `<section class="competences" aria-label="Mes compétences">
+    <a href="competences.html#francais" style="background:linear-gradient(120deg,#e11d48,#f97316)"><span>🎯</span><div>Mes compétences de français<small>Les codes à valider et les activités</small></div></a>
+    <a href="competences.html#maths" style="background:linear-gradient(120deg,#2563eb,#7c3aed)"><span>🎯</span><div>Mes compétences de maths<small>Les codes à valider et les activités</small></div></a>
+  </section>`;
+  app.innerHTML = `${blocComp}<div class="grille">${tuiles}</div>${blocNouv}`;
 }
 
 function pageMatiere(segments){
