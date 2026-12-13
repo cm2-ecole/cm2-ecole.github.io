@@ -230,6 +230,9 @@
     b.id = "suivi-btn"; b.type = "button"; b.textContent = "🎒 Mon code"; b.title = "J'ai fini : mon code pour la maîtresse";
     b.onclick = ouvrir;
     document.body.appendChild(b);
+    // espace en bas de page : rien n'est caché sous le bouton quand on descend tout en bas
+    var esp = document.createElement("div"); esp.id = "suivi-espace"; esp.style.height = "70px"; esp.setAttribute("aria-hidden", "true");
+    document.body.appendChild(esp);
   }
   function ouvrir() {
     var ph = encoder(etat()), f = document.createElement("div");
