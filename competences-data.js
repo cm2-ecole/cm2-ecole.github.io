@@ -260,7 +260,8 @@ var A_ = {
   mots: { nom: "Mission mots invariables", lien: "activites/mots-invariables/" },
   futur: { nom: "Mission Futur", lien: "activites/mission-futur/" },
   passe: { nom: "Mission Passé composé", lien: "activites/mission-passe-compose/" },
-  garage: { nom: "Le garage des nombres", lien: "activites/garage-nombres/" }
+  garage: { nom: "Le garage des nombres", lien: "activites/garage-nombres/" },
+  grimoire: { nom: "Le grimoire des mots", lien: "activites/grimoire-mots/" }
 };
 var SEM_CM = { "C-M 1": 1, "C-M 6": 1, "C-M 2": 2, "C-M 8": 2, "C-M 3": 3, "C-M 7": 3, "C-M 4": 4, "C-M 9": 4, "C-M 5": 5, "C-M 10": 6, "C-M 13": 7, "C-M 14": 7, "C-M 21": 8, "C-M 22": 9, "C-M 23": 10, "C-M 24": 11, "C-M 25": 12, "C-M 26": 12, "C-M 27": 12, "C-M 28": 12, "C-M 29": 12, "C-M 30": 13, "C-M 15": 15, "C-M 16": 16, "C-M 17": 16, "C-M 11": 17, "C-M 18": 26, "C-M 31": 20, "C-M 32": 21, "C-M 33": 22, "C-M 34": 23, "C-M 35": 24, "C-M 36": 24, "C-M 37": 24, "C-M 38": 25 };
 var FICH_CM = { 1: "semaine-01-cm1-cm6", 2: "semaine-02-cm2-cm8", 3: "semaine-03-cm3-cm7", 4: "semaine-04-cm4-cm9", 5: "semaine-05-cm5", 6: "semaine-06-cm10", 7: "semaine-07-cm13-cm14", 8: "semaine-08-cm21", 9: "semaine-09-cm22", 10: "semaine-10-cm23", 11: "semaine-11-cm24", 12: "semaine-12-cm25-cm29", 13: "semaine-13-cm30", 15: "semaine-15-cm15", 16: "semaine-16-cm16-cm17", 17: "semaine-17-cm11", 18: "semaine-18-cm12", 20: "semaine-20-cm31", 21: "semaine-21-cm32", 22: "semaine-22-cm33", 23: "semaine-23-cm34", 24: "semaine-24-cm35-cm37", 25: "semaine-25-cm38", 26: "semaine-26-cm18" };
@@ -285,6 +286,7 @@ function lien(code) {
   if (code === "MES 6" || code === "MES 7") add("cles", "schema", "le schéma et les problèmes");
   if (["A1", "A2", "OP1"].indexOf(code) >= 0) add("addition");
   if (/^N([1-9]|1[0-5])$/.test(code)) add("garage", code, "diagnostic puis niveaux CE1 → CM2");
+  if (/^VOC \d+$/.test(code)) add("grimoire", code.replace(" ", ""), "3 cristaux à gagner");
   if (/^O[1-9]$/.test(code)) add("ile", code);
   if (code === "O10") add("mots");
   var fp = FUTUR_EV.findIndex(function (l) { return l.indexOf(code) >= 0; });
@@ -322,6 +324,8 @@ function etatAuto(code) {
   if (code === "O10") { var mi = lit_("mots-invariables-v1"); if (mi) { var n = 0, t = 0; Object.keys(mi).forEach(function (k) { var at2 = (mi[k] && mi[k].attempts) || []; if (at2.length) t++; if (at2.some(function (x) { return x.score === 10; })) n++; }); up(n >= 10 ? 2 : t ? 1 : 0); } }
   // Le garage des nombres (N1 à N15)
   if (/^N([1-9]|1[0-5])$/.test(code)) { var G = lit_("garageNombres_v1"), gc = G && G.c && G.c[code]; if (gc) up(gc.pret ? 2 : 1); }
+  // Le grimoire des mots (VOC 1 à VOC 14)
+  if (/^VOC \d+$/.test(code)) { var GM = lit_("grimoireMots_v1"), gm = GM && GM.c && GM.c[code.replace(" ", "")]; if (gm) up(gm.pret ? 2 : (gm.cr || (gm.ess || []).length) ? 1 : 0); }
   // Missions Futur / Passé composé : planète validée = prêt
   [["missionFutur_v1", FUTUR_EV], ["missionPasseCompose_v1", PASSE_EV]].forEach(function (m) {
     var S = lit_(m[0]); if (!S || !S.placed) return;

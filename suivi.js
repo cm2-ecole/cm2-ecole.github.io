@@ -92,6 +92,13 @@
     { id: "garage-nombres", nom: "Le garage des nombres", m: "Maths", nouveau: true, m2: { bits: 4, max: 15,
         lire: function () { var S = lit("garageNombres_v1"); if (!S || !S.c) return { n: 0 }; return { n: Object.keys(S.c).filter(function (k) { return S.c[k].pret; }).length }; },
         txt: compte(15, "voitures prêtes") } },
+    { id: "grimoire-mots", nom: "Le grimoire des mots", m: "Français", ext: true, m2: { bits: 4, bloc: true, max: 14,
+        lire: function () {
+          var S = lit("grimoireMots_v1"); if (!S || !S.c) return { n: 0, b: 0 };
+          var n = 0, b = 0;
+          Object.keys(S.c).forEach(function (k) { var c = S.c[k]; if (c.pret) n++; else if ((c.ess || []).length >= 3 && c.ess.slice(-3).every(function (x) { return x < 80; })) b = 1; });
+          return { n: n, b: b };
+        }, txt: compte(14, "sorts maîtrisés") } },
     { id: "calendrier-enigmes-2", nom: "Calendrier des énigmes", m: "Concours", m2: { bits: 5, max: 24,
         lire: function () { var s = lit("avent-enigmes-2026-n2"); return { n: s && s.solved ? Math.min(31, Object.keys(s.solved).length) : 0 }; },
         txt: compte(24, "énigmes") } },
@@ -120,7 +127,7 @@
   /* Version 0 : codes de novembre-décembre 2026. Version 1 : ajoute le garage des nombres
      (le jour tient sur 9 bits, l'escalier de l'atelier n'est plus transmis). */
   function champs(ver) {
-    var garde = function (a) { return ver ? !a.ancien : !a.nouveau; };
+    var garde = function (a) { return !a.ext && (ver ? !a.ancien : !a.nouveau); };
     var f = [["version", 1], ["jour", ver ? 9 : 10]];
     VISIBLES.filter(garde).forEach(function (a) { f.push(["v:" + a.id, 1]); });
     ACTS.filter(garde).forEach(function (a) { if (a.m2) { f.push(["n:" + a.id, a.m2.bits]); if (a.m2.bloc) f.push(["b:" + a.id, 1]); } });
@@ -152,6 +159,25 @@
     if (ver) { var auj = jour() + 1; while (e.jour + 512 <= auj) e.jour += 512; }
     return e;
   }
+  /* Extension (codes avec un adjectif dans chaque phrase) : 9 bits de plus */
+  var EXT_BITS = 9;
+  function champsExt() {
+    var f = [];
+    VISIBLES.forEach(function (a) { if (a.ext) f.push(["v:" + a.id, 1]); });
+    ACTS.forEach(function (a) { if (a.ext && a.m2) { f.push(["n:" + a.id, a.m2.bits]); if (a.m2.bloc) f.push(["b:" + a.id, 1]); } });
+    return f;
+  }
+  function versExt(e) {
+    var x = 0, pos = 0;
+    champsExt().forEach(function (c) { var t = c[0].split(":"), a = e.act[t[1]], w = c[1], val = t[0] === "v" ? a.v : t[0] === "n" ? a.n : a.b; val = Math.max(0, Math.min((1 << w) - 1, val)); x |= val << pos; pos += w; });
+    if (pos > EXT_BITS) throw new Error("extension trop longue");
+    return x;
+  }
+  function lireExt(e, x) {
+    var pos = 0;
+    champsExt().forEach(function (c) { var t = c[0].split(":"), w = c[1]; e.act[t[1]][t[0]] = (x >> pos) & ((1 << w) - 1); pos += w; });
+  }
+  function somme2(p, ext) { return (somme(p) + 7 + ext * 11) % 64; }
   function somme(x) { var h = 11; for (var i = 0; i < PAYLOAD / 6; i++) h = (h * 37 + Number((x >> BigInt(6 * i)) & 63n) + 5) % 64; return h; }
 
   /* ---------- Les mots ---------- */
@@ -159,19 +185,20 @@
   var VERBES = ["mange", "dessine", "cherche", "trouve", "compte", "range", "lance", "attrape", "porte", "cache", "colorie", "découpe", "colle", "lave", "peint", "regarde", "garde", "prépare", "transporte", "cueille", "ramasse", "achète", "vend", "donne", "prête", "offre", "emballe", "empile", "aligne", "trie", "mesure", "pèse", "partage", "rapporte", "cuisine", "goûte", "croque", "épluche", "décore", "construit", "répare", "gonfle", "plie", "invente", "renverse", "pousse", "tire", "protège", "réveille", "nourrit", "compare", "choisit", "photographie", "dépose", "installe", "cuit", "jette", "promène", "secoue", "brosse", "ouvre", "ferme", "attache", "soulève"];
   var OBJETS = ["pommes", "poires", "bananes", "cerises", "fraises", "carottes", "tomates", "citrons", "oranges", "prunes", "gâteaux", "crêpes", "bonbons", "biscuits", "ballons", "billes", "crayons", "cahiers", "livres", "gommes", "règles", "stylos", "feutres", "pinceaux", "chapeaux", "bonnets", "gants", "chaussettes", "bottes", "lunettes", "étoiles", "nuages", "coquillages", "cailloux", "plumes", "fleurs", "feuilles", "champignons", "glands", "noisettes", "marrons", "bougies", "cadeaux", "paquets", "boîtes", "bouteilles", "tasses", "assiettes", "cuillères", "fourchettes", "casseroles", "clés", "pièces", "timbres", "cartes", "images", "robots", "voitures", "bateaux", "avions", "trains", "vélos", "tambours", "guitares"];
   var LIEUX = ["au jardin", "sur la plage", "dans la forêt", "à l'école", "au marché", "dans la cuisine", "sur le toit", "au parc", "dans le grenier", "à la piscine", "au cinéma", "à la ferme", "dans le désert", "sur la lune", "à la montagne", "au bord du lac", "dans la cour", "à la boulangerie", "au musée", "dans le train", "dans le bus", "sur le bateau", "à la gare", "au zoo", "dans la grotte", "sous la pluie", "sous la neige", "au soleil", "dans le salon", "dans la chambre", "au château", "dans la cabane", "sur l'île", "au cirque", "à la bibliothèque", "au stade", "sur le pont", "dans la rivière", "au port", "dans le métro", "à la mer", "dans l'espace", "sur la colline", "dans la vallée", "au village", "en ville", "dans la tente", "sur le balcon", "dans la serre", "au restaurant", "à la fête", "au carnaval", "sous l'arbre", "près du puits", "dans le placard", "au sommet", "dans la prairie", "au bord de la route", "dans la jungle", "sur la glace", "dans le volcan", "au fond de la mer", "dans le nuage", "au marché de Noël"];
+  var ADJ = ["rouges", "jaunes", "roses", "magiques", "énormes", "minuscules", "étranges", "superbes"];
   var LISTES = [ANIMAUX, VERBES, null, OBJETS, LIEUX];
 
   function norm(s) { return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[’'`´-]/g, " ").replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim(); }
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
 
   function encoder(e) {
-    var p = versBits(e) ^ (MASQUE & ((1n << BigInt(PAYLOAD)) - 1n));
-    var x = p | (BigInt(somme(p)) << BigInt(PAYLOAD)), mots = [];
+    var p = versBits(e) ^ (MASQUE & ((1n << BigInt(PAYLOAD)) - 1n)), ext = versExt(e) ^ 0x15a;
+    var x = p | (BigInt(somme2(p, ext)) << BigInt(PAYLOAD)), mots = [];
     for (var i = 0; i < NB_MOTS; i++) mots.push(Number((x >> BigInt(6 * i)) & 63n));
     var phrases = [];
     for (var s = 0; s < 3; s++) {
       var g = mots.slice(5 * s, 5 * s + 5);
-      phrases.push(cap(ANIMAUX[g[0]]) + " " + VERBES[g[1]] + " " + (10 + g[2]) + " " + OBJETS[g[3]] + " " + LIEUX[g[4]] + ".");
+      phrases.push(cap(ANIMAUX[g[0]]) + " " + VERBES[g[1]] + " " + (10 + g[2]) + " " + OBJETS[g[3]] + " " + ADJ[(ext >> (3 * s)) & 7] + " " + LIEUX[g[4]] + ".");
     }
     return phrases;
   }
@@ -190,7 +217,8 @@
   }
   /* Lit les 3 phrases tapées par la maîtresse. Renvoie {etat} ou {erreur}. */
   function decoder(texte) {
-    var mots = norm(texte).split(" ").filter(Boolean), vals = [], i = 0, ani = ANIMAUX.map(norm);
+    var mots = norm(texte).split(" ").filter(Boolean), vals = [], i = 0, ani = ANIMAUX.map(norm), adjs = [];
+    var debutsLieux = LIEUX.map(function (l) { return norm(l).split(" ")[0]; });
     for (var s = 0; s < 3; s++) {
       if (i + 4 >= mots.length + 0 && i >= mots.length) return { erreur: "Il manque une phrase (il en faut 3)." };
       var a = proche(mots.slice(i, i + 2).join(" "), ANIMAUX);
@@ -201,17 +229,22 @@
       if (!(c >= 10 && c <= 73)) return { erreur: "Phrase " + (s + 1) + " : le nombre « " + (mots[i + 3] || "?") + " » n'est pas bon." };
       var d = proche(mots[i + 4] || "", OBJETS);
       if (d < 0) return { erreur: "Phrase " + (s + 1) + " : le mot « " + (mots[i + 4] || "?") + " » n'est pas reconnu." };
-      // le lieu va jusqu'au début de la phrase suivante (le prochain animal)
+      // un adjectif après l'objet (codes récents)
       var j = i + 5, fin = mots.length;
+      if (mots[j] && debutsLieux.indexOf(mots[j]) < 0) { var ad = proche(mots[j], ADJ); if (ad >= 0) { adjs.push(ad); j++; } }
+      // le lieu va jusqu'au début de la phrase suivante (le prochain animal)
       if (s < 2) { for (var k = j + 1; k < mots.length - 1; k++) { if ((mots[k] === "le" || mots[k] === "la") && ani.indexOf(mots[k] + " " + mots[k + 1]) >= 0) { fin = k; break; } } }
       var e = proche(mots.slice(j, fin).join(" "), LIEUX);
       if (e < 0) return { erreur: "Phrase " + (s + 1) + " : le lieu « " + mots.slice(j, fin).join(" ") + " » n'est pas reconnu." };
       vals.push(a, b, c - 10, d, e); i = fin;
     }
+    if (adjs.length && adjs.length < 3) return { erreur: "Il manque un mot dans une phrase (chaque phrase a un mot comme « magiques » ou « rouges »)." };
     var x = 0n; vals.forEach(function (v, k) { x |= BigInt(v) << BigInt(6 * k); });
-    var p = x & ((1n << BigInt(PAYLOAD)) - 1n);
-    if (Number(x >> BigInt(PAYLOAD)) !== somme(p)) return { erreur: "Le code contient une erreur de recopie : vérifie chaque mot." };
-    return { etat: depuisBits(p ^ (MASQUE & ((1n << BigInt(PAYLOAD)) - 1n))) };
+    var p = x & ((1n << BigInt(PAYLOAD)) - 1n), ext = adjs.length ? adjs[0] | (adjs[1] << 3) | (adjs[2] << 6) : null;
+    if (Number(x >> BigInt(PAYLOAD)) !== (ext === null ? somme(p) : somme2(p, ext))) return { erreur: "Le code contient une erreur de recopie : vérifie chaque mot." };
+    var et = depuisBits(p ^ (MASQUE & ((1n << BigInt(PAYLOAD)) - 1n)));
+    if (ext !== null) lireExt(et, ext ^ 0x15a);
+    return { etat: et };
   }
 
   window.SUIVI = { ACTS: ACTS, VISIBLES: VISIBLES, etat: etat, encoder: encoder, decoder: decoder, jour: jour, dateDe: dateDe };

@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Le grimoire des mots — Vocabulaire CM2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@500;600;700&display=swap">
+<style>
+  :root{--nuit:#251a4a;--nuit2:#33266a;--or:#f5c542;--or2:#ffe9a3;--ink:#1f1d3a;--mut:#5f5b80;--line:#e3def3;--papier:#fffdf6;--ok:#16a34a;--ko:#dc2626;--c:#7c3aed;--cl:#efe7ff}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font:19px/1.5 Andika,"Trebuchet MS",system-ui,sans-serif;color:var(--ink);background:#f3f0fb;min-height:100dvh}
+  h1,h2,h3,.f{font-family:Fredoka,system-ui,sans-serif}
+  button{font:inherit;cursor:pointer;color:inherit}
+  header{background:radial-gradient(circle at 85% 20%,#4a3a91 0,transparent 40%),linear-gradient(160deg,var(--nuit),var(--nuit2));color:#fff;padding:14px 16px 16px;position:relative;overflow:hidden}
+  header .etoiles{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 10% 30%,#fff8 50%,transparent 51%),radial-gradient(2px 2px at 30% 70%,#fff6 50%,transparent 51%),radial-gradient(1.5px 1.5px at 55% 20%,#fff9 50%,transparent 51%),radial-gradient(2px 2px at 70% 60%,#fff5 50%,transparent 51%),radial-gradient(1.5px 1.5px at 92% 80%,#fff8 50%,transparent 51%)}
+  header .in{max-width:1000px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:relative}
+  header h1{margin:0;font-size:clamp(23px,4.5vw,34px);line-height:1.1;cursor:pointer}
+  header .sous{opacity:.85;font-size:.85em}
+  .rang{margin-left:auto;background:rgba(255,255,255,.12);border:2px solid rgba(245,197,66,.6);border-radius:16px;padding:6px 14px;text-align:right;line-height:1.25}
+  .rang b{color:var(--or);font-family:Fredoka,system-ui,sans-serif;font-size:1.05em}
+  .rang small{display:block;opacity:.85;font-size:.78em}
+  .ligne{max-width:1000px;margin:12px auto 0;display:flex;flex-wrap:wrap;gap:6px;position:relative}
+  .ligne a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:50px;height:50px;padding:0 4px;border-radius:12px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;font:700 .8em Fredoka,system-ui,sans-serif;line-height:1.1;border:2px solid transparent}
+  .ligne a small{font-size:.85em;letter-spacing:-1px}
+  .ligne a.pret{background:var(--or);color:#3b2a00}
+  .ligne a.ici{border-color:var(--or)}
+  .wrap{max-width:1000px;margin:0 auto;padding:16px 14px 40px}
+  .pill{display:inline-flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:700;text-decoration:none;color:inherit}
+  .haut{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+  .btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:14px;padding:12px 18px;font-weight:700;background:var(--c);color:#fff;box-shadow:0 4px 0 color-mix(in srgb,var(--c) 65%,#000);text-decoration:none;min-height:48px}
+  .btn:active{transform:translateY(2px);box-shadow:0 2px 0 color-mix(in srgb,var(--c) 65%,#000)}
+  .btn.gris{background:#fff;color:var(--ink);box-shadow:0 4px 0 #d6d1ea;border:2px solid var(--line)}
+  .btn.or{background:var(--or);color:#3b2a00;box-shadow:0 4px 0 #b88d12}
+  .carte{background:#fff;border-radius:22px;padding:18px;box-shadow:0 4px 16px rgba(37,26,74,.08);margin-bottom:16px}
+  .accueil{background:linear-gradient(120deg,#fff,#fff7dd);border:3px solid var(--or)}
+  .accueil h2{margin:0 0 6px}
+  .chapitres{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+  .chapitre{background:var(--papier);border-radius:22px;padding:16px;border:2px solid var(--line);border-top:10px solid var(--c);box-shadow:0 4px 16px rgba(37,26,74,.06)}
+  .chapitre h2{margin:0 0 10px;font-size:1.15em;color:var(--c)}
+  .sort{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;padding:8px 10px;margin-top:8px;text-decoration:none;color:inherit}
+  .sort:hover{border-color:var(--c)}
+  .sort.pret{background:#fff8dc;border-color:var(--or)}
+  .sort .code{flex:none;min-width:58px;text-align:center;background:var(--c);color:#fff;border-radius:10px;padding:2px 6px;font:700 .85em Fredoka,system-ui,sans-serif}
+  .sort .t{flex:1;font-weight:700;line-height:1.2}
+  .sort .t small{display:block;font-weight:400;color:var(--mut);font-size:.8em}
+  .cristaux{flex:none;letter-spacing:1px;font-size:1.05em}
+  .cristaux i{font-style:normal;opacity:.22;filter:grayscale(1)}
+  .tag{display:inline-block;border-radius:999px;padding:1px 9px;font-size:.75em;font-weight:700;vertical-align:2px}
+  .tag.pre{background:#e0f2fe;color:#075985}.tag.cm2{background:#fae8ff;color:#86198f}.tag.e6{background:#e5e7eb;color:#374151}
+  /* page d'un sort */
+  .entete{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .medaillon{width:110px;height:110px;border-radius:50%;display:grid;place-items:center;font-size:54px;background:radial-gradient(circle,#fff 0,var(--cl) 70%);border:4px solid var(--c);flex:none}
+  .medaillon.pret{border-color:var(--or);background:radial-gradient(circle,#fff 0,#ffe9a3 70%);box-shadow:0 0 0 6px #fff3c4}
+  .entete h2{margin:0;color:var(--c);font-size:1.5em;line-height:1.15}
+  .je{font-weight:700;font-size:1.08em;margin:4px 0}
+  .gros-cristaux{font-size:1.6em;letter-spacing:4px}
+  .gros-cristaux i{font-style:normal;opacity:.2;filter:grayscale(1)}
+  .page{background:var(--papier);border:2px solid #eadfb8;border-left:8px solid var(--or);border-radius:14px;padding:12px 16px;margin-top:14px}
+  .page h3{margin:0 0 6px}
+  .page ul{margin:6px 0;padding-left:22px}
+  .pretbox{background:#fff8dc;border:3px solid var(--or);border-radius:18px;padding:14px;margin:12px 0}
+  .cahier{background:#fff;border:2px dashed #94a3b8;border-radius:14px;padding:10px 14px;margin-top:10px;font-size:.95em}
+  .conseil{background:#fee2e2;color:#7f1d1d;border-radius:14px;padding:10px 14px;margin-top:12px}
+  /* exercice */
+  .jeu{max-width:820px;margin:0 auto}
+  .prog{display:flex;gap:6px;margin:6px 0 14px}
+  .prog i{flex:1;height:10px;border-radius:6px;background:#ddd8ee}
+  .prog i.ok{background:#22c55e}.prog i.ko{background:#f87171}.prog i.ici{background:var(--c)}
+  .consigne{font-size:1.12em;font-weight:700;color:var(--c);margin:0 0 12px}
+  mark{background:#ffe066;color:#1b2240;padding:0 4px;border-radius:4px}
+  .dico{border:2px solid var(--line);border-left:8px solid #2442a0;border-radius:12px;padding:12px 16px;margin-bottom:14px;background:#f6f7fc}
+  .hw{font-weight:700;font-size:1.3em;color:#2442a0}
+  .ab{font-style:italic;color:var(--mut)}
+  .dico ol{margin:6px 0 0;padding-left:28px}
+  .dico li{margin:3px 0}
+  .dico .ex{font-style:italic}
+  .pagehd{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:3px double var(--ink);padding:6px 4px;font-weight:700;font-size:1.25em;margin-bottom:14px;max-width:620px}
+  .pagehd span:nth-child(2){font-size:.75em;color:var(--mut);font-weight:400}
+  .qt{font-size:1.12em;margin:0 0 12px}
+  .sent{display:block;margin:6px 0;padding-left:12px;border-left:4px solid var(--line)}
+  .tagw{display:inline-block;background:#2442a0;color:#fff;border-radius:8px;padding:0 10px;margin-right:8px;font-weight:700}
+  .opts{display:flex;flex-wrap:wrap;gap:10px}
+  .opt,.chip{border:2px solid #d6d1ea;background:#fff;border-radius:12px;padding:8px 16px;min-height:48px;font-size:1em;text-align:left}
+  .opt:hover,.chip:hover{border-color:var(--c)}
+  .opt.sel,.chip.sel{border-color:var(--c);background:var(--c);color:#fff}
+  .opt.good,.chip.good{border-color:var(--ok);background:#dcfce7;color:var(--ink);font-weight:700}
+  .opt.bad,.chip.bad{border-color:var(--ko);background:#fee2e2;color:var(--ink);text-decoration:line-through}
+  .chip .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--or);color:#3b2a00;font-weight:700;font-size:.85em;margin-right:8px}
+  .words{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+  .yourlist{background:#f6f4fc;border-radius:12px;padding:10px 14px;min-height:52px}
+  .baskets{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px}
+  .bk{border:3px dashed #d6d1ea;border-radius:14px;padding:10px;min-height:120px;text-align:left;background:#f9f8fe;display:flex;flex-direction:column;gap:8px;align-items:flex-start;cursor:pointer}
+  .bk:hover{border-color:var(--c)}
+  .bk>strong{font-size:.95em}
+  .expl{margin-top:8px;color:var(--mut)}
+  .dec .p{color:#c2410c;font-weight:700}.dec .r{color:#2442a0;font-weight:700}.dec .s{color:#7c3aed;font-weight:700}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+  .retour{margin-top:14px;border-radius:16px;padding:12px 14px;font-weight:600}
+  .retour.ok{background:#dcfce7;color:#14532d}
+  .retour.ko{background:#fee2e2;color:#7f1d1d}
+  .note{color:var(--mut);font-size:.9em}
+  .fin{text-align:center}
+  .fin .gros{font:700 2.4em Fredoka,system-ui,sans-serif}
+  .fin .medaillon{margin:0 auto}
+  @keyframes brille{0%{transform:scale(.4) rotate(-30deg);opacity:0}60%{transform:scale(1.25) rotate(10deg);opacity:1}100%{transform:scale(1)}}
+  .nouveau{display:inline-block;animation:brille .9s ease-out both}
+  body.enjeu #suivi-btn{display:none!important}
+  @media (max-width:600px){body{font-size:17px}.medaillon{width:84px;height:84px;font-size:40px}.ligne a{min-width:44px;height:46px}}
+  @media (prefers-reduced-motion:reduce){.nouveau{animation:none}}
+</style>
+</head>
+<body>
+<header><div class="etoiles"></div><div class="in">
+  <span style="font-size:42px">🪄</span>
+  <div><h1 id="logo">Le grimoire des mots</h1><div class="sous">Vocabulaire CM2 · VOC 1 à VOC 14</div></div>
+  <div class="rang" id="rang"></div>
+</div><nav class="ligne" id="ligne" aria-label="Mes compétences de vocabulaire"></nav></header>
+<div class="wrap" id="app"></div>
+
+<script>
+"use strict";
+/* ===== Exercices : mêmes types que le livret de la maîtresse, banques différentes ===== */
+const COMPS=[
+{c:"VOC1",cat:"L’utilisation du dictionnaire",s:"Ordre alphabétique",l:"Je sais ranger des mots dans l’ordre alphabétique.",lv:"Prérequis"},
+{c:"VOC2",s:"Chercher un mot",l:"Je sais chercher un mot dans le dictionnaire.",lv:"Prérequis"},
+{c:"VOC3",s:"Lire un article",l:"Je sais lire et comprendre les informations d’un article de dictionnaire (abréviations, classe grammaticale)."},
+{c:"VOC4",s:"La bonne définition",l:"Je sais choisir la bonne définition d’un mot en fonction du contexte de la phrase."},
+{c:"VOC11",cat:"Le sens des mots",s:"Plusieurs sens",l:"Je comprends qu’un mot peut avoir plusieurs sens selon le contexte (polysémie)."},
+{c:"VOC12",s:"Sens propre / figuré",l:"Je différencie le sens propre et le sens figuré d’un mot ou d’une expression."},
+{c:"VOC9",s:"Synonymes",l:"Je sais utiliser des synonymes pour éviter les répétitions."},
+{c:"VOC10",s:"Contraires",l:"Je sais trouver le contraire d’un mot (antonyme), notamment en modifiant son préfixe."},
+{c:"VOC5",cat:"La formation des mots",s:"Familles de mots",l:"Je sais regrouper des mots d’une même famille."},
+{c:"VOC6",s:"Radical, préfixe, suffixe",l:"Je connais et j’utilise le vocabulaire précis : radical, préfixe, suffixe."},
+{c:"VOC7",s:"Dériver avec un préfixe",l:"Je sais former des mots dérivés en utilisant des préfixes."},
+{c:"VOC8",s:"Dériver avec un suffixe",l:"Je sais former des mots dérivés en utilisant des suffixes."},
+{c:"VOC13",cat:"Les nuances et l’origine des mots",s:"Registres de langue",l:"Je sais identifier les différents registres de langue (familier, courant, soutenu).",lv:"CM2"},
+{c:"VOC14",s:"Origine des mots",l:"Je sais identifier l’origine d’un mot (étymologie, racines latines ou grecques).",lv:"6e"}];
+
+/* Banques de l'élève : entièrement différentes de celles du livret d'évaluation */
+const POOL_BRUT="abri accordéon aigle alouette ananas anneau antenne aquarelle arc ardoise asperge atlas autruche avalanche aventure bagage baignade balai balcon bambou barbe bassin berceau betterave biberon bidon blouse bobine boussole bouquet brioche brouette buisson bûche butin cactus cage calendrier caméra campagne canne capitaine carafe caravane carnaval casserole chaussette cheminée chenille chèvre cigale cirque citrouille clown cochon colibri comète confiture coquillage corbeau coussin cravate crocodile cygne dé dentelle détective diable dindon douane douche drap dune échelle éclair écran écurie émeraude encre épice éponge escargot étagère éventail falaise fanfare fantôme faucon fauteuil fée ferme feutre filet flamant flocon flûte fontaine fourchette framboise galette gant gare gaufre géant gilet gland globe goéland gourde grange grêle grille grotte guêpe guirlande hache hamac hangar harpe hélicoptère hippocampe homard hublot huître hutte iguane imperméable insecte iris ivoire jaguar jambon jonquille jouet joyau jumelles kayak képi lacet lagune lama lanterne lavande lessive licorne limace lit losange loupe luge lutin macaron magicien maïs mammouth manège mangue marelle marionnette marteau médaille mésange meule micro moineau moto moulin moustique muguet mûre narine nénuphar nid noisette nœud nougat oasis œillet ogre oignon ombrelle orage orchestre orteil ortie otarie paille palmier pantoufle paon papaye paquebot parachute passoire patin pavé pelle perle perroquet phare pieuvre pingouin pirogue plage poêle poivre potiron poussin prune puits quille quiche racine radeau rame raquette râteau récif renne rideau rivière roseau roue rubis sabot safran salopette sandale sauterelle scie seau sentier sifflet sirop soucoupe statue sucette sureau tabouret tarte théière tipi toboggan toit tondeuse torche toupie tournevis trampoline traîneau trèfle tricot trottinette truite tuba tunnel uniforme univers vaisseau vase verger vigne violette virgule volcan volet voilier";
+const POOL=POOL_BRUT.split(" ");
+
+const ABBR={"n. m.":"nom masculin","n. f.":"nom féminin","v.":"verbe","adj.":"adjectif","fig.":"sens figuré","fam.":"familier","syn.":"synonyme","contr.":"contraire","ex.":"exemple"};
+const ARTS=[
+{w:"mousse",cat:"n. f.",s:[
+ {d:"Écume légère qui se forme à la surface d’un liquide.",ex:"La mousse du savon.",cx:"Le shampoing fait beaucoup de mousse dans ses cheveux."},
+ {d:"Dessert léger et aéré.",ex:"Une mousse au chocolat.",cx:"Au goûter, mamie nous a servi une mousse aux fraises."},
+ {d:"Petite plante verte qui pousse en tapis sur les pierres ou les arbres.",ex:"Le rocher est couvert de mousse.",cx:"Dans la forêt humide, la mousse recouvre les vieux troncs."}]},
+{w:"pêche",cat:"n. f.",s:[
+ {d:"Fruit à la peau douce et au gros noyau.",ex:"Une pêche bien juteuse.",cx:"Au marché, papa choisit des pêches bien mûres."},
+ {d:"Action d’attraper des poissons.",ex:"Il part à la pêche.",cx:"Le dimanche, mon oncle va à la pêche au bord de l’étang."},
+ {tag:"fam.",d:"Avoir la pêche : être en pleine forme.",ex:"Ce matin, j’ai la pêche !",cx:"Après une bonne nuit, les joueurs ont la pêche."}]},
+{w:"ligne",cat:"n. f.",s:[
+ {d:"Trait fin et continu.",ex:"Trace une ligne droite.",cx:"Avec ta règle, souligne le titre d’une ligne rouge."},
+ {d:"Suite de mots écrits sur une même rangée.",ex:"Saute une ligne.",cx:"Recopie le poème sans oublier la dernière ligne."},
+ {d:"Fil avec un hameçon, qui sert à pêcher.",ex:"Il lance sa ligne dans la rivière.",cx:"Le pêcheur attend qu’un poisson morde à sa ligne."},
+ {d:"Trajet régulier d’un bus, d’un train ou d’un métro.",ex:"La ligne 3 du métro.",cx:"Pour aller au musée, prends la ligne de bus numéro 12."}]},
+{w:"tirer",cat:"v.",s:[
+ {d:"Amener vers soi.",ex:"Il tire la corde.",cx:"Pour ouvrir le tiroir, tire doucement la poignée."},
+ {d:"Envoyer un ballon ou un projectile.",ex:"L’attaquant tire au but.",cx:"Le joueur a tiré si fort que le gardien n’a rien pu faire."},
+ {d:"Choisir au hasard.",ex:"On tire au sort le gagnant.",cx:"La maîtresse tire un papier dans la boîte pour désigner le capitaine."}]},
+{w:"clair, claire",cat:"adj.",s:[
+ {d:"Où il y a beaucoup de lumière.",contr:"sombre",ex:"Une chambre claire.",cx:"La classe est très claire grâce à ses grandes fenêtres."},
+ {d:"Pâle, en parlant d’une couleur.",contr:"foncé",ex:"Un pantalon bleu clair.",cx:"Elle a peint sa chambre en vert clair."},
+ {d:"Facile à comprendre.",contr:"confus",ex:"Une explication claire.",cx:"Les consignes de l’exercice sont bien claires."}]},
+{w:"marche",cat:"n. f.",s:[
+ {d:"Action de marcher.",ex:"Une longue marche en montagne.",cx:"Après deux heures de marche, les randonneurs se reposent."},
+ {d:"Chacune des surfaces plates d’un escalier.",ex:"Attention à la marche !",cx:"Le chat dort sur la dernière marche de l’escalier."},
+ {d:"Fonctionnement d’un appareil.",ex:"Mettre la machine en marche.",cx:"Appuie sur ce bouton pour mettre le ventilateur en marche."}]},
+{w:"cours",cat:"n. m.",s:[
+ {d:"Leçon donnée par un professeur.",ex:"Un cours de musique.",cx:"Le mercredi, ma sœur suit un cours de danse."},
+ {d:"Mouvement de l’eau d’une rivière.",ex:"Le cours du fleuve.",cx:"Le bateau descend le cours de la rivière jusqu’à la mer."}]},
+{w:"course",cat:"n. f.",s:[
+ {d:"Action de courir ; compétition de vitesse.",ex:"Il a gagné la course.",cx:"Les élèves s’entraînent pour la course du cross."},
+ {d:"Achats que l’on fait (souvent au pluriel).",ex:"Faire les courses.",cx:"Le samedi, nous faisons les courses au supermarché."}]},
+{w:"vif, vive",cat:"adj.",s:[
+ {d:"Plein d’énergie, rapide.",contr:"lent",ex:"Un enfant vif.",cx:"Le petit écureuil est très vif : il saute de branche en branche."},
+ {d:"Éclatant, en parlant d’une couleur.",contr:"terne",ex:"Un rouge vif.",cx:"Le clown porte un nez rouge vif."},
+ {d:"Fort, intense.",ex:"Un froid vif.",cx:"En sortant, nous avons senti un vent vif sur nos joues."}]},
+{w:"sol",cat:"n. m.",s:[
+ {d:"Surface sur laquelle on marche.",ex:"Le sol de la cuisine.",cx:"Ne laisse pas traîner tes chaussures sur le sol du couloir."},
+ {d:"Terre dans laquelle poussent les plantes.",ex:"Un sol fertile.",cx:"Ce sol est si sec que rien ne pousse dans le potager."},
+ {d:"Cinquième note de la gamme.",ex:"Do, ré, mi, fa, sol…",cx:"Le violoniste joue un sol très aigu."}]},
+{w:"plateau",cat:"n. m.",s:[
+ {d:"Support plat qui sert à porter des objets.",ex:"Un plateau de fromages.",cx:"Le serveur apporte les verres sur un plateau."},
+ {d:"Grande étendue de terrain plat, en hauteur.",ex:"Le plateau domine la vallée.",cx:"Du haut du plateau, on aperçoit tout le village."},
+ {d:"Lieu où l’on tourne un film ou une émission.",ex:"Le plateau de télévision.",cx:"Les acteurs attendent sur le plateau que le tournage commence."}]},
+{w:"pousser",cat:"v.",s:[
+ {d:"Déplacer en appuyant.",ex:"Pousse la porte.",cx:"Il faut pousser la brouette jusqu’au fond du jardin."},
+ {d:"Grandir, se développer.",ex:"Les tulipes poussent.",cx:"Mes cheveux ont beaucoup poussé pendant l’été."},
+ {tag:"fig.",d:"Encourager quelqu’un à faire quelque chose.",ex:"Ses parents le poussent à lire.",cx:"Son entraîneur la pousse à participer au championnat."}]},
+{w:"trait",cat:"n. m.",s:[
+ {d:"Ligne tracée avec un crayon ou un pinceau.",ex:"Un trait de crayon.",cx:"Relie les points par un trait bien droit."},
+ {d:"Les lignes du visage (au pluriel).",ex:"Elle a les traits fins.",cx:"On reconnaît les traits de son grand-père sur cette photo."},
+ {d:"Animal de trait : animal qui tire une charge.",ex:"Un cheval de trait.",cx:"Autrefois, les bœufs de trait tiraient les charrues."}]},
+{w:"fin, fine",cat:"adj.",s:[
+ {d:"Très mince.",contr:"épais",ex:"Un fil très fin.",cx:"Pour ce dessin, prends le pinceau le plus fin."},
+ {d:"Formé de très petits grains.",contr:"gros",ex:"Du sable fin.",cx:"Sur cette plage, le sable est fin et doux."},
+ {d:"Intelligent, qui remarque les détails.",ex:"Une remarque fine.",cx:"Le détective est assez fin pour découvrir la vérité."}]}];
+
+const POLY=[
+{w:"fer",s:[["La grille du parc est en fer.","Le forgeron chauffe le fer."],["Papa passe le fer sur ma chemise.","Débranche le fer à repasser après usage."]]},
+{w:"chaîne",s:[["La chaîne de mon vélo a déraillé.","Elle porte une chaîne en or autour du cou."],["Quelle chaîne regardes-tu à la télévision ?","Cette chaîne diffuse des dessins animés le matin."],["Les Pyrénées sont une chaîne de montagnes.","Une longue chaîne de sommets enneigés se dresse au loin."]]},
+{w:"fenêtre",s:[["Ouvre la fenêtre pour aérer la classe.","Le chat regarde les oiseaux par la fenêtre."],["Sur l’ordinateur, ferme la fenêtre du jeu.","Une fenêtre s’est ouverte au milieu de l’écran."]]},
+{w:"plume",s:[["Le paon a de magnifiques plumes.","Une plume d’oiseau flotte sur l’eau."],["Autrefois, les élèves écrivaient avec une plume.","Il trempe sa plume dans l’encrier."]]},
+{w:"tour",s:[["La tour du château domine la ville.","Nous sommes montés en haut de la tour Eiffel."],["Faisons un tour dans le parc.","Le coureur fait trois tours de piste."],["C’est ton tour de lancer le dé.","Chacun attend son tour pour parler."]]},
+{w:"grue",s:[["La grue soulève des poutres sur le chantier.","Le conducteur de la grue travaille très haut."],["La grue est un grand oiseau aux longues pattes.","Des grues migrent vers le sud en automne."]]},
+{w:"langue",s:[["Le chien tire la langue.","Elle s’est brûlé la langue avec la soupe."],["Elle parle trois langues.","L’anglais est une langue étrangère."]]},
+{w:"rayon",s:[["Un rayon de soleil traverse les nuages.","Les rayons du soleil réchauffent la terrasse."],["Les jouets sont au rayon du fond.","Au supermarché, je cherche le rayon des fruits."],["Trace un cercle de 3 cm de rayon.","Le rayon d’une roue va du centre au bord."]]},
+{w:"palais",s:[["Le roi habite un palais immense.","Nous avons visité le palais de Versailles."],["Ce caramel colle au palais.","Le palais est le haut de l’intérieur de la bouche."]]},
+{w:"queue",s:[["Le chien remue la queue.","Le paon déploie sa queue."],["Il y a une longue queue devant le cinéma.","Nous avons fait la queue pour acheter des billets."]]},
+{w:"poste",s:[["Je vais à la poste envoyer un colis.","La poste ouvre à neuf heures."],["Le gardien de but est à son poste.","Le soldat ne doit pas quitter son poste."]]},
+{w:"aile",s:[["L’oiseau blessé a une aile cassée.","Le papillon bat des ailes."],["L’aile gauche du château est fermée au public.","Les chambres sont dans l’aile nord du bâtiment."]]},
+{w:"son",s:[["J’entends le son de la cloche.","Monte le son de la radio."],["Le son du blé sert à nourrir les lapins.","Ce pain complet contient du son."]]}];
+
+const PF=[
+["Il a vraiment **un poil dans la main** !","F"],["Le chat laisse ses **poils** sur le canapé.","P"],
+["Après le sport, j’ai **une faim de loup**.","F"],["Le **loup** hurle dans la forêt.","P"],
+["Ce garçon est **doux comme un agneau**.","F"],["L’**agneau** suit sa mère dans le pré.","P"],
+["Elle a un **caractère de chien**.","F"],["Le **chien** ronge un os.","P"],
+["La montagne est couverte d’un **manteau** de neige.","F"],["Il accroche son **manteau** au portemanteau.","P"],
+["Depuis ce matin, il **broie du noir**.","F"],["Elle porte un pull **noir**.","P"],
+["Il a eu un **coup de foudre** pour ce chiot.","F"],["La **foudre** est tombée sur le clocher.","P"],
+["Les enfants **boivent les paroles** du conteur.","F"],["Les enfants **boivent** un verre d’eau.","P"],
+["Il **bouillonne** de colère.","F"],["L’eau **bouillonne** dans la casserole.","P"],
+["Pendant la leçon, elle est **dans les nuages**.","F"],["Le soleil se cache derrière les **nuages**.","P"],
+["Mon grand-père a une **santé de fer**.","F"],["Le portail est en **fer**.","P"],
+["Fatigué, le boxeur **jette l’éponge**.","F"],["Je nettoie la table avec une **éponge**.","P"],
+["Cette jeune chanteuse est une **étoile** montante.","F"],["Les **étoiles** brillent dans le ciel.","P"],
+["Elle **fond** devant ce petit chaton.","F"],["La neige **fond** au soleil.","P"],
+["Dans le bus, nous étions **serrés comme des sardines**.","F"],["Nous avons mangé des **sardines** grillées.","P"],
+["Cet exercice, c’est **un jeu d’enfant** !","F"],["Ce **jeu** se joue à quatre joueurs.","P"]];
+
+const SYN=[
+{t:"Le chaton est petit. Sa niche est **petite** aussi.",ok:"minuscule",no:["énorme","propre"]},
+{t:"Le géant mange beaucoup. Il **mange** aussi tout le pain.",ok:"dévore",no:["vend","cache"]},
+{t:"Le facteur apporte le courrier. Il **apporte** aussi un colis.",ok:"livre",no:["emporte","ouvre"]},
+{t:"La fillette est triste. Son ami est **triste** aussi.",ok:"malheureux",no:["joyeux","pressé"]},
+{t:"Le château est vieux. Le pont est **vieux** aussi.",ok:"ancien",no:["neuf","solide"]},
+{t:"Il court vers la porte. Puis il **court** dans le couloir.",ok:"se précipite",no:["marche","dort"]},
+{t:"Le chevalier est courageux. Son écuyer est **courageux** aussi.",ok:"brave",no:["peureux","bavard"]},
+{t:"Le jardinier coupe les branches. Il **coupe** aussi la haie.",ok:"taille",no:["arrose","plante"]},
+{t:"Ma sœur met son manteau. Puis elle **met** son écharpe.",ok:"enfile",no:["enlève","lave"]},
+{t:"Le guide montre le chemin. Il **montre** aussi la cascade.",ok:"indique",no:["cache","oublie"]},
+{t:"Le chien est sale. Le tapis est **sale** aussi.",ok:"crasseux",no:["propre","mou"]},
+{t:"L’exercice est facile. La dictée est **facile** aussi.",ok:"simple",no:["longue","difficile"]},
+{t:"Le garçon prend son vélo. Il **prend** aussi son casque.",ok:"attrape",no:["répare","oublie"]},
+{t:"La sorcière est méchante. Son corbeau est **méchant** aussi.",ok:"cruel",no:["gentil","noir"]},
+{t:"Les enfants crient dans la cour. Ils **crient** aussi dans le gymnase.",ok:"hurlent",no:["chuchotent","jouent"]},
+{t:"Le roi est riche. Son ministre est **riche** aussi.",ok:"fortuné",no:["pauvre","malade"]},
+{t:"La maîtresse explique la règle. Puis elle **explique** l’exemple.",ok:"commente",no:["efface","recopie"]},
+{t:"Le gâteau est énorme. La part est **énorme** aussi.",ok:"gigantesque",no:["minuscule","rassise"]},
+{t:"Le bébé est calme. Le chiot est **calme** aussi.",ok:"paisible",no:["agité","gourmand"]},
+{t:"L’élève termine son dessin. Puis il **termine** son calcul.",ok:"achève",no:["commence","efface"]},
+{t:"La forêt est sombre. La cave est **sombre** aussi.",ok:"obscure",no:["claire","humide"]},
+{t:"Le marchand vend des fruits. Il **vend** aussi des légumes.",ok:"propose",no:["achète","épluche"]},
+{t:"Le roi donne une médaille. Il **donne** aussi un trophée.",ok:"remet",no:["reçoit","vole"]},
+{t:"Les élèves aiment le sport. Ils **aiment** aussi la musique.",ok:"adorent",no:["détestent","écoutent"]},
+{t:"Le paysage est magnifique. Le coucher de soleil est **magnifique** aussi.",ok:"splendide",no:["affreux","court"]},
+{t:"Le policier arrête le voleur. Il **arrête** aussi son complice.",ok:"capture",no:["libère","aide"]}];
+
+const ANT=[
+{w:"capable",ok:["incapable"],no:["capacité","habile","capablement"],p:1},
+{w:"juste",ok:["injuste"],no:["justice","exact","justement"],p:1},
+{w:"utile",ok:["inutile"],no:["utilité","pratique","utiliser"],p:1},
+{w:"buvable",ok:["imbuvable"],no:["boisson","boire","buveur"],p:1},
+{w:"mobile",ok:["immobile"],no:["mobilité","mouvant","bouger"],p:1},
+{w:"logique",ok:["illogique"],no:["logiquement","raisonnable","logicien"],p:1},
+{w:"réel",ok:["irréel"],no:["réalité","vrai","réellement"],p:1},
+{w:"responsable",ok:["irresponsable"],no:["responsabilité","sérieux"],p:1},
+{w:"boucher",ok:["déboucher"],no:["reboucher","bouchon","fermer"],p:1},
+{w:"plier",ok:["déplier"],no:["replier","pliage","courber"],p:1},
+{w:"chance",ok:["malchance"],no:["chanceux","hasard"],p:1},
+{w:"plaire",ok:["déplaire"],no:["plaisir","séduire"],p:1},
+{w:"lacer",ok:["délacer"],no:["lacet","relacer"],p:1},
+{w:"attentif",ok:["inattentif","distrait"],no:["attention","concentré"],p:1},
+{w:"égal",ok:["inégal"],no:["égalité","pareil","également"],p:1},
+{w:"fini",ok:["infini"],no:["finir","terminé"],p:1},
+{w:"compréhensible",ok:["incompréhensible"],no:["comprendre","clair"],p:1},
+{w:"emballer",ok:["déballer"],no:["remballer","emballage"],p:1},
+{w:"jour",ok:["nuit"],no:["journée","soir"]},
+{w:"entrer",ok:["sortir"],no:["rentrer","entrée"]},
+{w:"rire",ok:["pleurer"],no:["sourire","rigoler"]},
+{w:"haut",ok:["bas"],no:["hauteur","grand"]},
+{w:"rapide",ok:["lent"],no:["vite","rapidité"]},
+{w:"acheter",ok:["vendre"],no:["racheter","achat"]},
+{w:"jeune",ok:["vieux","âgé"],no:["jeunesse","enfant"]},
+{w:"large",ok:["étroit"],no:["largeur","grand"]},
+{w:"dur",cx:"un matelas dur",ok:["mou","moelleux"],no:["dureté","solide"]},
+{w:"riche",ok:["pauvre"],no:["richesse","fortuné"]},
+{w:"début",ok:["fin"],no:["débuter","commencement"]},
+{w:"courageux",ok:["peureux","lâche"],no:["courage","brave"]},
+{w:"se souvenir",ok:["oublier"],no:["souvenir","se rappeler"]},
+{w:"sec",cx:"un linge sec",ok:["mouillé","humide"],no:["sécher","sécheresse"]}];
+
+const FAM=[
+{r:"main",w:["manuel","manier","manette","manipuler","manucure"],x:["maintenant"]},
+{r:"sable",w:["sablé","sabler","sablier","ensabler","sablonneux"],x:["sabre"]},
+{r:"vent",w:["venteux","éventail","paravent","coupe-vent","éventer"],x:["vente","ventre"]},
+{r:"pluie",w:["pluvieux","pluviomètre","pleuvoir","parapluie"],x:["plume"]},
+{r:"soleil",w:["ensoleillé","solaire","parasol","ensoleillement"],x:["sommeil"]},
+{r:"école",w:["écolier","écolière","scolaire","scolarité"],x:["écorce"]},
+{r:"roi",w:["royal","royaume","royauté","vice-roi"],x:["roue"]},
+{r:"bleu",w:["bleuté","bleuir","bleuâtre","bleuet"],x:["blé"]},
+{r:"cheval",w:["chevalier","chevaucher","chevalin","chevalet"],x:["cheveu","chevreuil"]},
+{r:"chat",w:["chatière","chatte","chatterie"],x:["château","châtaigne"]},
+{r:"long",w:["longueur","allonger","longer","prolonger","longuement"],x:["loge"]},
+{r:"blanc",w:["blancheur","blanchir","blanchâtre","blanchisserie"],x:["blague"]},
+{r:"nom",w:["nommer","prénom","surnom","renommé","dénommer"],x:["nombre"]},
+{r:"loup",w:["louve","louveteau","loup-garou"],x:["loupe"]},
+{r:"papier",w:["papeterie","paperasse","papetier"],x:["papillon"]},
+{r:"mur",w:["muraille","murer","emmurer","muret","mural"],x:["mûre","murmurer"]},
+{r:"porte",w:["portail","portier","portière"],x:["portrait"]},
+{r:"fer",w:["ferrer","ferraille","ferronnier","ferroviaire"],x:["fermer"]},
+{r:"cuisine",w:["cuisinier","cuisiner","cuisinière","cuisinette"],x:["cuisse"]}];
+
+const DEC=[["in","attent","if"],["dé","plac","ement"],["","boulang","erie"],["","pêch","eur"],["","vend","eur"],["","rapide","ment"],["im","mobil","ité"],["anti","vol",""],["re","plant","ation"],["","tranquille","ment"],["","coiff","eur"],["ré","organis","ation"],["","fill","ette"],["","feuill","age"],["pré","chauff","age"],["","dans","eur"],["re","naiss","ance"],["","ferm","ier"],["dés","espoir",""],["im","prévu",""],["","gourmand","ise"],["","rich","esse"],["sur","naturel",""],["","rêv","eur"],["dé","goût",""],["","tard","if"],["in","égal","ité"],["","pomm","ier"]];
+const VQ=[{q:"Dans le mot <b>dé</b>placer, comment s’appelle la partie « dé » ?",o:["le préfixe","le suffixe","le radical"]},
+{q:"Dans le mot coiff<b>eur</b>, comment s’appelle la partie « eur » ?",o:["le suffixe","le préfixe","le radical"]},
+{q:"Quelle partie est commune à « sablier », « sablé » et « ensabler » ?",o:["le radical","le préfixe","le suffixe"]}];
+
+const PRE=[
+{b:"faire",s:"faire de nouveau",ok:"re",o:["dé","pré"],w:"refaire"},
+{b:"boutonner",s:"ouvrir les boutons",ok:"dé",o:["re","sur"],w:"déboutonner"},
+{b:"chauffer",s:"chauffer à l’avance",ok:"pré",o:["sur","re"],w:"préchauffer"},
+{b:"buvable",s:"qu’on ne peut pas boire",ok:"im",o:["in","dé"],w:"imbuvable"},
+{b:"logique",s:"qui n’est pas logique",ok:"il",o:["in","im"],w:"illogique"},
+{b:"réel",s:"qui n’est pas réel",ok:"ir",o:["in","im"],w:"irréel"},
+{b:"chance",s:"le contraire de la chance",ok:"mal",o:["in","dé"],w:"malchance"},
+{b:"espoir",s:"le fait de ne plus avoir d’espoir",ok:"dés",o:["re","in"],w:"désespoir"},
+{b:"peupler",s:"peupler beaucoup trop",ok:"sur",o:["dé","re"],w:"surpeupler"},
+{b:"héros",s:"un héros aux pouvoirs extraordinaires",ok:"super",o:["sous","sur"],w:"super-héros"},
+{b:"rides",s:"une crème contre les rides",ok:"anti",o:["sur","pré"],w:"antirides"},
+{b:"titre",s:"un texte écrit sous l’image d’un film",ok:"sous",o:["sur","anti"],w:"sous-titre"},
+{b:"continental",s:"qui va d’un continent à un autre",ok:"inter",o:["anti","sur"],w:"intercontinental"},
+{b:"dire",s:"dire du mal de quelqu’un",ok:"mé",o:["pré","re"],w:"médire"},
+{b:"cuire",s:"cuire à l’avance",ok:"pré",o:["re","sur"],w:"précuire"},
+{b:"ranger",s:"mettre en désordre",ok:"dé",o:["re","pré"],w:"déranger"},
+{b:"accrocher",s:"enlever ce qui était accroché",ok:"dé",o:["re","sur"],w:"décrocher"},
+{b:"capable",s:"qui n’est pas capable",ok:"in",o:["im","dé"],w:"incapable"},
+{b:"partir",s:"partir de nouveau",ok:"re",o:["dé","pré"],w:"repartir"},
+{b:"mobile",s:"qui ne bouge pas",ok:"im",o:["in","il"],w:"immobile"},
+{b:"veiller",s:"regarder attentivement pour protéger",ok:"sur",o:["re","dé"],w:"surveiller"},
+{b:"habile",s:"qui n’est pas habile",ok:"mal",o:["in","dé"],w:"malhabile"},
+{b:"responsable",s:"qui n’est pas responsable",ok:"ir",o:["in","im"],w:"irresponsable"},
+{b:"sol",s:"la partie d’une maison sous le sol",ok:"sous",o:["sur","anti"],w:"sous-sol"},
+{b:"scolaire",s:"entre plusieurs écoles",ok:"inter",o:["sous","pré"],w:"interscolaire"}];
+
+const SUF=[
+{b:"jouer",s:"une personne qui joue",ok:"joueur",o:["jouet","jouable"]},
+{b:"jouer",s:"un objet pour jouer",ok:"jouet",o:["joueur","jouable"]},
+{b:"boire",s:"que l’on peut boire",ok:"buvable",o:["buveur","buvette"]},
+{b:"boire",s:"une personne qui boit",ok:"buveur",o:["buvable","buvette"]},
+{b:"livre",s:"un petit livre",ok:"livret",o:["libraire","livreur"]},
+{b:"livre",s:"la personne qui vend des livres",ok:"libraire",o:["livret","livreur"]},
+{b:"planter",s:"l’action de planter",ok:"plantation",o:["planteur","plantoir"]},
+{b:"ours",s:"le petit de l’ours",ok:"ourson",o:["ourse","oursin"]},
+{b:"éléphant",s:"le petit de l’éléphant",ok:"éléphanteau",o:["éléphante","éléphants"]},
+{b:"vert",s:"qui tire sur le vert",ok:"verdâtre",o:["verdure","verdir"]},
+{b:"blanc",s:"la qualité de ce qui est blanc",ok:"blancheur",o:["blanchir","blanchâtre"]},
+{b:"doux",s:"d’une manière douce",ok:"doucement",o:["douceur","adoucir"]},
+{b:"doux",s:"le fait d’être doux",ok:"douceur",o:["doucement","adoucir"]},
+{b:"tendre",s:"le fait d’être tendre",ok:"tendresse",o:["tendrement","attendrir"]},
+{b:"faible",s:"le fait d’être faible",ok:"faiblesse",o:["faiblir","faiblement"]},
+{b:"plier",s:"que l’on peut plier",ok:"pliable",o:["pliage","plieur"]},
+{b:"plier",s:"l’action de plier",ok:"pliage",o:["pliable","plieur"]},
+{b:"sucre",s:"le pot où l’on met le sucre",ok:"sucrier",o:["sucrerie","sucré"]},
+{b:"sucre",s:"une friandise sucrée",ok:"sucrerie",o:["sucrier","sucré"]},
+{b:"pomme",s:"l’arbre qui donne des pommes",ok:"pommier",o:["pommade","pommette"]},
+{b:"lire",s:"une personne qui lit",ok:"lecteur",o:["lecture","lisible"]},
+{b:"lire",s:"l’action de lire",ok:"lecture",o:["lecteur","lisible"]},
+{b:"fort",s:"d’une manière forte",ok:"fortement",o:["forteresse","fortifier"]},
+{b:"maison",s:"une petite maison",ok:"maisonnette",o:["maisonnée","maisons"]},
+{b:"brûler",s:"une blessure faite par le feu",ok:"brûlure",o:["brûleur","brûlant"]}];
+
+const REG=[
+["Il est trop relou, ce gars.","F"],["J’ai la dalle !","F"],["Ça caille dehors !","F"],["Le prof nous a filé une interro.","F"],["Je me suis pris une gamelle.","F"],["Il a les chocottes.","F"],["Allez, on se casse !","F"],["C’est super chouette !","F"],["File-moi ton stylo.","F"],["Mon vieux rentre tard ce soir.","F"],
+["Il est vraiment pénible, ce garçon.","C"],["J’ai très faim.","C"],["Il fait très froid dehors.","C"],["Le professeur nous a donné une évaluation.","C"],["Je suis tombé.","C"],["Il a peur.","C"],["Allez, on s’en va.","C"],["C’est très bien !","C"],["Prête-moi ton stylo, s’il te plaît.","C"],["Mon père rentre tard ce soir.","C"],
+["Ce jeune homme est fort importun.","S"],["Je suis affamé.","S"],["Il fait un froid fort rigoureux.","S"],["L’enseignant nous a soumis à une épreuve.","S"],["J’ai fait une chute.","S"],["Il est saisi d’effroi.","S"],["Il est temps de prendre congé.","S"],["C’est tout à fait admirable !","S"],["Auriez-vous l’amabilité de me prêter votre stylo ?","S"],["Mon père regagnera tardivement le domicile.","S"]];
+
+const ETY=[
+{w:"hydravion",r:"hydr",l:"grec",ok:"eau",o:["air","avion"]},
+{w:"géologie",r:"logie",l:"grec",ok:"étude, science",o:["roche","terre"]},
+{w:"télescope",r:"scope",l:"grec",ok:"observer",o:["loin","étoile"]},
+{w:"biologie",r:"bio",l:"grec",ok:"vie",o:["plante","livre"]},
+{w:"anniversaire",r:"ann",l:"latin",ok:"année",o:["fête","âge"]},
+{w:"centenaire",r:"cent",l:"latin",ok:"cent",o:["mille","âge"]},
+{w:"orthographe",r:"ortho",l:"grec",ok:"droit, correct",o:["mot","lettre"]},
+{w:"calligraphie",r:"calli",l:"grec",ok:"beau",o:["écrire","lettre"]},
+{w:"triangle",r:"tri",l:"latin",ok:"trois",o:["angle","pointe"]},
+{w:"octogone",r:"octo",l:"grec",ok:"huit",o:["six","côté"]},
+{w:"bicyclette",r:"bi",l:"latin",ok:"deux",o:["roue","vélo"]},
+{w:"monochrome",r:"mono",l:"grec",ok:"un seul",o:["couleur","noir"]},
+{w:"aérien",r:"aér",l:"grec",ok:"air",o:["avion","ciel"]},
+{w:"phonétique",r:"phon",l:"grec",ok:"son, voix",o:["lettre","téléphone"]},
+{w:"vidéo",r:"vid",l:"latin",ok:"voir",o:["film","écran"]},
+{w:"audition",r:"aud",l:"latin",ok:"entendre",o:["parler","oreille"]},
+{w:"podologue",r:"pod",l:"grec",ok:"pied",o:["main","médecin"]},
+{w:"pyromane",r:"pyro",l:"grec",ok:"feu",o:["fou","pompier"]},
+{w:"zoologie",r:"zoo",l:"grec",ok:"animal",o:["parc","cage"]},
+{w:"millimètre",r:"milli",l:"latin",ok:"mille (millième)",o:["petit","cent"]},
+{w:"tricolore",r:"color",l:"latin",ok:"couleur",o:["drapeau","trois"]},
+{w:"aviateur",r:"avi",l:"latin",ok:"oiseau",o:["avion","pilote"]},
+{w:"insecticide",r:"cide",l:"latin",ok:"tuer",o:["insecte","produit"]},
+{w:"équilatéral",r:"équi",l:"latin",ok:"égal",o:["triangle","côté"]},
+{w:"homophone",r:"homo",l:"grec",ok:"même, semblable",o:["homme","son"]}];
+
+/* ================= OUTILS ================= */
+const $=s=>document.querySelector(s);
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const coll=new Intl.Collator("fr",{sensitivity:"base"});
+const noAcc=w=>w.normalize("NFD").replace(/[̀-ͯ]/g,"");
+const hl=t=>t.replace(/\*\*(.+?)\*\*/g,"<mark>$1</mark>");
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today=()=>new Date().toLocaleDateString("fr-FR");
+/* tirage sans répétition pour un élève et une compétence */
+function take(code,bank,n,key){
+  let u=ST.used[code]||(ST.used[code]=[]);
+  let av=bank.filter(x=>!u.includes(key(x)));
+  if(av.length<n){ST.used[code]=u=u.filter(k=>!bank.some(x=>key(x)===k));av=bank.slice()}
+  const p=sh(av).slice(0,n);u.push(...p.map(key));save();return p;
+}
+const mk=(q,opts,ok,expl,multi)=>{const o=sh(opts);return{q,opts:o,ok:ok.map(v=>o.indexOf(v)),expl,multi}};
+
+/* ================= GÉNÉRATEURS ================= */
+function artHTML(a,withEx=true){
+  return `<div class="dico"><span class="hw">${a.w}</span> <span class="ab">${a.cat}</span><ol>${a.s.map(s=>`<li>${s.tag?`<span class="ab">${s.tag}</span> `:""}${s.d}${withEx?` <span class="ex"><span class="ab">ex.</span> : ${s.ex}</span>`:""}${s.syn?` <span class="ab">syn.</span> ${s.syn}.`:""}${s.contr?` <span class="ab">contr.</span> ${s.contr}.`:""}</li>`).join("")}</ol></div>`;
+}
+const G={
+VOC1(){
+  const by={};POOL.forEach(w=>{const l=noAcc(w[0]);(by[l]=by[l]||[]).push(w)});
+  const L=sh(Object.keys(by).filter(l=>by[l].length>=8))[0];
+  const a=take("VOC1",by[L],5,w=>w),b=take("VOC1",POOL.filter(w=>noAcc(w[0])!==L),3,w=>w);
+  const words=sh([...a,...b]);
+  return{k:"order",cons:"Clique sur les mots dans l’ordre alphabétique.",words,sol:words.slice().sort(coll.compare),seq:[]};
+},
+VOC2(){
+  const T=POOL.slice().sort(coll.compare);
+  const starts=[...Array(T.length-15).keys()];
+  const i=take("VOC2",starts,1,x=>"p"+x)[0];
+  const P=[T.slice(i,i+5),T.slice(i+5,i+10),T.slice(i+10,i+15)];
+  const num=120+(Math.random()*300|0);
+  const mid=sh(P[1].slice(1,4)),bef=sh(P[0].slice(1,4)),aft=sh(P[2].slice(1,4));
+  const pos=["avant cette page","sur cette page","après cette page"];
+  const A=sh([[mid[0],1],[bef[0],0],[aft[0],2]]).map(([w,k])=>mk(`Le mot <mark>${w}</mark> se trouve…`,pos,[pos[k]],`Mots-repères : <b>${P[1][0]}</b> – <b>${P[1][4]}</b>.`));
+  const lab=P.map((p,j)=>`p. ${num+j} : ${p[0]} → ${p[4]}`);
+  const B=[[bef[1],0],[aft[1],2]].map(([w,k])=>{const it=mk(`Sur quelle page du dictionnaire se trouve le mot <mark>${w}</mark> ?`,lab,[lab[k]]);return it});
+  return{k:"mcq",cons:"Utilise les mots-repères en haut de la page du dictionnaire.",intro:`<div class="pagehd"><span>${P[1][0]}</span><span>page ${num+1}</span><span>${P[1][4]}</span></div>`,items:[...A,...B]};
+},
+VOC3(){
+  const a=take("VOC3",ARTS,1,x=>x.w)[0],n=a.s.length;
+  const items=[];
+  items.push(mk("Quelle est la classe grammaticale de ce mot ?",["nom masculin","nom féminin","verbe","adjectif"],[ABBR[a.cat]],`<span class="ab">${a.cat}</span> = ${ABBR[a.cat]}`));
+  items.push(mk("Combien de sens ce mot a-t-il dans cet article ?",["2","3","4","5"],[String(n)],"On compte les numéros dans l’article."));
+  const tags=[];a.s.forEach(s=>{if(s.tag)tags.push(s.tag);if(s.syn)tags.push("syn.");if(s.contr)tags.push("contr.")});
+  const ab=sh(tags.length?tags:["ex."])[0],good=ABBR[ab];
+  const pool=sh(["sens figuré","familier","synonyme","contraire","exemple","féminin"].filter(x=>x!==good)).slice(0,3);
+  items.push(mk(`Que signifie l’abréviation <span class="ab">« ${ab} »</span> ?`,[good,...pool],[good]));
+  const k=Math.random()*n|0;
+  items.push(mk(`Quel exemple correspond au sens n° ${k+1} ?`,a.s.map(s=>s.ex),[a.s[k].ex]));
+  return{k:"mcq",cons:"Lis l’article de dictionnaire puis réponds.",intro:artHTML(a),items};
+},
+VOC4(){
+  const arts=take("VOC4",ARTS,1,x=>x.w);
+  if(arts[0].s.length<3)arts.push(...take("VOC4",ARTS.filter(x=>x!==arts[0]),1,x=>x.w));
+  const items=[];
+  arts.forEach(a=>{const op=a.s.map((s,i)=>`${i+1}. ${s.d}`);sh(a.s.map((s,i)=>i)).forEach(i=>{
+    const it={q:`<span class="tagw">${a.w.split(",")[0]}</span>« ${a.s[i].cx} »`,opts:op,ok:[i]};items.push(it)})});
+  return{k:"mcq",cons:"Choisis la définition qui correspond au sens du mot dans la phrase.",intro:arts.map(a=>artHTML(a,false)).join(""),items};
+},
+VOC11(){
+  const ws=take("VOC11",POLY,5,x=>x.w);const items=[];const yn=["Même sens","Sens différents"];
+  ws.forEach(p=>{const same=Math.random()<.5;let s1,s2;
+    if(same){const s=sh(p.s)[0];[s1,s2]=sh(s)}else{const [a,b]=sh(p.s);s1=sh(a)[0];s2=sh(b)[0]}
+    items.push(mk(`<span class="tagw">${p.w}</span>Le mot a-t-il le même sens dans ces deux phrases ?<span class="sent">${s1}</span><span class="sent">${s2}</span>`,yn,[same?yn[0]:yn[1]]))});
+  const p=sh(POLY.filter(x=>!ws.includes(x)))[0];const d=Math.min(p.s.length,2+(Math.random()*2|0));const ch=sh(p.s).slice(0,d);
+  let sent=ch.map(s=>s[0]);const rest=sh(ch.map(s=>s[1]));while(sent.length<4)sent.push(rest.shift());
+  items.push(mk(`<span class="tagw">${p.w}</span>Combien de sens différents le mot a-t-il dans ces quatre phrases ?${sh(sent).map(s=>`<span class="sent">${s}</span>`).join("")}`,["1","2","3","4"],[String(d)]));
+  items[items.length-1].opts=["1","2","3","4"];items[items.length-1].ok=[d-1];
+  return{k:"mcq",cons:"Un même mot peut avoir plusieurs sens. Observe-le dans chaque phrase.",items};
+},
+VOC12(){
+  const o=["Sens propre","Sens figuré"];
+  const P=take("VOC12",PF.filter(x=>x[1]==="P"),4,x=>x[0]),F=take("VOC12",PF.filter(x=>x[1]==="F"),4,x=>x[0]);
+  return{k:"mcq",cons:"Le mot ou l’expression surlignés sont-ils employés au sens propre ou au sens figuré ?",
+    items:sh([...P,...F]).map(([t,k])=>({q:hl(t),opts:o,ok:[k==="P"?0:1]}))};
+},
+VOC9(){
+  return{k:"mcq",cons:"Pour éviter la répétition du mot surligné, choisis le synonyme qui convient.",
+    items:take("VOC9",SYN,5,x=>x.t).map(x=>mk(hl(x.t),[x.ok,...x.no],[x.ok]))};
+},
+VOC10(){
+  const a=take("VOC10",ANT.filter(x=>x.p),3,x=>x.w+(x.cx||"")),b=take("VOC10",ANT.filter(x=>!x.p),3,x=>x.w+(x.cx||""));
+  return{k:"mcq",cons:"Sélectionne le ou les contraires possibles. Attention : il peut y en avoir plusieurs !",
+    items:sh([...a,...b]).map(x=>mk(`<mark>${x.w}</mark>${x.cx?` <span class="ab">(${x.cx})</span>`:""}`,[...x.ok,...x.no],x.ok,null,true))};
+},
+VOC5(){
+  const fs=take("VOC5",FAM,3,x=>x.r);
+  const words=[];fs.forEach((f,i)=>sh(f.w).slice(0,3).forEach(w=>words.push({w,k:i})));
+  let xs=sh(fs.flatMap(f=>f.x));if(xs.length<2)xs=xs.concat(sh(FAM.filter(f=>!fs.includes(f)).flatMap(f=>f.x)));
+  xs.slice(0,2).forEach(w=>words.push({w,k:3}));
+  return{k:"sort",cons:"Clique sur un mot, puis sur la famille où tu veux le ranger. Attention aux intrus !",
+    bk:[...fs.map(f=>`Famille de « ${f.r} »`),"Intrus (pas de la famille)"],words:sh(words),place:{},sel:null};
+},
+VOC6(){
+  const nm={p:"préfixe",r:"radical",s:"suffixe"};
+  const items=take("VOC6",DEC,5,x=>x.join("")).map(([p,r,s])=>{
+    const w=p+r+s;const ks=["r"];if(p)ks.push("p");if(s)ks.push("s");if(!p||!s)ks.push(!p?"p":"s");
+    const k=sh(ks)[0];const part={p,r,s}[k];const good=part||(k==="p"?"pas de préfixe":"pas de suffixe");
+    let o=[...new Set([good,p,r,s,p+r,r+s].filter(x=>x&&x!==w))];o=[good,...sh(o.filter(x=>x!==good)).slice(0,3)];
+    return mk(`Dans le mot <mark>${w}</mark>, quel est le <b>${nm[k]}</b> ?`,o,[good],`<span class="dec">${p?`<span class="p">${p}</span> + `:""}<span class="r">${r}</span>${s?` + <span class="s">${s}</span>`:""}</span> &nbsp;(<span class="dec"><span class="p">préfixe</span> · <span class="r">radical</span> · <span class="s">suffixe</span></span>)`)});
+  const v=sh(VQ)[0];items.push(mk(v.q,v.o,[v.o[0]]));
+  return{k:"mcq",cons:"Repère le préfixe, le radical ou le suffixe.",items};
+},
+VOC7(){
+  return{k:"mcq",cons:"Choisis le préfixe qui permet de former le mot demandé.",
+    items:take("VOC7",PRE,5,x=>x.b+x.s).map(x=>mk(`… + <mark>${x.b}</mark> = un mot qui signifie « ${x.s} »`,[x.ok,...x.o],[x.ok],`<b>${x.w}</b>`))};
+},
+VOC8(){
+  return{k:"mcq",cons:"Choisis le mot dérivé (formé avec un suffixe) qui correspond à la définition.",
+    items:take("VOC8",SUF,5,x=>x.b+x.s).map(x=>mk(`À partir de <mark>${x.b}</mark> : ${x.s}`,[x.ok,...x.o],[x.ok]))};
+},
+VOC13(){
+  const o=["Familier","Courant","Soutenu"],m={F:0,C:1,S:2};
+  const its=["F","C","S"].flatMap(k=>take("VOC13",REG.filter(x=>x[1]===k),2,x=>x[0]));
+  return{k:"mcq",cons:"Dans quel registre de langue cette phrase est-elle écrite ?",items:sh(its).map(([t,k])=>({q:`« ${t} »`,opts:o,ok:[m[k]]}))};
+},
+VOC14(){
+  return{k:"mcq",cons:"Beaucoup de mots français viennent du latin ou du grec. Retrouve le sens de la racine.",
+    items:take("VOC14",ETY,5,x=>x.w).map(x=>mk(`Le mot <mark>${x.w}</mark> contient la racine <b>${x.r}</b>, qui vient du ${x.l}. Que signifie-t-elle ?`,[x.ok,...x.o],[x.ok],`<b>${x.r}</b> (${x.l}) = ${x.ok}`))};
+}};
+
+
+/* =========================================================
+   LE GRIMOIRE
+   ========================================================= */
+var CLE = "grimoireMots_v1";
+var ST = (function () { try { return JSON.parse(localStorage.getItem(CLE)); } catch (e) { return null; } })() || {};
+ST.c = ST.c || {}; ST.used = ST.used || {};
+function sauver() { try { localStorage.setItem(CLE, JSON.stringify(ST)); } catch (e) {} }
+function save() { sauver(); }
+function E(code) { return ST.c[code] || (ST.c[code] = { cr: 0, pret: false, ess: [] }); }
+var CHAP = [], courant = null;
+COMPS.forEach(function (c) { if (c.cat) CHAP.push({ nom: c.cat, codes: [] }); CHAP[CHAP.length - 1].codes.push(c.c); });
+var CHAP_LOOK = [{ emo: "📖", c: "#2563eb", cl: "#dbeafe" }, { emo: "🔮", c: "#9333ea", cl: "#f3e8ff" }, { emo: "🧪", c: "#0d9488", cl: "#ccfbf1" }, { emo: "🏛️", c: "#c2410c", cl: "#ffedd5" }];
+var EMO = { VOC1: "🔤", VOC2: "🔎", VOC3: "📜", VOC4: "🎯", VOC11: "🎭", VOC12: "🌙", VOC9: "🪞", VOC10: "☯️", VOC5: "🌳", VOC6: "🧩", VOC7: "⬅️", VOC8: "➡️", VOC13: "🎩", VOC14: "🏺" };
+function chapDe(code) { for (var i = 0; i < CHAP.length; i++) if (CHAP[i].codes.indexOf(code) >= 0) return i; return 0; }
+function compDe(code) { return COMPS.filter(function (c) { return c.c === code; })[0]; }
+function joli(code) { return code.replace("VOC", "VOC "); }
+var TAGS = { "Prérequis": ["pre", "Prérequis"], CM2: ["cm2", "CM2"], "6e": ["e6", "Bonus 6e"] };
+function tagDe(c) { return c.lv ? ' <span class="tag ' + TAGS[c.lv][0] + '">' + TAGS[c.lv][1] + "</span>" : ""; }
+function cristaux(n, gros) { var h = ""; for (var i = 0; i < 3; i++) h += i < n ? "💎" : "<i>💎</i>"; return '<span class="' + (gros ? "gros-cristaux" : "cristaux") + '" aria-label="' + n + ' cristaux sur 3">' + h + "</span>"; }
+function totalCr() { return COMPS.reduce(function (s, c) { var e = ST.c[c.c]; return s + (e ? e.cr : 0); }, 0); }
+function nbPrets() { return COMPS.filter(function (c) { return ST.c[c.c] && ST.c[c.c].pret; }).length; }
+var RANGS = [[0, "Apprenti(e) mage", "🧹"], [6, "Mage des lettres", "🪄"], [15, "Mage des mots", "✨"], [27, "Grand mage du vocabulaire", "🧙"], [42, "Archimage du dictionnaire", "👑"]];
+function rang() { var t = totalCr(), r = RANGS[0]; RANGS.forEach(function (x) { if (t >= x[0]) r = x; }); return r; }
+function prochain() { var t = totalCr(); for (var i = 0; i < RANGS.length; i++) if (RANGS[i][0] > t) return RANGS[i]; return null; }
+
+var MEMO = {
+  VOC1: "Je compare la <b>1<sup>re</sup> lettre</b> des mots. Si elle est pareille, je compare la <b>2<sup>e</sup></b>, puis la 3<sup>e</sup>…<ul><li>bar<b>b</b>e avant bas<b>s</b>in ? Non : on compare bar… et bas… → <b>r</b> vient avant <b>s</b>, donc barbe avant bassin.</li><li>Les accents ne comptent pas : <i>étagère</i> se range comme <i>etagere</i>.</li></ul>",
+  VOC2: "En haut de chaque page du dictionnaire, il y a deux <b>mots-repères</b> : le premier et le dernier mot de la page.<ul><li>Si mon mot se range <b>entre</b> les deux, il est sur la page.</li><li>S'il se range avant le premier, je recule ; après le dernier, j'avance.</li></ul>",
+  VOC3: "Un article de dictionnaire contient :<ul><li>le <b>mot</b> en gras, puis sa <b>classe</b> : <i>n. m.</i> nom masculin, <i>n. f.</i> nom féminin, <i>v.</i> verbe, <i>adj.</i> adjectif ;</li><li>les <b>sens numérotés</b> 1, 2, 3… avec un exemple (<i>ex.</i>) ;</li><li>parfois <i>syn.</i> (synonyme), <i>contr.</i> (contraire), <i>fam.</i> (familier), <i>fig.</i> (sens figuré).</li></ul>",
+  VOC4: "Un mot a souvent plusieurs définitions. Pour choisir la bonne :<ul><li>je lis toute la phrase ;</li><li>j'essaie de <b>remplacer le mot</b> par chaque définition : celle qui garde le sens de la phrase est la bonne.</li></ul>",
+  VOC11: "Un même mot peut avoir <b>plusieurs sens</b> : c'est la <b>polysémie</b>.<ul><li>la <i>chaîne</i> du vélo, la <i>chaîne</i> de télévision, la <i>chaîne</i> de montagnes…</li><li>C'est la <b>phrase</b> (le contexte) qui me dit quel sens est utilisé.</li></ul>",
+  VOC12: "<b>Sens propre</b> : le sens premier, concret. <i>Le loup hurle.</i><br><b>Sens figuré</b> : on fait une image. <i>J'ai une faim de loup</i> (= j'ai très faim).<ul><li>Je me demande : est-ce que ça se passe vraiment comme ça ? Si non, c'est figuré.</li></ul>",
+  VOC9: "Un <b>synonyme</b> est un mot de <b>même sens</b> (et de même classe : un verbe remplace un verbe).<ul><li>Il sert à éviter les répétitions : <i>Le chaton est petit. Sa niche est <b>minuscule</b>.</i></li><li>Je vérifie que la phrase garde son sens.</li></ul>",
+  VOC10: "Un <b>contraire</b> (antonyme) a le sens opposé.<ul><li>Avec un préfixe : <b>in</b>utile, <b>im</b>mobile (devant m, b, p), <b>il</b>logique (devant l), <b>ir</b>réel (devant r), <b>dé</b>plier, <b>mal</b>chance.</li><li>Ou avec un autre mot : jour / <b>nuit</b>, entrer / <b>sortir</b>.</li></ul>",
+  VOC5: "Les mots d'une même <b>famille</b> ont le même <b>radical</b> et parlent de la même idée.<ul><li>sable → sablier, ensabler, sablonneux</li><li>Attention aux <b>intrus</b> qui se ressemblent mais n'ont pas le même sens : <i>sabre</i> n'est pas de la famille de <i>sable</i>.</li></ul>",
+  VOC6: "Un mot peut se découper en 3 parties :<ul><li><b style='color:#c2410c'>préfixe</b> (avant) + <b style='color:#2442a0'>radical</b> (le cœur du mot) + <b style='color:#7c3aed'>suffixe</b> (après)</li><li><span style='color:#c2410c'>in</span><span style='color:#2442a0'>attent</span><span style='color:#7c3aed'>if</span></li><li>Le radical est la partie commune aux mots de la même famille.</li></ul>",
+  VOC7: "Le <b>préfixe</b> se place <b>avant</b> le radical et change le sens :<ul><li><b>re-</b> de nouveau · <b>dé-/dés-</b> le contraire · <b>pré-</b> avant · <b>in-/im-/il-/ir-</b> pas</li><li><b>sur-</b> trop, au-dessus · <b>sous-</b> en dessous · <b>anti-</b> contre · <b>inter-</b> entre · <b>super-</b> très grand</li></ul>",
+  VOC8: "Le <b>suffixe</b> se place <b>après</b> le radical :<ul><li>une personne : -eur, -ier, -aire (joueur, fermier, libraire)</li><li>une action : -age, -ation (feuillage, plantation) · une manière : -ment (doucement)</li><li>qu'on peut : -able (buvable) · petit : -et, -ette, -on, -eau (livret, fillette, ourson, éléphanteau)</li><li>une qualité : -eur, -esse (douceur, faiblesse) · qui tire sur : -âtre (verdâtre)</li></ul>",
+  VOC13: "On ne parle pas de la même façon à tout le monde :<ul><li><b>familier</b> : entre copains (<i>J'ai la dalle !</i>) ;</li><li><b>courant</b> : tous les jours, avec tout le monde (<i>J'ai très faim.</i>) ;</li><li><b>soutenu</b> : à l'écrit ou très poliment (<i>Je suis affamé.</i>).</li></ul>",
+  VOC14: "Beaucoup de mots viennent du <b>latin</b> ou du <b>grec</b> : c'est leur <b>étymologie</b>.<ul><li><i>bio</i> = vie (biologie) · <i>zoo</i> = animal · <i>tri</i> = trois · <i>phon</i> = son</li><li>Si je connais la racine, je peux deviner le sens d'un mot nouveau !</li></ul>"
+};
+
+var app = document.getElementById("app");
+function couleurs(i) { var l = CHAP_LOOK[i] || { c: "#7c3aed", cl: "#efe7ff" }; document.documentElement.style.setProperty("--c", l.c); document.documentElement.style.setProperty("--cl", l.cl); }
+function enjeu(oui) { document.body.classList.toggle("enjeu", !!oui); }
+
+function bandeau() {
+  var r = rang(), p = prochain();
+  document.getElementById("rang").innerHTML = "<b>" + r[2] + " " + r[1] + "</b><small>💎 " + totalCr() + "/42 cristaux · 🌟 " + nbPrets() + "/14 sorts maîtrisés" + (p ? " · encore " + (p[0] - totalCr()) + " 💎 pour devenir " + p[1] : "") + "</small>";
+  document.getElementById("ligne").innerHTML = COMPS.map(function (c) {
+    var e = ST.c[c.c], n = e ? e.cr : 0;
+    return '<a href="#' + c.c + '" class="' + (e && e.pret ? "pret" : "") + (c.c === courant ? " ici" : "") + '" title="' + esc(c.s) + '">' + c.c.replace("VOC", "") + "<small>" + (e && e.pret ? "🌟" : n ? "💎".repeat(n) : "·") + "</small></a>";
+  }).join("");
+}
+
+/* ---------- Accueil : le grimoire ---------- */
+function accueil() {
+  courant = null; enjeu(false); couleurs(-1); bandeau();
+  var h = "";
+  if (!totalCr() && !Object.keys(ST.c).some(function (k) { return ST.c[k].ess.length; }))
+    h += '<div class="carte accueil"><h2>🦉 Bienvenue, apprenti(e) mage !</h2><p>Ce grimoire contient <b>14 sorts</b> : ce sont les 14 compétences de vocabulaire de ton livret.</p><p>Pour maîtriser un sort, réussis <b>3 entraînements</b> (au moins 8 bonnes réponses sur 10) : tu gagnes un <b>💎 cristal</b> à chaque fois. Avec 3 cristaux, le sort brille 🌟 : tu es prêt(e) pour l\'évaluation en classe !</p><p>Plus tu gagnes de cristaux, plus ton titre de mage grandit. 🧹 → 🪄 → ✨ → 🧙 → 👑</p></div>';
+  h += '<div class="haut"><a class="pill" href="../../index.html">← Portail</a><a class="pill" href="../../competences.html#francais/vocabulaire">🎯 Mes compétences</a><button class="pill" id="bilan">📋 Mon bilan pour le cahier</button></div>';
+  h += '<div class="chapitres">' + CHAP.map(function (ch, i) {
+    var L = CHAP_LOOK[i];
+    return '<section class="chapitre" style="--c:' + L.c + '"><h2>' + L.emo + " Chapitre " + (i + 1) + " · " + ch.nom + "</h2>" + ch.codes.map(function (code) {
+      var c = compDe(code), e = ST.c[code];
+      return '<a class="sort' + (e && e.pret ? " pret" : "") + '" href="#' + code + '"><span class="code">' + EMO[code] + " " + code.replace("VOC", "") + '</span><span class="t">' + c.s + tagDe(c) + "<small>" + joli(code) + "</small></span>" + (e && e.pret ? '<span class="cristaux">🌟</span>' : cristaux(e ? e.cr : 0)) + "</a>";
+    }).join("") + "</section>";
+  }).join("") + "</div>";
+  app.innerHTML = h;
+  document.getElementById("bilan").onclick = bilan;
+}
+
+/* ---------- Un sort ---------- */
+function pageSort(code) {
+  courant = code; enjeu(false); var ci = chapDe(code); couleurs(ci); bandeau();
+  var c = compDe(code), e = E(code);
+  var h = '<div class="haut"><a class="pill" href="#">← Le grimoire</a><span class="pill">' + CHAP_LOOK[ci].emo + " " + CHAP[ci].nom + "</span></div>";
+  h += '<div class="carte"><div class="entete"><div class="medaillon' + (e.pret ? " pret" : "") + '">' + EMO[code] + "</div><div><h2>" + c.s + tagDe(c) + '</h2><div class="note">' + joli(code) + '</div><div class="je">' + c.l + "</div>" + cristaux(e.cr, true) + "</div></div>";
+  if (e.pret) h += '<div class="pretbox"><b>🌟 Sort maîtrisé ! Tu es prêt(e) pour l\'évaluation de ' + joli(code) + " en classe.</b><div class='cahier'>✏️ Note dans ton <b>cahier de devoirs</b> : « Je suis prêt(e) pour l'évaluation " + joli(code) + " » pour que ta maîtresse le sache.</div></div>";
+  else h += "<p>" + (e.cr ? "Encore " + (3 - e.cr) + " cristal" + (3 - e.cr > 1 ? "aux" : "") + " pour maîtriser ce sort." : "Réussis 3 entraînements pour maîtriser ce sort.") + " Il faut au moins <b>80 %</b> de bonnes réponses pour gagner un cristal.</p>";
+  h += '<div class="actions"><button class="btn" id="go">' + (e.pret ? "🔁 S'entraîner encore" : "✨ Lancer l'entraînement") + "</button></div>";
+  var der = e.ess.slice(-2);
+  if (!e.pret && der.length === 2 && der.every(function (s) { return s < 80; })) h += '<div class="conseil">🦉 Ce sort résiste ? Relis bien la page du grimoire ci-dessous avant de réessayer. Tu peux aussi demander de l\'aide.</div>';
+  h += '<div class="page"><h3>📜 La page du grimoire</h3>' + MEMO[code] + "</div>";
+  if (e.ess.length) h += '<p class="note">Mes entraînements : ' + e.ess.map(function (s) { return s + " %"; }).join(" · ") + "</p>";
+  app.innerHTML = h + "</div>";
+  document.getElementById("go").onclick = function () { entrainement(code); };
+}
+
+/* ---------- Bilan pour le cahier ---------- */
+function bilan() {
+  courant = null; enjeu(false); couleurs(-1); bandeau();
+  var prets = COMPS.filter(function (c) { return ST.c[c.c] && ST.c[c.c].pret; });
+  var h = '<div class="haut"><a class="pill" href="#">← Le grimoire</a></div><div class="carte"><h2>📋 Mon bilan pour le cahier de devoirs</h2>';
+  h += prets.length ? "<p>Je suis prêt(e) pour l'évaluation en classe de :</p><ul>" + prets.map(function (c) { return "<li><b>" + joli(c.c) + "</b> — " + c.l + " <span class='note'>(depuis le " + ST.c[c.c].pret + ")</span></li>"; }).join("") + "</ul><div class='cahier'>✏️ Recopie dans ton <b>cahier de devoirs</b> : <b>" + prets.map(function (c) { return joli(c.c); }).join(", ") + "</b>.</div>"
+    : "<p>Aucun sort n'est encore maîtrisé. Au travail, apprenti(e) ! 🪄</p>";
+  var enCours = COMPS.filter(function (c) { return ST.c[c.c] && !ST.c[c.c].pret && ST.c[c.c].cr; });
+  if (enCours.length) h += "<h3>💎 En cours</h3><ul>" + enCours.map(function (c) { return "<li><b>" + joli(c.c) + "</b> " + c.s + " : " + ST.c[c.c].cr + "/3 cristaux</li>"; }).join("") + "</ul>";
+  app.innerHTML = h + "</div>";
+  window.scrollTo(0, 0);
+}
+
+/* =========================================================
+   ENTRAÎNEMENT : un exercice du livret, question par question
+   ========================================================= */
+function egal(a, b) { a = a.slice().sort(); b = b.slice().sort(); return a.length === b.length && a.every(function (x, i) { return x === b[i]; }); }
+function entrainement(code) {
+  courant = code; enjeu(true); couleurs(chapDe(code)); bandeau();
+  var ex = G[code](), c = compDe(code);
+  var head = '<div class="haut"><button class="pill" id="quitte">✕ Quitter</button><span class="pill">' + EMO[code] + " " + c.s + '</span></div>';
+  app.innerHTML = '<div class="jeu">' + head + '<div class="prog" id="prog"></div><div class="carte" id="zone"></div></div>';
+  document.getElementById("quitte").onclick = function () { if (confirm("Quitter l'entraînement ? Il ne sera pas compté.")) pageSort(code); };
+  var zone = document.getElementById("zone");
+  if (ex.k === "mcq") qcm(ex, zone, fin); else if (ex.k === "order") ordre(ex, zone, fin); else ranger(ex, zone, fin);
+  window.scrollTo(0, 0);
+  function fin(bons, total) {
+    var pc = Math.round(100 * bons / total), e = E(code), gagne = false, devientPret = false;
+    e.ess.push(pc); if (e.ess.length > 12) e.ess = e.ess.slice(-12);
+    if (pc >= 80 && !e.pret) { e.cr = Math.min(3, e.cr + 1); gagne = true; if (e.cr === 3) { e.pret = new Date().toLocaleDateString("fr-FR"); devientPret = true; } }
+    sauver(); bandeau();
+    var h = '<div class="carte fin"><div class="medaillon' + (e.pret ? " pret" : "") + '">' + EMO[code] + '</div><div class="gros">' + bons + " / " + total + "</div>";
+    if (devientPret) h += "<h2>🌟 Sort maîtrisé !</h2><p>Tu es prêt(e) pour l'évaluation de <b>" + joli(code) + "</b> en classe.</p><div class='cahier' style='text-align:left'>✏️ Note dans ton <b>cahier de devoirs</b> : « Je suis prêt(e) pour l'évaluation <b>" + joli(code) + "</b> » pour ta maîtresse.</div>";
+    else if (gagne) h += '<h2>Tu gagnes un cristal ! <span class="nouveau">💎</span></h2>' + cristaux(e.cr, true) + "<p>Encore " + (3 - e.cr) + " pour maîtriser le sort.</p>";
+    else if (e.pret) h += "<p>" + (pc >= 80 ? "Bravo, ton sort est toujours aussi puissant ! 🌟" : "Relis la page du grimoire pour rafraîchir ton sort.") + "</p>";
+    else h += "<h2>Presque !</h2><p>Il faut au moins 80 % de bonnes réponses pour gagner un cristal. Relis la page du grimoire et réessaie : les questions changent à chaque fois.</p>";
+    h += '<div class="actions" style="justify-content:center"><button class="btn" id="encore">🔁 Un autre entraînement</button><button class="btn gris" id="retourS">Retour au sort</button></div></div>';
+    zone.outerHTML = h; enjeu(false);
+    document.getElementById("encore").onclick = function () { entrainement(code); };
+    document.getElementById("retourS").onclick = function () { pageSort(code); };
+    window.scrollTo(0, 0);
+  }
+}
+
+function barre(n, i, res) { document.getElementById("prog").innerHTML = Array.apply(null, Array(n)).map(function (_, j) { return "<i class='" + (j < res.length ? (res[j] ? "ok" : "ko") : j === i ? "ici" : "") + "'></i>"; }).join(""); }
+
+/* QCM : une question à la fois, l'article de dictionnaire reste affiché */
+function qcm(ex, zone, fin) {
+  var i = 0, res = [];
+  function pose() {
+    barre(ex.items.length, i, res);
+    var it = ex.items[i], choix = [];
+    zone.innerHTML = '<p class="consigne">' + ex.cons + "</p>" + (ex.intro || "") + '<div class="qt">' + it.q + "</div>" + (it.multi ? '<p class="note">Il peut y avoir plusieurs bonnes réponses : sélectionne-les toutes.</p>' : "") +
+      '<div class="opts">' + it.opts.map(function (o, j) { return '<button class="opt" data-j="' + j + '">' + o + "</button>"; }).join("") + "</div>" +
+      '<div class="actions" id="act">' + (it.multi ? '<button class="btn" id="val">✔ Valider</button>' : "") + "</div><div id=\"ret\"></div>";
+    var fait = false, btns = zone.querySelectorAll(".opt");
+    function corrige() {
+      fait = true; var ok = egal(choix, it.ok); res.push(ok);
+      btns.forEach(function (b) { var j = +b.dataset.j; b.classList.remove("sel"); if (it.ok.indexOf(j) >= 0) b.classList.add("good"); else if (choix.indexOf(j) >= 0) b.classList.add("bad"); });
+      var v = document.getElementById("val"); if (v) v.remove();
+      document.getElementById("ret").innerHTML = '<div class="retour ' + (ok ? "ok" : "ko") + '">' + (ok ? "✅ Bravo !" : "❌ La bonne réponse est en vert.") + (it.expl ? '<div class="expl">' + it.expl + "</div>" : "") + "</div>";
+      var b = document.createElement("button"); b.className = "btn"; b.textContent = i < ex.items.length - 1 ? "Question suivante ➜" : "Voir mon résultat ➜";
+      document.getElementById("act").appendChild(b); b.focus({ preventScroll: true });
+      b.onclick = function () { i++; if (i < ex.items.length) { pose(); } else { barre(ex.items.length, -1, res); fin(res.filter(Boolean).length, res.length); } };
+      document.getElementById("ret").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+    btns.forEach(function (b) { b.onclick = function () {
+      if (fait) return; var j = +b.dataset.j;
+      if (it.multi) { var k = choix.indexOf(j); if (k >= 0) choix.splice(k, 1); else choix.push(j); b.classList.toggle("sel"); }
+      else { choix = [j]; corrige(); }
+    }; });
+    var v = document.getElementById("val"); if (v) v.onclick = function () { if (!choix.length || fait) return; corrige(); };
+    if (i) zone.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  pose();
+}
+
+/* Ordre alphabétique : toucher les mots dans l'ordre */
+function ordre(ex, zone, fin) {
+  var seq = [], fait = false;
+  barre(1, 0, []);
+  function dessine() {
+    zone.innerHTML = '<p class="consigne">' + ex.cons + '</p><div class="words">' + ex.words.map(function (w) {
+      var p = seq.indexOf(w), cl = p >= 0 ? "sel" : ""; if (fait && p >= 0) cl = ex.sol[p] === w ? "good" : "bad";
+      return '<button class="chip ' + cl + '" data-w="' + esc(w) + '">' + (p >= 0 ? '<span class="n">' + (p + 1) + "</span>" : "") + w + "</button>";
+    }).join("") + '</div><div class="yourlist">' + (seq.length ? seq.join(" → ") : '<span class="note">Ta liste apparaîtra ici.</span>') + "</div>" +
+      (fait ? '<div class="retour ' + (bons() === ex.sol.length ? "ok" : "ko") + '">✔ Le bon ordre : ' + ex.sol.join(" → ") + "</div>" : "") +
+      '<div class="actions" id="act">' + (fait ? "" : '<button class="btn gris" id="eff">↺ Recommencer</button>') + "</div>";
+    zone.querySelectorAll(".chip").forEach(function (b) { b.onclick = function () {
+      if (fait) return; var w = b.dataset.w, p = seq.indexOf(w);
+      if (p >= 0) seq.splice(p, 1); else seq.push(w);
+      if (seq.length === ex.words.length) { fait = true; dessine(); var nb = bons(); var s = document.createElement("button"); s.className = "btn"; s.textContent = "Voir mon résultat ➜"; document.getElementById("act").appendChild(s); s.onclick = function () { barre(1, -1, [nb === ex.sol.length]); fin(nb, ex.sol.length); }; return; }
+      dessine();
+    }; });
+    var eff = document.getElementById("eff"); if (eff) eff.onclick = function () { seq = []; dessine(); };
+  }
+  function bons() { return seq.filter(function (w, i) { return ex.sol[i] === w; }).length; }
+  dessine();
+}
+
+/* Familles de mots : ranger chaque mot dans le bon panier */
+function ranger(ex, zone, fin) {
+  var place = {}, sel = null, fait = false;
+  barre(1, 0, []);
+  function chip(x, i) { var cl = sel === i ? "sel" : ""; if (fait && place[i] !== undefined) cl = place[i] === x.k ? "good" : "bad"; return '<button class="chip ' + cl + '" data-x="' + i + '">' + x.w + "</button>"; }
+  function dessine() {
+    var libres = ex.words.map(function (x, i) { return place[i] === undefined ? chip(x, i) : ""; }).join("");
+    zone.innerHTML = '<p class="consigne">' + ex.cons + '</p><div class="words">' + (libres || '<span class="note">Tous les mots sont rangés.</span>') + '</div><div class="baskets">' +
+      ex.bk.map(function (b, k) { return '<div class="bk" data-b="' + k + '" role="button" tabindex="0"><strong>' + b + "</strong>" + ex.words.map(function (x, i) { return place[i] === k ? chip(x, i) : ""; }).join("") + "</div>"; }).join("") + "</div>" +
+      '<div class="actions" id="act">' + (fait ? "" : '<button class="btn" id="val"' + (Object.keys(place).length < ex.words.length ? " disabled style='opacity:.5'" : "") + ">✔ Vérifier</button>") + "</div>" +
+      (fait ? '<div class="retour ' + (bons() === ex.words.length ? "ok" : "ko") + '">' + bons() + " mot(s) bien rangé(s) sur " + ex.words.length + ". Les mots en rouge étaient dans la famille : " + ex.words.filter(function (x, i) { return place[i] !== x.k; }).map(function (x) { return "<b>" + x.w + "</b> → " + ex.bk[x.k]; }).join(" ; ") + "</div>" : "");
+    zone.querySelectorAll(".chip").forEach(function (b) { b.onclick = function (ev) { ev.stopPropagation(); if (fait) return; var i = +b.dataset.x; if (place[i] !== undefined && sel !== null && sel !== i) { place[sel] = place[i]; sel = null; } else if (place[i] !== undefined) { delete place[i]; sel = i; } else sel = sel === i ? null : i; dessine(); }; });
+    zone.querySelectorAll(".bk").forEach(function (b) { var go = function () { if (fait || sel === null) return; place[sel] = +b.dataset.b; sel = null; dessine(); }; b.onclick = go; b.onkeydown = function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } }; });
+    var v = document.getElementById("val"); if (v) v.onclick = function () { if (Object.keys(place).length < ex.words.length) return; fait = true; dessine(); var nb = bons(); var s = document.createElement("button"); s.className = "btn"; s.textContent = "Voir mon résultat ➜"; document.getElementById("act").appendChild(s); s.onclick = function () { barre(1, -1, [nb === ex.words.length]); fin(nb, ex.words.length); }; };
+  }
+  function bons() { return ex.words.filter(function (x, i) { return place[i] === x.k; }).length; }
+  dessine();
+}
+
+/* ---------- Navigation ---------- */
+function route() { var h = location.hash.slice(1).replace(/\s|%20/g, ""); if (compDe(h)) pageSort(h); else accueil(); window.scrollTo(0, 0); }
+window.addEventListener("hashchange", route);
+document.addEventListener("click", function (e) { var l = e.target.closest && e.target.closest('a[href="#"]'); if (l && !location.hash.slice(1)) { e.preventDefault(); route(); } });
+/* Remise à zéro (pour la maîtresse) : 5 appuis rapides sur le titre */
+(function () { var n = 0, t; document.getElementById("logo").addEventListener("click", function () { n++; clearTimeout(t); t = setTimeout(function () { if (n < 5) { n = 0; } }, 1500); if (n === 1) { if (location.hash) location.hash = ""; else accueil(); } if (n >= 5) { n = 0; if (confirm("Tout effacer dans le grimoire des mots sur cet appareil ?")) { try { localStorage.removeItem(CLE); } catch (e) {} ST = { c: {}, used: {} }; accueil(); } } }); })();
+route();
+</script>
+<script src="../../suivi.js"></script>
+</body>
+</html>
