@@ -68,6 +68,7 @@
     background:#fff; border:2px dashed var(--bord); border-radius:16px; padding:24px 16px;
     text-align:center; color:var(--doux);
   }
+  .etiquette{display:inline-block; vertical-align:middle; margin-left:8px; padding:2px 12px; border-radius:10px; background:var(--coul); color:#fff; font-size:1.5rem; font-weight:900; line-height:1.25}
   .nouveautes h2{font-size:1.2rem; margin:24px 0 10px}
   .sous-onglets .compte{display:inline-block; min-width:1.6em; margin-left:6px; padding:0 6px; border-radius:999px; background:var(--coul); color:#fff; font-size:.85em; font-weight:700; text-align:center}
   .sous-onglets .compte.zero{background:#e5e7eb; color:#6b7280}
@@ -142,7 +143,7 @@ const ACTIVITES = [
   { onglet:"francais/grammaire",
     titre:"L'agence de la phrase (G1 à G38)",
     description:"Deviens détective de la grammaire : pour chaque code, une leçon, un diagnostic, puis des enquêtes à ton niveau, du CE1 au CM2, avec la voix.",
-    lien:"activites/agence-phrase/", ajout:"2026-12-28" },
+    lien:"activites/agence-phrase/", ajout:"2026-12-28", etiquette:"Grammaire" },
   { onglet:"francais/vocabulaire",
     titre:"Le grimoire des mots (VOC 1 à VOC 14)",
     description:"Dictionnaire, sens des mots, familles, préfixes et suffixes, registres, origine des mots : gagne 3 cristaux par sort et deviens Archimage du dictionnaire !",
@@ -233,7 +234,7 @@ function carte(a){
   const m = matiere(a.onglet.split("/")[0]);
   return `<a class="carte" href="${esc(a.lien)}" target="_blank" rel="noopener" style="--coul:${m ? m.couleur : "#333"}">
     ${estNouveau(a) ? '<span class="badge">Nouveau</span>' : ''}
-    <h3>${esc(a.titre)}</h3>
+    <h3>${esc(a.titre)}${a.etiquette ? ` <span class="etiquette">${esc(a.etiquette)}</span>` : ''}</h3>
     ${a.description ? `<p>${esc(a.description)}</p>` : ''}
     <span class="ouvrir">Ouvrir ➜</span>
   </a>`;
