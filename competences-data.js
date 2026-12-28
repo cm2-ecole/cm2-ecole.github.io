@@ -261,7 +261,8 @@ var A_ = {
   futur: { nom: "Mission Futur", lien: "activites/mission-futur/" },
   passe: { nom: "Mission Passé composé", lien: "activites/mission-passe-compose/" },
   garage: { nom: "Le garage des nombres", lien: "activites/garage-nombres/" },
-  grimoire: { nom: "Le grimoire des mots", lien: "activites/grimoire-mots/" }
+  grimoire: { nom: "Le grimoire des mots", lien: "activites/grimoire-mots/" },
+  agence: { nom: "L'agence de la phrase", lien: "activites/agence-phrase/" }
 };
 var SEM_CM = { "C-M 1": 1, "C-M 6": 1, "C-M 2": 2, "C-M 8": 2, "C-M 3": 3, "C-M 7": 3, "C-M 4": 4, "C-M 9": 4, "C-M 5": 5, "C-M 10": 6, "C-M 13": 7, "C-M 14": 7, "C-M 21": 8, "C-M 22": 9, "C-M 23": 10, "C-M 24": 11, "C-M 25": 12, "C-M 26": 12, "C-M 27": 12, "C-M 28": 12, "C-M 29": 12, "C-M 30": 13, "C-M 15": 15, "C-M 16": 16, "C-M 17": 16, "C-M 11": 17, "C-M 18": 26, "C-M 31": 20, "C-M 32": 21, "C-M 33": 22, "C-M 34": 23, "C-M 35": 24, "C-M 36": 24, "C-M 37": 24, "C-M 38": 25 };
 var FICH_CM = { 1: "semaine-01-cm1-cm6", 2: "semaine-02-cm2-cm8", 3: "semaine-03-cm3-cm7", 4: "semaine-04-cm4-cm9", 5: "semaine-05-cm5", 6: "semaine-06-cm10", 7: "semaine-07-cm13-cm14", 8: "semaine-08-cm21", 9: "semaine-09-cm22", 10: "semaine-10-cm23", 11: "semaine-11-cm24", 12: "semaine-12-cm25-cm29", 13: "semaine-13-cm30", 15: "semaine-15-cm15", 16: "semaine-16-cm16-cm17", 17: "semaine-17-cm11", 18: "semaine-18-cm12", 20: "semaine-20-cm31", 21: "semaine-21-cm32", 22: "semaine-22-cm33", 23: "semaine-23-cm34", 24: "semaine-24-cm35-cm37", 25: "semaine-25-cm38", 26: "semaine-26-cm18" };
@@ -274,6 +275,7 @@ var CHRONOS_M = { "1-0": ["MES 4"], "1-1": ["MES 5", "N17"], "1-2": ["MES 1"], "
 function lien(code) {
   var L = [], add = function (a, hash, txt) { L.push({ nom: A_[a].nom, lien: A_[a].lien + (hash ? "#" + hash : ""), txt: txt || "" }); };
   var fr = { N16: ["defi"], N17: ["defi"], N18: ["defi"], N19: ["defi"], N22: ["trouver", "ecrire"], N23: ["placer"], N24: ["comparer"], N25: ["comparer"] };
+  if (/^G\d+( [ab])?$/.test(code)) add("agence", code.replace(" ", ""), "leçon, diagnostic, puis enquêtes " + (code === "G21" ? "de niveau 6e" : "à ton niveau"));
   if (["N19", "N20", "N24", "N27"].indexOf(code) >= 0) add("atelier", code, "l'onglet " + code);
   if (fr[code]) fr[code].forEach(function (h) { add("droites", h, { defi: "« Défi vitrine »", placer: "« Je place »", trouver: "« Je trouve »", ecrire: "« J'écris »", comparer: "« Je compare »" }[h]); });
   if (["N16", "N17", "N18", "N19", "N20", "N22", "N23", "N24", "N25", "N27"].indexOf(code) >= 0) add("commis", "", "passe les grades");
@@ -326,6 +328,8 @@ function etatAuto(code) {
   if (/^N([1-9]|1[0-5])$/.test(code)) { var G = lit_("garageNombres_v1"), gc = G && G.c && G.c[code]; if (gc) up(gc.pret ? 2 : 1); }
   // Le grimoire des mots (VOC 1 à VOC 14)
   if (/^VOC \d+$/.test(code)) { var GM = lit_("grimoireMots_v1"), gm = GM && GM.c && GM.c[code.replace(" ", "")]; if (gm) up(gm.pret ? 2 : (gm.cr || (gm.ess || []).length) ? 1 : 0); }
+  // L'agence de la phrase (G1 à G38)
+  if (/^G\d+( [ab])?$/.test(code)) { var AP = lit_("agencePhrase_v2"), ap = AP && AP.c && AP.c[code.replace(" ", "")]; if (ap) up(ap.pret ? 2 : (ap.diag || ap.niv || ap.lecon) ? 1 : 0); }
   // Missions Futur / Passé composé : planète validée = prêt
   [["missionFutur_v1", FUTUR_EV], ["missionPasseCompose_v1", PASSE_EV]].forEach(function (m) {
     var S = lit_(m[0]); if (!S || !S.placed) return;

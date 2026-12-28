@@ -99,6 +99,13 @@
           Object.keys(S.c).forEach(function (k) { var c = S.c[k]; if (c.pret) n++; else if ((c.ess || []).length >= 3 && c.ess.slice(-3).every(function (x) { return x < 80; })) b = 1; });
           return { n: n, b: b };
         }, txt: compte(14, "sorts maîtrisés") } },
+    { id: "agence-phrase", nom: "L'agence de la phrase", m: "Français", ext2: true, m2: { bits: 7, bloc: true, max: 105,
+        lire: function () {
+          var S = lit("agencePhrase_v2"); if (!S || !S.c) return { n: 0, b: 0 };
+          var n = 0, b = 0;
+          Object.keys(S.c).forEach(function (k) { var c = S.c[k], r = c.rates || {}; n += c.niv || 0; if (Object.keys(r).some(function (x) { return r[x] >= 3; })) b = 1; });
+          return { n: Math.min(105, n), b: b };
+        }, txt: compte(105, "niveaux gagnés") } },
     { id: "calendrier-enigmes-2", nom: "Calendrier des énigmes", m: "Concours", m2: { bits: 5, max: 24,
         lire: function () { var s = lit("avent-enigmes-2026-n2"); return { n: s && s.solved ? Math.min(31, Object.keys(s.solved).length) : 0 }; },
         txt: compte(24, "énigmes") } },
@@ -127,7 +134,7 @@
   /* Version 0 : codes de novembre-décembre 2026. Version 1 : ajoute le garage des nombres
      (le jour tient sur 9 bits, l'escalier de l'atelier n'est plus transmis). */
   function champs(ver) {
-    var garde = function (a) { return !a.ext && (ver ? !a.ancien : !a.nouveau); };
+    var garde = function (a) { return !a.ext && !a.ext2 && (ver ? !a.ancien : !a.nouveau); };
     var f = [["version", 1], ["jour", ver ? 9 : 10]];
     VISIBLES.filter(garde).forEach(function (a) { f.push(["v:" + a.id, 1]); });
     ACTS.filter(garde).forEach(function (a) { if (a.m2) { f.push(["n:" + a.id, a.m2.bits]); if (a.m2.bloc) f.push(["b:" + a.id, 1]); } });
@@ -177,6 +184,23 @@
     var pos = 0;
     champsExt().forEach(function (c) { var t = c[0].split(":"), w = c[1]; e.act[t[1]][t[0]] = (x >> pos) & ((1 << w) - 1); pos += w; });
   }
+  /* Extension 2 (codes avec un jour à la fin de chaque phrase, depuis le 28 décembre 2026) : 9 bits de plus */
+  function champsExt2() {
+    var f = [];
+    ACTS.forEach(function (a) { if (a.ext2) { f.push(["v:" + a.id, 1]); f.push(["n:" + a.id, a.m2.bits]); f.push(["b:" + a.id, 1]); } });
+    return f;
+  }
+  function versExt2(e) {
+    var x = 0, pos = 0;
+    champsExt2().forEach(function (c) { var t = c[0].split(":"), w = c[1], val = Math.max(0, Math.min((1 << w) - 1, e.act[t[1]][t[0]])); x |= val << pos; pos += w; });
+    if (pos > EXT_BITS) throw new Error("extension 2 trop longue");
+    return x;
+  }
+  function lireExt2(e, x) {
+    var pos = 0;
+    champsExt2().forEach(function (c) { var t = c[0].split(":"), w = c[1]; e.act[t[1]][t[0]] = (x >> pos) & ((1 << w) - 1); pos += w; });
+  }
+  function somme3(p, ext, ext2) { return (somme2(p, ext) + 13 + ext2 * 23) % 64; }
   function somme2(p, ext) { return (somme(p) + 7 + ext * 11) % 64; }
   function somme(x) { var h = 11; for (var i = 0; i < PAYLOAD / 6; i++) h = (h * 37 + Number((x >> BigInt(6 * i)) & 63n) + 5) % 64; return h; }
 
@@ -186,19 +210,20 @@
   var OBJETS = ["pommes", "poires", "bananes", "cerises", "fraises", "carottes", "tomates", "citrons", "oranges", "prunes", "gâteaux", "crêpes", "bonbons", "biscuits", "ballons", "billes", "crayons", "cahiers", "livres", "gommes", "règles", "stylos", "feutres", "pinceaux", "chapeaux", "bonnets", "gants", "chaussettes", "bottes", "lunettes", "étoiles", "nuages", "coquillages", "cailloux", "plumes", "fleurs", "feuilles", "champignons", "glands", "noisettes", "marrons", "bougies", "cadeaux", "paquets", "boîtes", "bouteilles", "tasses", "assiettes", "cuillères", "fourchettes", "casseroles", "clés", "pièces", "timbres", "cartes", "images", "robots", "voitures", "bateaux", "avions", "trains", "vélos", "tambours", "guitares"];
   var LIEUX = ["au jardin", "sur la plage", "dans la forêt", "à l'école", "au marché", "dans la cuisine", "sur le toit", "au parc", "dans le grenier", "à la piscine", "au cinéma", "à la ferme", "dans le désert", "sur la lune", "à la montagne", "au bord du lac", "dans la cour", "à la boulangerie", "au musée", "dans le train", "dans le bus", "sur le bateau", "à la gare", "au zoo", "dans la grotte", "sous la pluie", "sous la neige", "au soleil", "dans le salon", "dans la chambre", "au château", "dans la cabane", "sur l'île", "au cirque", "à la bibliothèque", "au stade", "sur le pont", "dans la rivière", "au port", "dans le métro", "à la mer", "dans l'espace", "sur la colline", "dans la vallée", "au village", "en ville", "dans la tente", "sur le balcon", "dans la serre", "au restaurant", "à la fête", "au carnaval", "sous l'arbre", "près du puits", "dans le placard", "au sommet", "dans la prairie", "au bord de la route", "dans la jungle", "sur la glace", "dans le volcan", "au fond de la mer", "dans le nuage", "au marché de Noël"];
   var ADJ = ["rouges", "jaunes", "roses", "magiques", "énormes", "minuscules", "étranges", "superbes"];
+  var JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche", "demain"];
   var LISTES = [ANIMAUX, VERBES, null, OBJETS, LIEUX];
 
   function norm(s) { return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[’'`´-]/g, " ").replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim(); }
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
 
   function encoder(e) {
-    var p = versBits(e) ^ (MASQUE & ((1n << BigInt(PAYLOAD)) - 1n)), ext = versExt(e) ^ 0x15a;
-    var x = p | (BigInt(somme2(p, ext)) << BigInt(PAYLOAD)), mots = [];
+    var p = versBits(e) ^ (MASQUE & ((1n << BigInt(PAYLOAD)) - 1n)), ext = versExt(e) ^ 0x15a, ext2 = versExt2(e) ^ 0x0b3;
+    var x = p | (BigInt(somme3(p, ext, ext2)) << BigInt(PAYLOAD)), mots = [];
     for (var i = 0; i < NB_MOTS; i++) mots.push(Number((x >> BigInt(6 * i)) & 63n));
     var phrases = [];
     for (var s = 0; s < 3; s++) {
       var g = mots.slice(5 * s, 5 * s + 5);
-      phrases.push(cap(ANIMAUX[g[0]]) + " " + VERBES[g[1]] + " " + (10 + g[2]) + " " + OBJETS[g[3]] + " " + ADJ[(ext >> (3 * s)) & 7] + " " + LIEUX[g[4]] + ".");
+      phrases.push(cap(ANIMAUX[g[0]]) + " " + VERBES[g[1]] + " " + (10 + g[2]) + " " + OBJETS[g[3]] + " " + ADJ[(ext >> (3 * s)) & 7] + " " + LIEUX[g[4]] + " " + JOURS[(ext2 >> (3 * s)) & 7] + ".");
     }
     return phrases;
   }
@@ -217,7 +242,7 @@
   }
   /* Lit les 3 phrases tapées par la maîtresse. Renvoie {etat} ou {erreur}. */
   function decoder(texte) {
-    var mots = norm(texte).split(" ").filter(Boolean), vals = [], i = 0, ani = ANIMAUX.map(norm), adjs = [];
+    var mots = norm(texte).split(" ").filter(Boolean), vals = [], i = 0, ani = ANIMAUX.map(norm), adjs = [], jrs = [];
     var debutsLieux = LIEUX.map(function (l) { return norm(l).split(" ")[0]; });
     for (var s = 0; s < 3; s++) {
       if (i + 4 >= mots.length + 0 && i >= mots.length) return { erreur: "Il manque une phrase (il en faut 3)." };
@@ -234,16 +259,21 @@
       if (mots[j] && debutsLieux.indexOf(mots[j]) < 0) { var ad = proche(mots[j], ADJ); if (ad >= 0) { adjs.push(ad); j++; } }
       // le lieu va jusqu'au début de la phrase suivante (le prochain animal)
       if (s < 2) { for (var k = j + 1; k < mots.length - 1; k++) { if ((mots[k] === "le" || mots[k] === "la") && ani.indexOf(mots[k] + " " + mots[k + 1]) >= 0) { fin = k; break; } } }
-      var e = proche(mots.slice(j, fin).join(" "), LIEUX);
+      // un jour à la fin (codes les plus récents)
+      var bout = fin, jr = fin - 1 > j ? proche(mots[fin - 1], JOURS) : -1;
+      if (jr >= 0 && proche(mots.slice(j, fin - 1).join(" "), LIEUX) >= 0) { jrs.push(jr); bout = fin - 1; }
+      var e = proche(mots.slice(j, bout).join(" "), LIEUX);
       if (e < 0) return { erreur: "Phrase " + (s + 1) + " : le lieu « " + mots.slice(j, fin).join(" ") + " » n'est pas reconnu." };
       vals.push(a, b, c - 10, d, e); i = fin;
     }
     if (adjs.length && adjs.length < 3) return { erreur: "Il manque un mot dans une phrase (chaque phrase a un mot comme « magiques » ou « rouges »)." };
+    if (jrs.length && (jrs.length < 3 || adjs.length < 3)) return { erreur: "Il manque un mot dans une phrase (chaque phrase a un mot comme « magiques » et finit par un jour, ou par « demain »)." };
     var x = 0n; vals.forEach(function (v, k) { x |= BigInt(v) << BigInt(6 * k); });
-    var p = x & ((1n << BigInt(PAYLOAD)) - 1n), ext = adjs.length ? adjs[0] | (adjs[1] << 3) | (adjs[2] << 6) : null;
-    if (Number(x >> BigInt(PAYLOAD)) !== (ext === null ? somme(p) : somme2(p, ext))) return { erreur: "Le code contient une erreur de recopie : vérifie chaque mot." };
+    var p = x & ((1n << BigInt(PAYLOAD)) - 1n), ext = adjs.length ? adjs[0] | (adjs[1] << 3) | (adjs[2] << 6) : null, ext2 = jrs.length ? jrs[0] | (jrs[1] << 3) | (jrs[2] << 6) : null;
+    if (Number(x >> BigInt(PAYLOAD)) !== (ext === null ? somme(p) : ext2 === null ? somme2(p, ext) : somme3(p, ext, ext2))) return { erreur: "Le code contient une erreur de recopie : vérifie chaque mot." };
     var et = depuisBits(p ^ (MASQUE & ((1n << BigInt(PAYLOAD)) - 1n)));
     if (ext !== null) lireExt(et, ext ^ 0x15a);
+    if (ext2 !== null) lireExt2(et, ext2 ^ 0x0b3);
     return { etat: et };
   }
 
