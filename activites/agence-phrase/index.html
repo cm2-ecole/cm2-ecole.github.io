@@ -754,7 +754,7 @@ function phraseN(r){var h="",f=0;if(r.cache)return"";toks(r.txt).forEach(functio
 function n2(s){return nor(s.replace(/-/g," "));}
 function exo2(x,type,cfg,fini){
   var r=fiche(x,type,cfg.n===undefined?Math.floor(Math.random()*60):cfg.n),essai=0,sel=[],pos=[],choix=null,tags=[],fige=0,T=r.ordre?decoupe(r.ordre):[];
-  var M2=melT(T);
+  var M2=melT(T);if(r.opts)r.opts=ordre_(r.opts);
   var h=(cfg.barre||"")+'<div class="card">'+cons(r.q)+(r.vieux?phrase(x.o,{tap:1}):phraseN(r));
   if(r.opts)h+='<div class="opts">'+r.opts.map(function(p,i){var L="ABCD".charAt(i);return'<div class="opt"><button class="o" data-i="'+i+'" aria-pressed="false"><b>'+(r.opts[0].son?"":L)+"</b>"+E(p.son?"Réponse "+L:p.t)+"</button>"+spk(p.t)+"</div>";}).join("")+"</div>";
   if(r.ordre)h+='<div class="pose" id="pose" aria-live="polite"></div><div class="banque" id="banque"></div>';
@@ -991,6 +991,8 @@ function ficheF(x,type,n){
   return null;}
 /* ---------- Un exercice ---------- */
 function nor(s){return s.toLowerCase().replace(/[’`]/g,"'").replace(/œ/g,"oe").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[.,!?«»"]/g," ").replace(/' /g,"'").replace(/\s+/g," ").trim();}
+/* Ordre des réponses : mélangé à chaque question (sauf les listes de nombres, gardées dans l'ordre 1, 2, 3, 4) */
+function ordre_(l){if(!l||l.length<2)return l;var n=/^(un seul|une?|deux|trois|quatre|cinq|six) (phrases?|groupes? nominal|groupes nominaux|expansions?|propositions?)\b/i;if(l.every(function(p){return n.test(String(p.t));}))return l;return mel(l);}
 function exo(x,type,cfg,fini){
   document.body.classList.add("enjeu");charge(x.code);
   if(NEUF[x.fam])return exo2(x,type,cfg,fini);
@@ -1001,6 +1003,7 @@ function exo(x,type,cfg,fini){
   var tap=/^(toucher|temps|tinf|tconj)$/.test(type),un=B.length===1&&x.fam!=="s"&&x.fam!=="c",q=consigne(x,type);
   if(type==="role"){grp=[o.s,o.v,o.as[0]][Math.floor(Math.random()*3)];r={g:grp};opts=[["le sujet","s"],["le verbe","v"],["un autre groupe","a"]].map(function(y){return{t:y[0],ok:y[1]===grp.k,tag:"role"};});}
   else if(!tap&&!/^e/.test(type)||type==="encadrer")opts=choixDe(x,type);
+  opts=ordre_(opts);
   var h=(cfg.barre||"")+'<div class="card">'+cons(q);
   if(type==="temps")h+="<div style=\"margin-top:8px\"><b>Aujourd'hui</b></div>"+phrase(o)+"<div><b>Avec un autre temps de conjugaison</b></div>"+phrase(lire(o.src.replace(/\{([^\/}]*)\/([^}]*)\}/,"{$2}")),{tap:1});
   else h+=phrase(o,{v:r.v,s:r.s,g:r.g,tap:tap});
@@ -1145,7 +1148,7 @@ function lecon(k,n){
   function dit(t,bon){$("#fb").innerHTML=bulle(t,bon===false?"ko":"ok");bas_();}
   function ph(t){return'<div class="phr">'+spk(nu(t).replace(/…+/g,""))+'<div class="txt">'+mk(t)+"</div></div>";}
   function opts(l){return'<div class="opts" style="margin-top:8px">'+l.map(function(t,i){return'<div class="opt"><button class="o" data-i="'+i+'" aria-pressed="false">'+E(t)+"</button>"+spk(t)+"</div>";}).join("")+"</div>";}
-  function pose(ou){ou.innerHTML='<div style="margin-top:10px">'+cons(P.q)+"</div>"+opts(P.o);$$("button.o",ou).forEach(function(b){b.onclick=function(){var i=+b.getAttribute("data-i");$$("button.o",ou).forEach(function(c){c.setAttribute("aria-pressed",String(c===b));});if(i===P.bon){dit(P.oui);ok();}else dit(P.non[i],false);};});bas_();}
+  function pose(ou){var od=mel(P.o.map(function(t,j){return j;}));ou.innerHTML='<div style="margin-top:10px">'+cons(P.q)+"</div>"+opts(od.map(function(j){return P.o[j];}));$$("button.o",ou).forEach(function(b){b.onclick=function(){var i=od[+b.getAttribute("data-i")];$$("button.o",ou).forEach(function(c){c.setAttribute("aria-pressed",String(c===b));});if(i===P.bon){dit(P.oui);ok();}else dit(P.non[i],false);};});bas_();}
   if(P.k==="change"){var vu={};z.innerHTML=cons(P.c)+'<div id="p">'+ph(P.ph)+'</div><div class="act">'+P.b.map(function(b,i){return'<button class="btn s" data-f="'+i+'">'+E(b[0])+"</button>";}).join("")+'</div><div id="q"></div>';
     $$("[data-f]").forEach(function(b){b.onclick=function(){var i=+b.getAttribute("data-f");vu[i]=1;$("#p").innerHTML=ph(P.b[i][1]);dire(nu(P.b[i][1]));b.style.background="#e7e5e4";
       if(Object.keys(vu).length>=P.min){if(P.q){if(!$("#q").innerHTML)pose($("#q"));}else{dit(P.dit);ok();}}};});}
