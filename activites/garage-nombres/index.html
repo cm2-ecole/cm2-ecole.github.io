@@ -56,6 +56,33 @@
   .memo h3{margin:0 0 4px}
   .pretbox{background:#ecfdf3;border:3px solid #22c55e;border-radius:18px;padding:14px;margin:12px 0}
   .cahier{background:#fff;border:2px dashed #94a3b8;border-radius:14px;padding:10px 14px;margin-top:10px;font-size:.95em}
+  /* leçon chiffre / nombre (N1) */
+  .lec-fond{position:fixed;inset:0;background:rgba(20,24,46,.72);z-index:10000;display:flex;align-items:flex-start;justify-content:center;padding:12px;overflow:auto}
+  .lec{background:#fff;border-radius:22px;padding:16px 16px 18px;max-width:760px;width:100%;margin:auto 0}
+  .lec h2{margin:0 0 6px;color:#1f2340}
+  .lec .intro{background:#f3f4f8;border-radius:14px;padding:10px 12px;margin:8px 0;font-size:.98em}
+  .lec .modes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 6px}
+  .lec .modes button{border:3px solid var(--line);background:#fff;border-radius:14px;padding:10px 8px;font-weight:800;font-size:1.02em;color:var(--ink);line-height:1.2}
+  .lec .modes button.on.m-ch{background:#fde68a;border-color:#d4a106}
+  .lec .modes button.on.m-nb{background:#bbf7d0;border-color:#16a34a}
+  .lec .rangs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+  .lec .rangs button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-weight:700;color:var(--ink)}
+  .lec .rangs button.on{background:#1f2340;color:#fff;border-color:#1f2340}
+  .tabnum{width:100%;border-collapse:separate;border-spacing:3px;table-layout:fixed;margin:4px 0 8px}
+  .tabnum th{font-size:.72em;font-weight:700;color:#475569;background:#eef0f7;border-radius:8px;padding:4px 2px;line-height:1.1}
+  .tabnum th.cl{font-size:.78em;background:#dfe3f0}
+  .tabnum th.vise{background:#1f2340;color:#fff}
+  .tabnum td{font-family:Fredoka,system-ui,sans-serif;font-weight:700;font-size:clamp(20px,6vw,36px);text-align:center;border-radius:10px;padding:6px 0;background:#f3f4f8;border:3px solid transparent;transition:all .25s}
+  .tabnum td.vide{background:transparent}
+  .tabnum td.sel{background:#fde68a;border-color:#d4a106;transform:scale(1.08)}
+  .tabnum td.garde{background:#bbf7d0;border-color:#16a34a}
+  .tabnum td.off{opacity:.35}
+  .tabnum td.cache{background:#e5e7eb;color:#9ca3af;opacity:.5;text-decoration:line-through}
+  .lec .explic{border-left:8px solid #1f2340;background:#fafbff;border-radius:12px;padding:10px 12px;font-size:1.05em}
+  .lec .explic .res{font-size:1.25em;margin-top:6px}
+  .lec .attention{margin-top:8px;background:#fff7e6;border-radius:12px;padding:8px 12px;font-size:.95em}
+  .lec .actions{margin-top:12px}
+  .btn-lec{margin:0 0 10px}
   /* questions */
   .jeu{max-width:760px;margin:0 auto}
   .prog{display:flex;gap:6px;margin:6px 0 14px}
@@ -272,11 +299,11 @@ var GEN = {
     if (nombreDe) {
       var ks = [1, 2, 3, 6].filter(function (k) { return k < len - (L === 1 ? 0 : 1) && (L >= 4 || k !== 6) && (L > 1 || k < 3); });
       var k = pick(ks), rep = Math.floor(n / P10[k]);
-      return { type: "num", txt: "Dans ce nombre, quel est le <b>nombre de " + NOMBRE_DE[k] + "</b> ?", grand: fmt(n), ok: function (v) { return lireNb(v) === rep; },
+      return { lec: { n: n, k: k, mode: "nb" }, type: "num", txt: "Dans ce nombre, quel est le <b>nombre de " + NOMBRE_DE[k] + "</b> ?", grand: fmt(n), ok: function (v) { return lireNb(v) === rep; },
         sol: "Le nombre de " + NOMBRE_DE[k] + " est <b>" + fmt(rep) + "</b> : on prend tout ce qui est à gauche, jusqu'au rang des " + RANGS[k] + ". (Le <i>chiffre</i> des " + RANGS[k] + " est " + chiffre(n, k) + ".)" };
     }
     var k2 = R(L === 1 ? 0 : 1, len - 1), d = chiffre(n, k2);
-    return { type: "num", txt: "Dans ce nombre, quel est le <b>chiffre des " + RANGS[k2] + "</b> ?", grand: fmt(n), ok: function (v) { return lireNb(v) === d; },
+    return { lec: { n: n, k: k2, mode: "ch" }, type: "num", txt: "Dans ce nombre, quel est le <b>chiffre des " + RANGS[k2] + "</b> ?", grand: fmt(n), ok: function (v) { return lireNb(v) === d; },
       sol: "Le chiffre des " + RANGS[k2] + " est <b>" + d + "</b> : un seul chiffre. (Le <i>nombre</i> de " + RANGS[k2] + " serait " + fmt(Math.floor(n / P10[k2])) + ".)" };
   },
   N2: function (L) {
@@ -487,10 +514,84 @@ function pageCompetence(code) {
   var dernier = (c.ess[c.niv] || []);
   if (!c.pret && dernier.length >= 2 && Math.max.apply(null, dernier.slice(-2)) < 5) h += '<p class="retour ko">🧰 Ce niveau résiste ? Relis bien le mémo ci-dessous, puis réessaie. Tu peux aussi demander de l\'aide à ta maîtresse.</p>';
   h += caseValide(code);
+  if (code === "N1") h += '<div style="margin-top:14px"><button class="btn jaune" id="lecN1">📖 Leçon : chiffre ou nombre ?</button></div>';
   h += '<div class="memo" style="margin-top:14px"><h3>📒 Le mémo du garagiste</h3>' + co.memo + "</div></div>";
   app.innerHTML = h;
+  if (code === "N1") document.getElementById("lecN1").onclick = function () { leconN1({ L: c.pret ? 4 : c.niv }); };
   document.getElementById("val-classe").onchange = function () { setValide(code, this.checked); pageCompetence(code); };
   app.querySelectorAll("[data-l]").forEach(function (b) { b.onclick = function () { serie(code, +b.dataset.l); }; });
+}
+
+
+/* ---------- Leçon interactive N1 : chiffre ou nombre ? ---------- */
+var CLASSES = ["unités", "mille", "millions", "milliards"];
+function nbLecon(L, k, mode) {
+  var n, e = 0;
+  do { n = nb(L || 2, false); e++; } while (e < 200 && (String(n).length - 1 <= k || (mode === "nb" && String(n).length - 1 <= k)));
+  return n;
+}
+function rangsPossibles(n, mode) {
+  var len = String(n).length, t = [];
+  if (mode === "nb") [1, 2, 3, 6].forEach(function (k) { if (k < len - 1) t.push(k); });
+  else for (var k = len - 1; k >= 0; k--) t.push(k);
+  return t;
+}
+function nomNombreDe(k) { return NOMBRE_DE[k] || RANGS[k]; }
+function leconN1(o) {
+  o = o || {};
+  var L = o.L || (S.c.N1 ? Math.min(S.c.N1.niv, 4) : 2);
+  var mode = o.mode || "ch", k = o.k !== undefined ? o.k : 2, n = o.n || nbLecon(L, k, mode);
+  var fond = document.createElement("div"); fond.className = "lec-fond";
+  document.body.appendChild(fond);
+  function ferme() { try { speechSynthesis.cancel(); } catch (e) {} fond.remove(); }
+  fond.addEventListener("click", function (e) { if (e.target === fond) ferme(); });
+  function texte() {
+    var d = chiffre(n, k), q = Math.floor(n / P10[k]);
+    if (mode === "ch") return {
+      h: "Je regarde <b>une seule case</b> : la colonne des <b>" + RANGS[k] + "</b>.<div class='res'>Le chiffre des " + RANGS[k] + " est <b>" + d + "</b>.</div>",
+      att: k > 0 ? "⚠️ Ne confonds pas : le <b>nombre</b> de " + nomNombreDe(k) + " serait " + fmt(q) + " (tout ce qui est à gauche)." : "",
+      dit: "Je regarde une seule case, la colonne des " + RANGS[k] + ". Le chiffre des " + RANGS[k] + " est " + d + "." };
+    return {
+      h: "Je garde <b>tout ce qui est à gauche</b>, jusqu'à la colonne des <b>" + RANGS[k] + "</b> comprise. Je cache ce qui est à droite.<div class='res'>Le nombre de " + nomNombreDe(k) + " est <b>" + fmt(q) + "</b>.</div>" +
+        "<div>Dans " + fmt(n) + ", il y a " + fmt(q) + " paquets de " + fmt(P10[k]) + ".</div>",
+      att: "⚠️ Ne confonds pas : le <b>chiffre</b> des " + RANGS[k] + " est seulement " + d + " (une seule case).",
+      dit: "Je garde tout ce qui est à gauche, jusqu'à la colonne des " + RANGS[k] + ". Le nombre de " + nomNombreDe(k) + " est " + fmt(q) + "." };
+  }
+  function tableau() {
+    var len = String(n).length, nc = Math.ceil(len / 3), cols = nc * 3, h = '<table class="tabnum" aria-label="Tableau de numération"><tr>';
+    for (var c = nc - 1; c >= 0; c--) h += '<th class="cl" colspan="3">classe des ' + CLASSES[c] + "</th>";
+    h += "</tr><tr>";
+    for (var p = cols - 1; p >= 0; p--) h += '<th' + (p === k ? ' class="vise"' : "") + ">" + ["u", "d", "c"][p % 3] + (p === k ? " ▼" : "") + "</th>";
+    h += "</tr><tr>";
+    for (p = cols - 1; p >= 0; p--) {
+      if (p >= len) { h += '<td class="vide"></td>'; continue; }
+      var cl = mode === "ch" ? (p === k ? "sel" : "off") : (p >= k ? "garde" : "cache");
+      h += '<td class="' + cl + '">' + chiffre(n, p) + "</td>";
+    }
+    return h + "</tr></table><p class='petit' style='margin:0'>c = centaines · d = dizaines · u = unités</p>";
+  }
+  function dessine() {
+    var t = texte(), rs = rangsPossibles(n, mode);
+    if (rs.indexOf(k) < 0) { k = rs[0]; t = texte(); }
+    fond.innerHTML = '<div class="lec" role="dialog" aria-modal="true" aria-label="Leçon chiffre ou nombre">' +
+      "<h2>" + (o.correction ? "📖 Regarde la correction" : "📖 Chiffre ou nombre ?") + "</h2>" +
+      '<div class="intro">Un <b>chiffre</b>, c\'est un seul signe : 0, 1, 2… 9. Un <b>nombre</b> s\'écrit avec un ou plusieurs chiffres.<br>Pour ne pas me tromper, je range le nombre dans le <b>tableau de numération</b>.</div>' +
+      '<div class="big" style="text-align:center;font-size:1.6em;font-weight:800;font-family:Fredoka,system-ui">' + fmt(n) + "</div>" +
+      tableau() +
+      '<div class="modes"><button class="m-ch' + (mode === "ch" ? " on" : "") + '" data-m="ch">🔢 Le <u>chiffre</u> des…</button><button class="m-nb' + (mode === "nb" ? " on" : "") + '" data-m="nb">📦 Le <u>nombre</u> de…</button></div>' +
+      '<div class="rangs">' + rs.map(function (r) { return '<button data-k="' + r + '" class="' + (r === k ? "on" : "") + '">' + (mode === "ch" ? RANGS[r] : nomNombreDe(r)) + "</button>"; }).join("") + "</div>" +
+      '<div class="explic">' + t.h + "</div>" + (t.att ? '<div class="attention">' + t.att + "</div>" : "") +
+      '<div class="actions"><button class="btn jaune" id="lec-son">🔊 Écouter</button><button class="btn gris" id="lec-autre">🔀 Un autre nombre</button><button class="btn" id="lec-ok">✔ J\'ai compris</button></div></div>';
+    fond.querySelectorAll("[data-m]").forEach(function (b) { b.onclick = function () { mode = b.dataset.m; dessine(); }; });
+    fond.querySelectorAll("[data-k]").forEach(function (b) { b.onclick = function () { k = +b.dataset.k; dessine(); }; });
+    fond.querySelector("#lec-autre").onclick = function () { n = nbLecon(L, mode === "nb" ? k : 0, mode); o.correction = false; dessine(); };
+    fond.querySelector("#lec-ok").onclick = ferme;
+    fond.querySelector("#lec-son").onclick = function () {
+      if (!("speechSynthesis" in window)) return;
+      try { speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(texte().dit); u.lang = "fr-FR"; u.rate = 0.9; var v = speechSynthesis.getVoices().filter(function (x) { return /^fr/i.test(x.lang); })[0]; if (v) u.voice = v; speechSynthesis.speak(u); } catch (e) {}
+    };
+  }
+  dessine();
 }
 
 /* ---------- Bilan pour le cahier ---------- */
@@ -588,12 +689,15 @@ function serie(code, L) {
   function suivante() {
     document.getElementById("prog").innerHTML = qs.map(function (_, j) { return "<i class='" + (j < i ? (res[j] ? "ok" : "ko") : j === i ? "ici" : "") + "'></i>"; }).join("");
     var zone = document.getElementById("zone");
-    poser(qs[i], zone, function (juste) {
+    var q = qs[i];
+    poser(q, zone, function (juste) {
       res.push(juste); if (juste) score++;
       var b = document.createElement("button"); b.className = "btn"; b.textContent = i < 5 ? "Question suivante ➜" : "Voir mon résultat ➜";
+      if (!juste && q.lec) { var bc = document.createElement("button"); bc.className = "btn jaune"; bc.textContent = "📖 Voir la correction dans le tableau"; bc.onclick = function () { leconN1({ L: L, n: q.lec.n, k: q.lec.k, mode: q.lec.mode, correction: true }); }; zone.querySelector("#actval").appendChild(bc); }
       zone.querySelector("#actval").appendChild(b); b.focus();
       b.onclick = function () { i++; if (i < 6) { suivante(); window.scrollTo(0, 0); } else termine(); };
     });
+    if (q.lec) { zone.insertAdjacentHTML("afterbegin", '<div class="btn-lec"><button class="btn gris" id="btnLecon">📖 Leçon : chiffre ou nombre ?</button></div>'); document.getElementById("btnLecon").onclick = function () { leconN1({ L: L, k: q.lec.k, mode: q.lec.mode }); }; }
   }
   function termine() {
     var monte = false, devientPret = false, rejoue = c.pret || L < c.niv;
