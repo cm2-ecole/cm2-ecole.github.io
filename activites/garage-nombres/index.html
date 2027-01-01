@@ -83,6 +83,21 @@
   .lec .attention{margin-top:8px;background:#fff7e6;border-radius:12px;padding:8px 12px;font-size:.95em}
   .lec .actions{margin-top:12px}
   .btn-lec{margin:0 0 10px}
+  .lec .lec-nb{text-align:center;font-size:1.6em;font-weight:800;font-family:Fredoka,system-ui}
+  .tabnum td.clic{cursor:pointer}
+  .tabnum td.val{background:#fff;border:2px dashed #94a3b8;color:#1f2340;font-size:clamp(18px,5vw,30px)}
+  .classes{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+  .classe{border:3px solid var(--line);border-radius:14px;padding:6px 10px;text-align:center;min-width:90px;background:#f8fafc;transition:all .25s}
+  .classe.ici{border-color:#d4a106;background:#fef3c7}
+  .classe.lue{border-color:#16a34a;background:#dcfce7}
+  .classe .cl-ch{font-family:Fredoka,system-ui;font-weight:800;font-size:clamp(24px,7vw,38px);letter-spacing:2px}
+  .classe .cl-nom{font-size:.8em;font-weight:700;color:#475569}
+  .classe .cl-mots{font-weight:700;color:#166534;margin-top:4px}
+  .lec-svg{width:100%;height:auto;display:block;margin:6px 0}
+  .lec-svg g.clic{cursor:pointer}
+  ol.etapes{margin:8px 0;padding-left:22px}
+  ol.etapes li{margin:4px 0}
+  .phrase-diag{background:#eef2ff;border:2px solid #c7d2fe;border-radius:14px;padding:10px 12px;margin:10px 0}
   /* questions */
   .jeu{max-width:760px;margin:0 auto}
   .prog{display:flex;gap:6px;margin:6px 0 14px}
@@ -501,7 +516,7 @@ function accueil() {
 function pageCompetence(code) {
   document.body.classList.remove("enjeu");
   var at = atelierDe(code); couleurs(at); compteur();
-  if (!S.diag[at.id]) { app.innerHTML = '<div class="haut"><a class="pill" href="#">← Le garage</a></div><div class="carte"><h2>' + at.emo + " " + at.nom + "</h2><p>Pour travailler <b>" + code + "</b>, passe d'abord le diagnostic de cet atelier.</p><button class='btn' id='go'>🔍 Passer le diagnostic</button>" + caseValide(code) + "</div>"; document.getElementById("go").onclick = function () { diagnostic(at); }; document.getElementById("val-classe").onchange = function () { setValide(code, this.checked); pageCompetence(code); }; return; }
+  if (!S.diag[at.id]) { app.innerHTML = '<div class="haut"><a class="pill" href="#">← Le garage</a></div><div class="carte"><h2>' + at.emo + " " + at.nom + "</h2><p>Pour travailler <b>" + code + "</b>, passe d'abord le diagnostic de cet atelier.</p><p class='phrase-diag'>" + PHRASE_DIAG + "</p><button class='btn' id='go'>🔍 Passer le diagnostic</button>" + caseValide(code) + "</div>"; document.getElementById("go").onclick = function () { diagnostic(at); }; document.getElementById("val-classe").onchange = function () { setValide(code, this.checked); pageCompetence(code); }; return; }
   var c = C(code), p = pieces(code), co = COMP[code];
   var h = '<div class="haut"><a class="pill" href="#">← Le garage</a><span class="pill" style="border-color:' + at.c + '">' + at.emo + " " + at.nom + "</span></div>";
   h += '<div class="carte"><div class="entete">' + voiture(p, c.pret, at.c) + "<div><h2>" + code + '</h2><div class="je">' + co.je + "</div><div>" + (c.pret ? "🏁 <b>Voiture prête</b> depuis le " + c.pret + "." : "Tu travailles au niveau <b>" + NIV[c.niv].nom + "</b> : tu poses " + NIV[c.niv].piece + " " + NIV[c.niv].emo + ".") + "</div></div></div>";
@@ -514,10 +529,10 @@ function pageCompetence(code) {
   var dernier = (c.ess[c.niv] || []);
   if (!c.pret && dernier.length >= 2 && Math.max.apply(null, dernier.slice(-2)) < 5) h += '<p class="retour ko">🧰 Ce niveau résiste ? Relis bien le mémo ci-dessous, puis réessaie. Tu peux aussi demander de l\'aide à ta maîtresse.</p>';
   h += caseValide(code);
-  if (code === "N1") h += '<div style="margin-top:14px"><button class="btn jaune" id="lecN1">📖 Leçon : chiffre ou nombre ?</button></div>';
+  if (LECONS[code]) h += '<div style="margin-top:14px"><button class="btn jaune" id="lecC">📖 Leçon : ' + TITRES_LECON[code] + "</button></div>";
   h += '<div class="memo" style="margin-top:14px"><h3>📒 Le mémo du garagiste</h3>' + co.memo + "</div></div>";
   app.innerHTML = h;
-  if (code === "N1") document.getElementById("lecN1").onclick = function () { leconN1({ L: c.pret ? 4 : c.niv }); };
+  if (LECONS[code]) document.getElementById("lecC").onclick = function () { LECONS[code](); };
   document.getElementById("val-classe").onchange = function () { setValide(code, this.checked); pageCompetence(code); };
   app.querySelectorAll("[data-l]").forEach(function (b) { b.onclick = function () { serie(code, +b.dataset.l); }; });
 }
@@ -593,6 +608,241 @@ function leconN1(o) {
   }
   dessine();
 }
+
+/* ---------- Leçons des autres compétences (N2 à N15) ---------- */
+function niveauLecon(code) { var c = S.c[code]; return c ? (c.pret ? 4 : Math.max(1, Math.min(4, c.niv))) : 2; }
+function direTexte(t) {
+  if (!("speechSynthesis" in window)) return;
+  try { speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(t); u.lang = "fr-FR"; u.rate = 0.9; var v = speechSynthesis.getVoices().filter(function (x) { return /^fr/i.test(x.lang); })[0]; if (v) u.voice = v; speechSynthesis.speak(u); } catch (e) {}
+}
+function coque(titre) {
+  var fond = document.createElement("div"); fond.className = "lec-fond"; document.body.appendChild(fond);
+  var K = { fond: fond, dit: "", ferme: function () { try { speechSynthesis.cancel(); } catch (e) {} fond.remove(); } };
+  fond.addEventListener("click", function (e) { if (e.target === fond) K.ferme(); });
+  K.montre = function (corps, boutons) {
+    fond.innerHTML = '<div class="lec" role="dialog" aria-modal="true" aria-label="' + esc(titre) + '"><h2>' + titre + "</h2>" + corps +
+      '<div class="actions">' + (boutons || "") + '<button class="btn jaune" id="lec-son">🔊 Écouter</button><button class="btn gris" id="lec-autre">🔀 Un autre exemple</button><button class="btn" id="lec-ok">✔ J\'ai compris</button></div></div>';
+    fond.querySelector("#lec-ok").onclick = K.ferme;
+    fond.querySelector("#lec-son").onclick = function () { direTexte(K.dit); };
+    fond.querySelector("#lec-autre").onclick = function () { K.autre(); };
+  };
+  return K;
+}
+/* tableau de numération générique : cl(p) donne la classe CSS de la case p ; ligne2(p) une 2e ligne facultative */
+function tabNum(n, cl, ligne2, clic) {
+  var len = String(n).length, nc = Math.ceil(len / 3), cols = nc * 3, h = '<table class="tabnum" aria-label="Tableau de numération"><tr>';
+  for (var c = nc - 1; c >= 0; c--) h += '<th class="cl" colspan="3">classe des ' + CLASSES[c] + "</th>";
+  h += "</tr><tr>";
+  for (var p = cols - 1; p >= 0; p--) h += "<th>" + ["u", "d", "c"][p % 3] + "</th>";
+  h += "</tr><tr>";
+  for (p = cols - 1; p >= 0; p--) h += p >= len ? '<td class="vide"></td>' : '<td class="' + (cl ? cl(p) : "") + (clic ? " clic" : "") + '" data-p="' + p + '">' + chiffre(n, p) + "</td>";
+  h += "</tr>";
+  if (ligne2) { h += "<tr>"; for (p = cols - 1; p >= 0; p--) { var v = ligne2(p); h += '<td class="' + (v === "" ? "vide" : "val") + '">' + v + "</td>"; } h += "</tr>"; }
+  return h + "</table><p class='petit' style='margin:0'>c = centaines · d = dizaines · u = unités</p>";
+}
+
+/* N6 : la valeur d'un chiffre */
+function leconValeur() {
+  var L = niveauLecon("N6"), K = coque("📖 Combien vaut ce chiffre ?"), n, k;
+  function nouveau() { n = nb(L, true); var len = String(n).length, ks = []; for (var p = 1; p < len; p++) if (chiffre(n, p)) ks.push(p); k = ks.length ? pick(ks) : 0; }
+  function dessine() {
+    var d = chiffre(n, k), val = d * P10[k];
+    K.dit = "Le chiffre " + d + " est au rang des " + RANGS[k] + ". Il vaut " + fmt(val) + ".";
+    K.montre('<div class="intro">La valeur d\'un chiffre dépend de sa <b>place</b> (son rang) dans le nombre. <b>Touche un chiffre</b> du tableau !</div>' +
+      '<div class="big lec-nb">' + fmt(n) + "</div>" +
+      tabNum(n, function (p) { return p === k ? "sel" : "off"; }, function (p) { return p === k ? String(d) : p < k ? "0" : ""; }, true) +
+      '<div class="explic">Le chiffre <b>' + d + "</b> est au rang des <b>" + RANGS[k] + "</b>.<br>Je l'écris, puis je complète avec des <b>0</b> jusqu'aux unités." +
+      '<div class="res">Il vaut <b>' + fmt(val) + "</b>" + (k > 0 ? " (" + d + " " + (d > 1 ? PLUR[k] : NOMS_UNITES[k]) + ")" : "") + ".</div></div>" +
+      '<div class="attention">⚠️ Un même chiffre ne vaut pas la même chose selon sa place : dans 707, le premier 7 vaut 700, le dernier vaut 7.</div>');
+    K.fond.querySelectorAll("td[data-p]").forEach(function (td) { td.onclick = function () { k = +td.dataset.p; dessine(); }; });
+  }
+  K.autre = function () { nouveau(); dessine(); };
+  nouveau(); dessine();
+}
+
+/* N2, N7 : démonter un nombre */
+function leconDemonte(code) {
+  var L = niveauLecon(code), K = coque("📖 Démonter un nombre, pièce par pièce"), n, T, e;
+  function nouveau() { n = nb(L, true); T = []; for (var p = String(n).length - 1; p >= 0; p--) { var d = chiffre(n, p); if (d) T.push([d, p]); } e = 0; }
+  function dessine() {
+    var vus = T.slice(0, e), ici = e < T.length ? T[e][1] : -1, fini = e >= T.length;
+    var add = vus.map(function (t) { return fmt(t[0] * P10[t[1]]); }).join(" + "), mul = vus.map(function (t) { return t[1] ? "(" + t[0] + " × " + fmt(P10[t[1]]) + ")" : String(t[0]); }).join(" + ");
+    var mots = vus.length ? enMots(vus) : "";
+    var posees = vus.map(function (t) { return t[1]; });
+    K.dit = fini ? fmt(n) + " égale " + T.map(function (t) { return fmt(t[0] * P10[t[1]]); }).join(" plus ") + "." : "Je démonte le nombre, rang par rang, en commençant par la gauche.";
+    K.montre('<div class="intro">Je démonte le nombre <b>rang par rang</b>, en partant de la gauche. Chaque chiffre donne une <b>pièce</b>. Les rangs à <b>0</b> ne donnent pas de pièce.</div>' +
+      '<div class="big lec-nb">' + fmt(n) + "</div>" +
+      tabNum(n, function (p) { return posees.indexOf(p) >= 0 ? "garde" : p === ici ? "sel" : chiffre(n, p) === 0 ? "cache" : ""; }) +
+      '<div class="explic">' + (vus.length ? "<div>➕ " + fmt(n) + " = <b>" + add + "</b></div><div>✖️ " + fmt(n) + " = <b>" + mul + "</b></div><div>🗣️ " + fmt(n) + " = <b>" + mots + "</b></div>" : "Appuie sur <b>Pièce suivante</b> pour démonter le nombre.") +
+      (fini ? '<div class="res">✅ Le nombre est démonté !</div>' : "") + "</div>" +
+      (code === "N2" ? '<div class="attention">⚠️ On peut écrire les pièces dans n\'importe quel ordre, mais chacune garde sa valeur : 2 dizaines + 4 milliers, c\'est 4 020.</div>' : '<div class="attention">⚠️ Les rangs à 0 disparaissent de la décomposition : 4 507 = 4 000 + 500 + 7.</div>'),
+      fini ? '<button class="btn gris" id="lec-re">↺ Recommencer</button>' : '<button class="btn" id="lec-suite">▶ Pièce suivante</button>');
+    var s = K.fond.querySelector("#lec-suite"); if (s) s.onclick = function () { e++; dessine(); };
+    var r = K.fond.querySelector("#lec-re"); if (r) r.onclick = function () { e = 0; dessine(); };
+  }
+  K.autre = function () { nouveau(); dessine(); };
+  nouveau(); dessine();
+}
+
+/* N3, N4, N5 : lire et écrire un grand nombre */
+function leconLire(code) {
+  var L = niveauLecon(code), titre = code === "N4" ? "📖 Écrire un nombre sous la dictée" : code === "N5" ? "📖 Écrire un nombre en lettres" : "📖 Lire un grand nombre";
+  var K = coque(titre), n, parts, e;
+  function nouveau() {
+    n = nb(Math.max(L, 2), true); if (n < 1000) n += 1000 * R(1, 9);
+    var ga = Math.floor(n / 1e9), mi = Math.floor(n / 1e6) % 1000, th = Math.floor(n / 1e3) % 1000, r = n % 1000;
+    parts = [];
+    if (n >= 1e9) parts.push([ga, 3, ga ? trois(ga) + " milliard" + (ga > 1 ? "s" : "") : ""]);
+    if (n >= 1e6) parts.push([mi, 2, mi ? trois(mi) + " million" + (mi > 1 ? "s" : "") : ""]);
+    parts.push([th, 1, th ? (th === 1 ? "mille" : trois(th, true) + " mille") : ""]);
+    parts.push([r, 0, r ? trois(r) : ""]);
+    e = 0;
+  }
+  function boite(cl, i) {
+    var premier = i === 0, txt = premier ? String(cl[0]) : ("00" + cl[0]).slice(-3);
+    return '<div class="classe' + (i < e ? " lue" : i === e ? " ici" : "") + '"><div class="cl-ch">' + txt + '</div><div class="cl-nom">' + CLASSES[cl[1]] + "</div>" +
+      (i < e ? '<div class="cl-mots">' + (cl[2] || "<i>(rien : on ne dit rien)</i>") + "</div>" : "") + "</div>";
+  }
+  function dessine() {
+    var fini = e >= parts.length, toutes = lettres(n);
+    K.dit = fini ? toutes : "Je sépare le nombre en classes de trois chiffres, en partant de la droite.";
+    var intro = code === "N4" ? "J'écoute le nombre <b>classe par classe</b>. Pour chaque classe, je prépare <b>3 cases</b> et je mets des <b>0</b> dans les cases vides (sauf au début)."
+      : "Je sépare le nombre en <b>classes de 3 chiffres</b>, en partant de la <b>droite</b>. Puis je lis chaque classe, suivie de son <b>nom</b> (milliards, millions, mille).";
+    K.montre('<div class="intro">' + intro + "</div>" + '<div class="classes">' + parts.map(boite).join("") + "</div>" +
+      '<div class="explic">' + (fini ? '<div class="res">' + fmt(n) + " → « <b>" + toutes + "</b> »</div>" : e === 0 ? "Appuie sur <b>Classe suivante</b> pour lire le nombre de gauche à droite." : "On continue avec la classe suivante…") + "</div>" +
+      (code === "N5" ? '<div class="attention">📒 ' + COMP.N5.memo + "</div>" : code === "N4" ? '<div class="attention">⚠️ « deux millions cinq mille huit » → 2 <b>005 008</b> : la classe des mille et celle des unités ont toujours <b>3 chiffres</b>.</div>' : '<div class="attention">⚠️ Une classe de 000 ne se lit pas : 3 000 052 → « trois millions cinquante-deux ».</div>'),
+      fini ? '<button class="btn gris" id="lec-re">↺ Recommencer</button>' : '<button class="btn" id="lec-suite">▶ Classe suivante</button>');
+    var s = K.fond.querySelector("#lec-suite"); if (s) s.onclick = function () { e++; dessine(); if (e <= parts.length && parts[e - 1][2]) direTexte(parts[e - 1][2]); };
+    var r = K.fond.querySelector("#lec-re"); if (r) r.onclick = function () { e = 0; dessine(); };
+  }
+  K.autre = function () { nouveau(); dessine(); };
+  nouveau(); dessine();
+}
+
+/* N8, N9 : trouver le pas d'une graduation */
+function leconPas(code) {
+  var L = niveauLecon(code), K = coque("📖 Trouver le pas d'une graduation"), g, e, choisi;
+  function nouveau() { g = graduation(L); e = 0; choisi = null; }
+  function svg() {
+    var W = 660, x0 = 40, dx = 58, y = 70, A = g.lab[0], B = g.lab[1], h = '<svg viewBox="0 0 ' + W + ' 190" class="lec-svg" role="img" aria-label="ligne graduée">';
+    h += '<line x1="20" y1="' + y + '" x2="' + (W - 8) + '" y2="' + y + '" stroke="#1f2340" stroke-width="3"/>';
+    if (e >= 3) for (var j = A; j < B; j++) h += '<path d="M' + (x0 + j * dx + 4) + " " + (y - 8) + " Q " + (x0 + (j + .5) * dx) + " " + (y - 40) + " " + (x0 + (j + 1) * dx - 4) + " " + (y - 8) + '" fill="none" stroke="#16a34a" stroke-width="3"/>' + '<text x="' + (x0 + (j + .5) * dx) + '" y="' + (y - 38) + '" text-anchor="middle" font-size="16" font-weight="700" fill="#16a34a">' + (j - A + 1) + "</text>";
+    for (var i = 0; i <= 10; i++) {
+      var x = x0 + i * dx, lab = g.lab.indexOf(i) >= 0;
+      h += '<g data-i="' + i + '" class="' + (e >= 5 ? "clic" : "") + '"><rect x="' + (x - dx / 2) + '" y="20" width="' + dx + '" height="120" fill="transparent"/><line x1="' + x + '" y1="' + (y - (lab ? 14 : 9)) + '" x2="' + x + '" y2="' + (y + (lab ? 14 : 9)) + '" stroke="#1f2340" stroke-width="' + (lab ? 4 : 3) + '"/>';
+      if (lab) { var tl = fmt(g.a + i * g.pas), fs = tl.length > 8 ? 26 : 30, bas2 = i === B && (B - A) * dx < tl.length * fs * 0.56 + 10; h += '<text x="' + (i === 0 ? 8 : i === 10 ? W - 8 : x) + '" y="' + (y + (bas2 ? 90 : 48)) + '" text-anchor="' + (i === 0 ? "start" : i === 10 ? "end" : "middle") + '" font-size="' + fs + '" font-weight="800" fill="' + (e >= 1 ? "#b45309" : "#1f2340") + '">' + tl + "</text>"; }
+      if (choisi === i) h += '<text x="' + x + '" y="' + (y - 18) + '" text-anchor="middle" font-size="34">🚗</text>';
+      h += "</g>";
+    }
+    return h + "</svg>";
+  }
+  function dessine() {
+    var A = g.a + g.lab[0] * g.pas, B = g.a + g.lab[1] * g.pas, nI = g.lab[1] - g.lab[0], ec = B - A;
+    var etapes = ["Je regarde <b>deux nombres écrits</b> sur la ligne : <b>" + fmt(A) + "</b> et <b>" + fmt(B) + "</b>.",
+      "Je calcule l'<b>écart</b> entre eux : " + fmt(B) + " − " + fmt(A) + " = <b>" + fmt(ec) + "</b>.",
+      "Je compte les <b>petits sauts</b> (les intervalles) entre ces deux nombres : il y en a <b>" + nI + "</b>.",
+      "Le <b>pas</b> = l'écart ÷ le nombre de sauts : " + fmt(ec) + " ÷ " + nI + " = <b>" + fmt(g.pas) + "</b>.",
+      "Chaque petit saut vaut <b>" + fmt(g.pas) + "</b>. <b>Touche une graduation</b> : je compte les sauts depuis " + fmt(A) + " pour trouver son nombre."];
+    K.dit = "Pour trouver le pas, je calcule l'écart entre deux nombres écrits, puis je le divise par le nombre de sauts. Ici, le pas est " + fmt(g.pas) + ".";
+    var c = choisi !== null ? choisi - g.lab[0] : 0;
+    K.montre('<div class="intro">Avant de lire ou de placer un nombre, je cherche le <b>pas</b> : combien vaut <b>un petit saut</b> entre deux graduations.</div>' + svg() +
+      '<ol class="etapes">' + etapes.slice(0, Math.min(e + 1, 5)).map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ol>" +
+      (choisi !== null ? '<div class="explic"><div class="res">' + fmt(A) + (c >= 0 ? " + " + c + " × " + fmt(g.pas) : " − " + (-c) + " × " + fmt(g.pas)) + " = <b>" + fmt(g.a + choisi * g.pas) + "</b></div></div>" : ""),
+      e < 4 ? '<button class="btn" id="lec-suite">▶ Étape suivante</button>' : "");
+    var s = K.fond.querySelector("#lec-suite"); if (s) s.onclick = function () { e++; if (e === 4) e = 5; dessine(); };
+    if (e >= 5) K.fond.querySelectorAll("g[data-i]").forEach(function (gg) { gg.onclick = function () { choisi = +gg.dataset.i; dessine(); }; });
+  }
+  K.autre = function () { nouveau(); dessine(); };
+  nouveau(); dessine();
+}
+
+/* N10, N11 : comparer deux nombres */
+function leconComparer(code) {
+  var L = niveauLecon(code), K = coque(code === "N11" ? "📖 Ranger des nombres" : "📖 Comparer deux nombres"), a, b, e;
+  function nouveau() {
+    a = nb(L, Math.random() < 0.4);
+    if (Math.random() < 0.3) b = Number(String(a).slice(0, -1)) || a + 1;
+    else { var s = String(a).split(""), p = R(1, s.length - 1); s[p] = String((+s[p] + R(1, 9)) % 10); b = Number(s.join("")); if (b === a) b = a + 10; }
+    if (Math.random() < 0.5) { var x = a; a = b; b = x; }
+    e = 0;
+  }
+  function dessine() {
+    var la = String(a).length, lb = String(b).length, len = Math.max(la, lb), nc = Math.ceil(len / 3), cols = nc * 3;
+    var dif = -1; if (la === lb) for (var p = len - 1; p >= 0; p--) if (chiffre(a, p) !== chiffre(b, p)) { dif = p; break; }
+    var sg = a < b ? "&lt;" : a > b ? "&gt;" : "=", sgt = a < b ? "est plus petit que" : a > b ? "est plus grand que" : "est égal à";
+    function ligne(n) { var l = String(n).length, h = "<tr>"; for (var q = cols - 1; q >= 0; q--) { var cl = q >= l ? "vide" : e >= 2 && la === lb ? (q > dif ? "off" : q === dif ? "sel" : "cache") : ""; h += '<td class="' + cl + '">' + (q < l ? chiffre(n, q) : "") + "</td>"; } return h + "</tr>"; }
+    var t = '<table class="tabnum"><tr>'; for (var c = nc - 1; c >= 0; c--) t += '<th class="cl" colspan="3">classe des ' + CLASSES[c] + "</th>"; t += "</tr><tr>"; for (var q = cols - 1; q >= 0; q--) t += "<th>" + ["u", "d", "c"][q % 3] + "</th>"; t += "</tr>" + ligne(a) + ligne(b) + "</table>";
+    var et = ["Je range les deux nombres dans le tableau, bien <b>alignés à droite</b> (les unités sous les unités).",
+      "Je compte les chiffres : " + fmt(a) + " en a <b>" + la + "</b>, " + fmt(b) + " en a <b>" + lb + "</b>." + (la !== lb ? " Celui qui a <b>le plus de chiffres</b> est le plus grand !" : " Autant de chiffres : je continue."),
+      la === lb ? "Je compare <b>de gauche à droite</b>. Les premiers chiffres sont pareils… Le premier chiffre différent est au rang des <b>" + RANGS[dif] + "</b> : " + chiffre(a, dif) + (chiffre(a, dif) > chiffre(b, dif) ? " &gt; " : " &lt; ") + chiffre(b, dif) + "." : ""];
+    K.dit = fmt(a) + " " + (a < b ? "est plus petit que" : "est plus grand que") + " " + fmt(b) + ".";
+    var fin = e >= (la === lb ? 2 : 1);
+    K.montre('<div class="intro">Pour comparer, je ne regarde pas « le plus gros chiffre » : je compte d\'abord les chiffres, puis je compare <b>de gauche à droite</b>.</div>' + t +
+      '<ol class="etapes">' + et.slice(0, e + 1).filter(Boolean).map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ol>" +
+      (fin ? '<div class="explic"><div class="res">' + fmt(a) + " <b>" + sg + "</b> " + fmt(b) + "</div><div>" + fmt(a) + " " + sgt + " " + fmt(b) + ". La pointe du signe montre le plus petit.</div></div>" : "") +
+      (code === "N11" ? '<div class="attention">🏁 Pour <b>ranger</b> plusieurs nombres, je les compare <b>deux par deux</b> de cette façon. <b>Croissant</b> : du plus petit au plus grand. <b>Décroissant</b> : du plus grand au plus petit.</div>' : ""),
+      fin ? "" : '<button class="btn" id="lec-suite">▶ Étape suivante</button>');
+    var s = K.fond.querySelector("#lec-suite"); if (s) s.onclick = function () { e++; dessine(); };
+  }
+  K.autre = function () { nouveau(); dessine(); };
+  nouveau(); dessine();
+}
+
+/* N12, N13, N14 : encadrer */
+function leconEncadrer(code) {
+  var k = { N12: 0, N13: 1, N14: 2 }[code], L = niveauLecon(code), K = coque("📖 Encadrer un nombre"), n;
+  function nouveau() { var st = [1, 10, 100][k]; do { n = nb(L, false); } while (k > 0 && n % st === 0); }
+  function dessine() {
+    var st = [1, 10, 100][k], bas = k === 0 ? n - 1 : Math.floor(n / st) * st, haut = k === 0 ? n + 1 : bas + st, mot = ["à l'unité près", "à la dizaine près", "à la centaine près"][k];
+    var W = 660, x0 = 80, x1 = 580, y = 60, h = '<svg viewBox="0 0 ' + W + ' 170" class="lec-svg" role="img" aria-label="encadrement">';
+    h += '<line x1="20" y1="' + y + '" x2="' + (W - 10) + '" y2="' + y + '" stroke="#1f2340" stroke-width="3"/>';
+    var nt = k === 0 ? 2 : 10; for (var i = 0; i <= nt; i++) { var x = x0 + (x1 - x0) * i / nt, gros = i === 0 || i === nt; h += '<line x1="' + x + '" y1="' + (y - (gros ? 14 : 8)) + '" x2="' + x + '" y2="' + (y + (gros ? 14 : 8)) + '" stroke="#1f2340" stroke-width="' + (gros ? 4 : 2) + '"/>'; }
+    var xn = x0 + (x1 - x0) * (n - bas) / (haut - bas);
+    var fz = fmt(haut).length > 9 ? 24 : 30;
+    h += '<text x="' + x0 + '" y="' + (y + 46) + '" text-anchor="middle" font-size="' + fz + '" font-weight="800" fill="#7c3aed">' + fmt(bas) + '</text><text x="' + x1 + '" y="' + (y + 46) + '" text-anchor="middle" font-size="' + fz + '" font-weight="800" fill="#7c3aed">' + fmt(haut) + "</text>";
+    h += '<text x="' + xn + '" y="' + (y - 18) + '" text-anchor="middle" font-size="34">🚗</text>' + (k === 0 ? "" : '<text x="' + Math.min(Math.max(xn, 150), 510) + '" y="' + (y + 92) + '" text-anchor="middle" font-size="' + fz + '" font-weight="800" fill="#1f2340">' + fmt(n) + "</text>") + "</svg>";
+    var s = fmt(n), expl;
+    if (k === 0) expl = "À l'unité près, j'écris le nombre juste <b>avant</b> (− 1) et juste <b>après</b> (+ 1).";
+    else expl = "Je remplace " + (k === 1 ? "le chiffre des <b>unités</b>" : "les chiffres des <b>dizaines et des unités</b>") + " par <b>0</b> : " + fmt(n) + " → <b>" + fmt(bas) + "</b>. Puis j'ajoute <b>" + st + "</b> : " + fmt(bas) + " + " + st + " = <b>" + fmt(haut) + "</b>.";
+    K.dit = "J'encadre " + fmt(n) + " " + mot + " : " + fmt(bas) + " est plus petit que " + fmt(n) + ", qui est plus petit que " + fmt(haut) + ".";
+    K.montre('<div class="intro">Encadrer ' + mot + ', c\'est trouver les deux nombres ' + (k === 0 ? "qui l'entourent" : k === 1 ? "qui finissent par <b>0</b> et qui l'entourent (les dizaines entières)" : "qui finissent par <b>00</b> et qui l'entourent (les centaines entières)") + ".</div>" +
+      '<div class="rangs">' + ["N12", "N13", "N14"].map(function (c, j) { return '<button data-c="' + j + '" class="' + (j === k ? "on" : "") + '">' + ["à l'unité", "à la dizaine", "à la centaine"][j] + "</button>"; }).join("") + "</div>" + h +
+      '<div class="explic">' + expl + '<div class="res"><b>' + fmt(bas) + "</b> &lt; " + s + " &lt; <b>" + fmt(haut) + "</b></div></div>" +
+      '<div class="attention">⚠️ Attention aux passages : ' + (k === 0 ? "4 999 &lt; 5 000 &lt; 5 001." : k === 1 ? "4 990 &lt; 4 997 &lt; 5 000." : "4 900 &lt; 4 968 &lt; 5 000.") + "</div>");
+    K.fond.querySelectorAll("[data-c]").forEach(function (bt) { bt.onclick = function () { k = +bt.dataset.c; nouveau(); dessine(); }; });
+  }
+  K.autre = function () { nouveau(); dessine(); };
+  nouveau(); dessine();
+}
+
+/* N15 : intercaler */
+function leconIntercaler() {
+  var L = niveauLecon("N15"), K = coque("📖 Intercaler un nombre"), a, b;
+  function nouveau() { var pas = pick(L === 1 ? [10, 100] : L === 2 ? [100, 1000] : [1000, 10000, 100000]); a = Math.floor(nb(L, false) / pas) * pas || pas; b = a + pas; }
+  function dessine() {
+    var m = a + (b - a) / 2, ex = [a + 1, m, b - 1];
+    var W = 660, x0 = 90, x1 = 570, y = 60, h = '<svg viewBox="0 0 ' + W + ' 170" class="lec-svg" role="img" aria-label="intercaler">';
+    h += '<line x1="20" y1="' + y + '" x2="' + (W - 10) + '" y2="' + y + '" stroke="#1f2340" stroke-width="3"/><rect x="' + x0 + '" y="' + (y - 10) + '" width="' + (x1 - x0) + '" height="20" fill="#ede9fe"/>';
+    [[a, x0], [b, x1]].forEach(function (z) { h += '<line x1="' + z[1] + '" y1="' + (y - 16) + '" x2="' + z[1] + '" y2="' + (y + 16) + '" stroke="#7c3aed" stroke-width="5"/><text x="' + z[1] + '" y="' + (y + 48) + '" text-anchor="middle" font-size="' + (fmt(b).length > 9 ? 24 : 30) + '" font-weight="800" fill="#7c3aed">' + fmt(z[0]) + "</text>"; });
+    h += '<text x="' + ((x0 + x1) / 2) + '" y="' + (y - 18) + '" text-anchor="middle" font-size="34">🚗</text><text x="' + ((x0 + x1) / 2) + '" y="' + (y + 92) + '" text-anchor="middle" font-size="' + (fmt(b).length > 9 ? 24 : 30) + '" font-weight="800" fill="#16a34a">' + fmt(m) + "</text></svg>";
+    K.dit = "Entre " + fmt(a) + " et " + fmt(b) + ", je peux écrire par exemple " + fmt(m) + ".";
+    K.montre('<div class="intro">Intercaler, c\'est trouver un nombre <b>plus grand que le premier</b> et <b>plus petit que le second</b>. Il y a souvent <b>beaucoup</b> de bonnes réponses !</div>' + h +
+      '<ol class="etapes"><li>Je regarde le <b>chiffre qui change</b> entre ' + fmt(a) + " et " + fmt(b) + ".</li><li>Je « glisse » un nombre au milieu : <b>" + fmt(m) + "</b>.</li><li>Je vérifie : " + fmt(a) + " &lt; " + fmt(m) + " &lt; " + fmt(b) + " ✅</li></ol>" +
+      '<div class="explic">D\'autres places libres : <b>' + ex.map(fmt).join("</b>, <b>") + "</b>…<div class='res'>" + fmt(a) + " &lt; <b>" + fmt(m) + "</b> &lt; " + fmt(b) + "</div></div>" +
+      '<div class="attention">⚠️ ' + fmt(a) + " et " + fmt(b) + " eux-mêmes ne marchent pas : le nombre doit être <b>strictement entre</b> les deux.</div>");
+  }
+  K.autre = function () { nouveau(); dessine(); };
+  nouveau(); dessine();
+}
+
+var LECONS = {
+  N1: function () { leconN1({ L: niveauLecon("N1") }); }, N2: function () { leconDemonte("N2"); }, N3: function () { leconLire("N3"); }, N4: function () { leconLire("N4"); }, N5: function () { leconLire("N5"); },
+  N6: leconValeur, N7: function () { leconDemonte("N7"); }, N8: function () { leconPas("N8"); }, N9: function () { leconPas("N9"); },
+  N10: function () { leconComparer("N10"); }, N11: function () { leconComparer("N11"); },
+  N12: function () { leconEncadrer("N12"); }, N13: function () { leconEncadrer("N13"); }, N14: function () { leconEncadrer("N14"); }, N15: leconIntercaler };
+var TITRES_LECON = { N1: "Chiffre ou nombre ?", N2: "Démonter un nombre", N3: "Lire un grand nombre", N4: "Écrire sous la dictée", N5: "Écrire en lettres", N6: "La valeur d'un chiffre", N7: "Démonter un nombre",
+  N8: "Trouver le pas", N9: "Trouver le pas", N10: "Comparer deux nombres", N11: "Ranger des nombres", N12: "Encadrer", N13: "Encadrer", N14: "Encadrer", N15: "Intercaler" };
+var PHRASE_DIAG = "🧠 Pendant le diagnostic, il n'y a pas de leçon : c'est voulu ! Chercher, même si tu te trompes, fait travailler ton cerveau : <b>tu es déjà en train d'apprendre</b>. Les leçons t'attendent juste après.";
 
 /* ---------- Bilan pour le cahier ---------- */
 function bilan() {
@@ -693,11 +943,12 @@ function serie(code, L) {
     poser(q, zone, function (juste) {
       res.push(juste); if (juste) score++;
       var b = document.createElement("button"); b.className = "btn"; b.textContent = i < 5 ? "Question suivante ➜" : "Voir mon résultat ➜";
+      if (!juste && !q.lec && LECONS[code]) { var bl = document.createElement("button"); bl.className = "btn jaune"; bl.textContent = "📖 Revoir la leçon"; bl.onclick = function () { LECONS[code](); }; zone.querySelector("#actval").appendChild(bl); }
       if (!juste && q.lec) { var bc = document.createElement("button"); bc.className = "btn jaune"; bc.textContent = "📖 Voir la correction dans le tableau"; bc.onclick = function () { leconN1({ L: L, n: q.lec.n, k: q.lec.k, mode: q.lec.mode, correction: true }); }; zone.querySelector("#actval").appendChild(bc); }
       zone.querySelector("#actval").appendChild(b); b.focus();
       b.onclick = function () { i++; if (i < 6) { suivante(); window.scrollTo(0, 0); } else termine(); };
     });
-    if (q.lec) { zone.insertAdjacentHTML("afterbegin", '<div class="btn-lec"><button class="btn gris" id="btnLecon">📖 Leçon : chiffre ou nombre ?</button></div>'); document.getElementById("btnLecon").onclick = function () { leconN1({ L: L, k: q.lec.k, mode: q.lec.mode }); }; }
+    if (LECONS[code]) { zone.insertAdjacentHTML("afterbegin", '<div class="btn-lec"><button class="btn gris" id="btnLecon">📖 Leçon : ' + TITRES_LECON[code] + '</button></div>'); document.getElementById("btnLecon").onclick = function () { if (q.lec) leconN1({ L: L, k: q.lec.k, mode: q.lec.mode }); else LECONS[code](); }; }
   }
   function termine() {
     var monte = false, devientPret = false, rejoue = c.pret || L < c.niv;
@@ -768,12 +1019,17 @@ function diagnostic(at) {
     }).join("") + "</div>";
     h += prets.length ? "<div class='cahier'>✏️ <b>Note dans ton cahier de devoirs</b>, pour ta maîtresse :<br>« Je suis prêt(e) pour l'évaluation de : <b>" + prets.join(", ") + "</b> »</div>"
       : "<p>Aucune compétence n'est encore prête pour l'évaluation : au travail, garagiste ! 🔧</p>";
+    var aRevoir = at.codes.filter(function (c) { return !S.c[c].pret && LECONS[c]; });
+    if (aRevoir.length) h += '<div class="phrase-diag"><b>📖 Maintenant, tu peux découvrir les leçons</b> : ton cerveau a cherché, il est prêt à comprendre !<div class="actions">' + aRevoir.map(function (c) { return '<button class="btn jaune" data-lecon="' + c + '">' + c + " · " + TITRES_LECON[c] + "</button>"; }).join("") + "</div></div>";
     h += '<div class="actions"><button class="btn" id="augarage">🏭 Aller au garage</button></div></div>';
     document.getElementById("prog").innerHTML = codes.map(function () { return "<i class='ok'></i>"; }).join("");
     document.getElementById("zone").outerHTML = h;
+    document.querySelectorAll("[data-lecon]").forEach(function (b) { b.onclick = function () { LECONS[b.dataset.lecon](); }; });
     document.getElementById("augarage").onclick = function () { if (location.hash) location.hash = ""; else accueil(); window.scrollTo(0, 0); };
   }
-  competence(); window.scrollTo(0, 0);
+  document.getElementById("zone").innerHTML = '<h2>🔍 Le diagnostic</h2><p>Pour chaque compétence, je te pose quelques questions pour trouver <b>ton niveau de départ</b>. Ce n\'est pas noté !</p><p class="phrase-diag">' + PHRASE_DIAG + '</p><div class="actions"><button class="btn" id="partir">C\'est parti ➜</button></div>';
+  document.getElementById("partir").onclick = function () { competence(); window.scrollTo(0, 0); };
+  window.scrollTo(0, 0);
 }
 
 /* =========================================================
