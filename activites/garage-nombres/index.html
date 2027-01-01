@@ -189,7 +189,7 @@ var COMP = {
   N4: { je: "Je sais écrire sous la dictée les nombres.", memo: "J'écoute classe par classe et je prépare les cases : _ _ _ | _ _ _ | _ _ _.<br>Chaque classe a <b>3 chiffres</b> (sauf la première) : « deux millions cinq mille huit » → 2 <b>005 008</b>.<br>Les zéros remplissent les rangs vides." },
   N5: { je: "Je sais écrire en lettres les nombres.", memo: "<b>Mille</b> ne prend jamais de s. <b>Million</b> et <b>milliard</b> prennent un s au pluriel.<br><b>Cent</b> et <b>vingt</b> prennent un s s'ils sont multipliés et à la fin : deux cent<b>s</b>, quatre-vingt<b>s</b> ; mais deux cent un, quatre-vingt-trois, deux cent mille.<br>On met des traits d'union entre les mots (ou seulement sous 100 : les deux sont acceptés)." },
   N6: { je: "Je connais la valeur des chiffres en fonction de leur position.", memo: "La valeur d'un chiffre dépend de son <b>rang</b>.<br>Dans 789, le 8 est au rang des dizaines : il vaut <b>80</b>.<br>Dans 3 <b>8</b>00 000, le 8 est au rang des centaines de mille : il vaut <b>800 000</b>." },
-  N7: { je: "Je sais décomposer un nombre entier.", memo: "Je démonte le nombre rang par rang : 4 507 = 4 000 + 500 + 7 = (4 × 1 000) + (5 × 100) + (7 × 1).<br>Les rangs à 0 disparaissent.<br>Pour les grands nombres, je peux décomposer par classes : 25 300 600 = (25 × 1 000 000) + (300 × 1 000) + 600." },
+  N7: { je: "Je sais décomposer un nombre entier.", memo: "Je <b>décompose</b> (je démonte) le nombre rang par rang : 4 507 = 4 000 + 500 + 7 = (4 × 1 000) + (5 × 100) + (7 × 1).<br>Les rangs à 0 disparaissent.<br>Pour les grands nombres, je peux décomposer par classes : 25 300 600 = (25 × 1 000 000) + (300 × 1 000) + 600." },
   N8: { je: "Je sais lire / repérer un nombre sur une demi-droite graduée.", memo: "1. Je cherche <b>l'écart entre deux graduations</b> (le pas) : je prends deux nombres écrits et je divise leur écart par le nombre de petits espaces.<br>2. Je pars d'un nombre connu et j'avance de pas en pas jusqu'à la voiture." },
   N9: { je: "Je sais placer un nombre sur une demi-droite graduée.", memo: "1. Je trouve le <b>pas</b> de la graduation.<br>2. Je calcule combien de pas il faut depuis un nombre connu pour arriver au nombre demandé.<br>Exemple : de 3 000 à 3 600 avec un pas de 200, il faut 3 pas." },
   N10: { je: "Je sais comparer deux nombres avec <, >, =.", memo: "1. Le nombre qui a <b>le plus de chiffres</b> est le plus grand.<br>2. S'ils ont autant de chiffres, je compare <b>de gauche à droite</b> jusqu'au premier chiffre différent.<br>Le signe est une bouche ouverte vers le plus grand : 5 <b>&lt;</b> 8, 8 <b>&gt;</b> 5." },
@@ -662,19 +662,19 @@ function leconValeur() {
 
 /* N2, N7 : démonter un nombre */
 function leconDemonte(code) {
-  var L = niveauLecon(code), K = coque("📖 Démonter un nombre, pièce par pièce"), n, T, e;
+  var L = niveauLecon(code), K = coque("📖 Démonter (décomposer) un nombre"), n, T, e;
   function nouveau() { n = nb(L, true); T = []; for (var p = String(n).length - 1; p >= 0; p--) { var d = chiffre(n, p); if (d) T.push([d, p]); } e = 0; }
   function dessine() {
     var vus = T.slice(0, e), ici = e < T.length ? T[e][1] : -1, fini = e >= T.length;
     var add = vus.map(function (t) { return fmt(t[0] * P10[t[1]]); }).join(" + "), mul = vus.map(function (t) { return t[1] ? "(" + t[0] + " × " + fmt(P10[t[1]]) + ")" : String(t[0]); }).join(" + ");
     var mots = vus.length ? enMots(vus) : "";
     var posees = vus.map(function (t) { return t[1]; });
-    K.dit = fini ? fmt(n) + " égale " + T.map(function (t) { return fmt(t[0] * P10[t[1]]); }).join(" plus ") + "." : "Je démonte le nombre, rang par rang, en commençant par la gauche.";
-    K.montre('<div class="intro">Je démonte le nombre <b>rang par rang</b>, en partant de la gauche. Chaque chiffre donne une <b>pièce</b>. Les rangs à <b>0</b> ne donnent pas de pièce.</div>' +
+    K.dit = fini ? fmt(n) + " égale " + T.map(function (t) { return fmt(t[0] * P10[t[1]]); }).join(" plus ") + "." : "Démonter un nombre, c'est le décomposer. Je le décompose rang par rang, en commençant par la gauche.";
+    K.montre('<div class="intro">Au garage, on dit <b>démonter</b> ; en maths, on dit <b>décomposer</b> : c\'est pareil ! Je décompose le nombre <b>rang par rang</b>, en partant de la gauche. Chaque chiffre donne une <b>pièce</b>. Les rangs à <b>0</b> ne donnent pas de pièce.</div>' +
       '<div class="big lec-nb">' + fmt(n) + "</div>" +
       tabNum(n, function (p) { return posees.indexOf(p) >= 0 ? "garde" : p === ici ? "sel" : chiffre(n, p) === 0 ? "cache" : ""; }) +
-      '<div class="explic">' + (vus.length ? "<div>➕ " + fmt(n) + " = <b>" + add + "</b></div><div>✖️ " + fmt(n) + " = <b>" + mul + "</b></div><div>🗣️ " + fmt(n) + " = <b>" + mots + "</b></div>" : "Appuie sur <b>Pièce suivante</b> pour démonter le nombre.") +
-      (fini ? '<div class="res">✅ Le nombre est démonté !</div>' : "") + "</div>" +
+      '<div class="explic">' + (vus.length ? "<div class='petit'>➕ décomposition additive</div><div>" + fmt(n) + " = <b>" + add + "</b></div><div class='petit'>✖️ décomposition multiplicative</div><div>" + fmt(n) + " = <b>" + mul + "</b></div><div class='petit'>🗣️ en unités de numération</div><div>" + fmt(n) + " = <b>" + mots + "</b></div>" : "Appuie sur <b>Pièce suivante</b> pour démonter le nombre.") +
+      (fini ? '<div class="res">✅ Le nombre est démonté : je l\'ai <b>décomposé</b> !</div>' : "") + "</div>" +
       (code === "N2" ? '<div class="attention">⚠️ On peut écrire les pièces dans n\'importe quel ordre, mais chacune garde sa valeur : 2 dizaines + 4 milliers, c\'est 4 020.</div>' : '<div class="attention">⚠️ Les rangs à 0 disparaissent de la décomposition : 4 507 = 4 000 + 500 + 7.</div>'),
       fini ? '<button class="btn gris" id="lec-re">↺ Recommencer</button>' : '<button class="btn" id="lec-suite">▶ Pièce suivante</button>');
     var s = K.fond.querySelector("#lec-suite"); if (s) s.onclick = function () { e++; dessine(); };
@@ -840,7 +840,7 @@ var LECONS = {
   N6: leconValeur, N7: function () { leconDemonte("N7"); }, N8: function () { leconPas("N8"); }, N9: function () { leconPas("N9"); },
   N10: function () { leconComparer("N10"); }, N11: function () { leconComparer("N11"); },
   N12: function () { leconEncadrer("N12"); }, N13: function () { leconEncadrer("N13"); }, N14: function () { leconEncadrer("N14"); }, N15: leconIntercaler };
-var TITRES_LECON = { N1: "Chiffre ou nombre ?", N2: "Démonter un nombre", N3: "Lire un grand nombre", N4: "Écrire sous la dictée", N5: "Écrire en lettres", N6: "La valeur d'un chiffre", N7: "Démonter un nombre",
+var TITRES_LECON = { N1: "Chiffre ou nombre ?", N2: "Démonter (décomposer) un nombre", N3: "Lire un grand nombre", N4: "Écrire sous la dictée", N5: "Écrire en lettres", N6: "La valeur d'un chiffre", N7: "Démonter (décomposer) un nombre",
   N8: "Trouver le pas", N9: "Trouver le pas", N10: "Comparer deux nombres", N11: "Ranger des nombres", N12: "Encadrer", N13: "Encadrer", N14: "Encadrer", N15: "Intercaler" };
 var PHRASE_DIAG = "🧠 Pendant le diagnostic, il n'y a pas de leçon : c'est voulu ! Chercher, même si tu te trompes, fait travailler ton cerveau : <b>tu es déjà en train d'apprendre</b>. Les leçons t'attendent juste après.";
 
